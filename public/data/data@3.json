@@ -44,140 +44,20 @@
     "source": "Mulwad",
     "source_date": "2010-01-01",
     "target": "Mulwad",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2010_mulwad_t2ld",
-    "target_id": "2011_mulwad_automatically"
-  },
-  {
-    "type": "cite",
-    "source": "Venetis",
-    "source_date": "2011-01-01",
-    "target": "Cafarella",
-    "target_date": "2009-01-01",
-    "value": 1,
-    "source_id": "2011_venetis_recovering",
-    "target_id": "2009_cafarella_data"
-  },
-  {
-    "type": "cite",
-    "source": "Mulwad",
-    "source_date": "2011-01-01",
-    "target": "Limaye",
-    "target_date": "2010-01-01",
-    "value": 1,
-    "source_id": "2011_mulwad_automatically",
-    "target_id": "2010_limaye_annotating"
-  },
-  {
-    "type": "cite",
-    "source": "Mulwad",
-    "source_date": "2011-01-01",
-    "target": "Mulwad",
-    "target_date": "2010-01-01",
-    "value": 1,
-    "source_id": "2011_mulwad_automatically",
-    "target_id": "2010_mulwad_t2ld"
-  },
-  {
-    "type": "cite",
-    "source": "Mulwad",
-    "source_date": "2011-01-01",
-    "target": "Syed",
-    "target_date": "2010-01-01",
-    "value": 1,
-    "source_id": "2011_mulwad_automatically",
-    "target_id": "2010_syed_exploiting"
-  },
-  {
-    "type": "cite",
-    "source": "Venetis",
-    "source_date": "2011-01-01",
-    "target": "Limaye",
-    "target_date": "2010-01-01",
-    "value": 1,
-    "source_id": "2011_venetis_recovering",
-    "target_id": "2010_limaye_annotating"
-  },
-  {
-    "type": "cite",
-    "source": "Mulwad",
-    "source_date": "2011-01-01",
-    "target": "Venetis",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2011_mulwad_automatically",
-    "target_id": "2011_venetis_recovering"
-  },
-  {
-    "type": "evolve",
-    "source": "Mulwad",
-    "source_date": "2011-01-01",
-    "target": "Mulwad",
     "target_date": "2013-01-01",
     "value": 1,
-    "source_id": "2011_mulwad_automatically",
+    "source_id": "2010_mulwad_t2ld",
     "target_id": "2013_mulwad_semantic"
   },
   {
     "type": "cite",
-    "source": "Pimplikar",
-    "source_date": "2012-01-01",
-    "target": "Cafarella",
-    "target_date": "2009-01-01",
-    "value": 1,
-    "source_id": "2012_pimplikar_answering",
-    "target_id": "2009_cafarella_data"
-  },
-  {
-    "type": "cite",
-    "source": "Wang",
-    "source_date": "2012-01-01",
+    "source": "Venetis",
+    "source_date": "2011-01-01",
     "target": "Limaye",
     "target_date": "2010-01-01",
     "value": 1,
-    "source_id": "2012_wang_understanding",
+    "source_id": "2011_venetis_recovering",
     "target_id": "2010_limaye_annotating"
-  },
-  {
-    "type": "cite",
-    "source": "Wang",
-    "source_date": "2012-01-01",
-    "target": "Syed",
-    "target_date": "2010-01-01",
-    "value": 1,
-    "source_id": "2012_wang_understanding",
-    "target_id": "2010_syed_exploiting"
-  },
-  {
-    "type": "cite",
-    "source": "Pimplikar",
-    "source_date": "2012-01-01",
-    "target": "Crestan",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2012_pimplikar_answering",
-    "target_id": "2011_crestan_web-scale"
-  },
-  {
-    "type": "cite",
-    "source": "Wang",
-    "source_date": "2012-01-01",
-    "target": "Venetis",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2012_wang_understanding",
-    "target_id": "2011_venetis_recovering"
-  },
-  {
-    "type": "evolve",
-    "source": "Wang",
-    "source_date": "2012-01-01",
-    "target": "Wang",
-    "target_date": "2021-01-01",
-    "value": 1,
-    "source_id": "2012_wang_understanding",
-    "target_id": "2021_wang_tcn"
   },
   {
     "type": "cite",
@@ -191,16 +71,6 @@
   },
   {
     "type": "cite",
-    "source": "Adelfio",
-    "source_date": "2013-01-01",
-    "target": "Cafarella",
-    "target_date": "2009-01-01",
-    "value": 1,
-    "source_id": "2013_adelfio_schema",
-    "target_id": "2009_cafarella_data"
-  },
-  {
-    "type": "cite",
     "source": "Buche",
     "source_date": "2013-01-01",
     "target": "Hignette",
@@ -221,36 +91,6 @@
   },
   {
     "type": "cite",
-    "source": "Quercini",
-    "source_date": "2013-01-01",
-    "target": "Hignette",
-    "target_date": "2009-01-01",
-    "value": 1,
-    "source_id": "2013_quercini_entity",
-    "target_id": "2009_hignette_fuzzy"
-  },
-  {
-    "type": "cite",
-    "source": "Zhang",
-    "source_date": "2013-01-01",
-    "target": "Cafarella",
-    "target_date": "2009-01-01",
-    "value": 1,
-    "source_id": "2013_zhang_infogather",
-    "target_id": "2009_cafarella_data"
-  },
-  {
-    "type": "cite",
-    "source": "Adelfio",
-    "source_date": "2013-01-01",
-    "target": "Limaye",
-    "target_date": "2010-01-01",
-    "value": 1,
-    "source_id": "2013_adelfio_schema",
-    "target_id": "2010_limaye_annotating"
-  },
-  {
-    "type": "cite",
     "source": "Deng",
     "source_date": "2013-01-01",
     "target": "Limaye",
@@ -271,56 +111,6 @@
   },
   {
     "type": "cite",
-    "source": "Mu\u00f1oz",
-    "source_date": "2013-01-01",
-    "target": "Limaye",
-    "target_date": "2010-01-01",
-    "value": 1,
-    "source_id": "2013_munoz_triplifying",
-    "target_id": "2010_limaye_annotating"
-  },
-  {
-    "type": "cite",
-    "source": "Mu\u00f1oz",
-    "source_date": "2013-01-01",
-    "target": "Mulwad",
-    "target_date": "2010-01-01",
-    "value": 1,
-    "source_id": "2013_munoz_triplifying",
-    "target_id": "2010_mulwad_t2ld"
-  },
-  {
-    "type": "cite",
-    "source": "Mu\u00f1oz",
-    "source_date": "2013-01-01",
-    "target": "Syed",
-    "target_date": "2010-01-01",
-    "value": 1,
-    "source_id": "2013_munoz_triplifying",
-    "target_id": "2010_syed_exploiting"
-  },
-  {
-    "type": "cite",
-    "source": "Quercini",
-    "source_date": "2013-01-01",
-    "target": "Limaye",
-    "target_date": "2010-01-01",
-    "value": 1,
-    "source_id": "2013_quercini_entity",
-    "target_id": "2010_limaye_annotating"
-  },
-  {
-    "type": "cite",
-    "source": "Zhang",
-    "source_date": "2013-01-01",
-    "target": "Limaye",
-    "target_date": "2010-01-01",
-    "value": 1,
-    "source_id": "2013_zhang_infogather",
-    "target_id": "2010_limaye_annotating"
-  },
-  {
-    "type": "cite",
     "source": "Zwicklbauer",
     "source_date": "2013-01-01",
     "target": "Limaye",
@@ -331,16 +121,6 @@
   },
   {
     "type": "cite",
-    "source": "Adelfio",
-    "source_date": "2013-01-01",
-    "target": "Venetis",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2013_adelfio_schema",
-    "target_id": "2011_venetis_recovering"
-  },
-  {
-    "type": "cite",
     "source": "Deng",
     "source_date": "2013-01-01",
     "target": "Venetis",
@@ -348,16 +128,6 @@
     "value": 1,
     "source_id": "2013_deng_scalable",
     "target_id": "2011_venetis_recovering"
-  },
-  {
-    "type": "cite",
-    "source": "Ermilov",
-    "source_date": "2013-01-01",
-    "target": "Mulwad",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2013_ermilov_user-driven",
-    "target_id": "2011_mulwad_automatically"
   },
   {
     "type": "cite",
@@ -371,46 +141,6 @@
   },
   {
     "type": "cite",
-    "source": "Mu\u00f1oz",
-    "source_date": "2013-01-01",
-    "target": "Crestan",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2013_munoz_triplifying",
-    "target_id": "2011_crestan_web-scale"
-  },
-  {
-    "type": "cite",
-    "source": "Mu\u00f1oz",
-    "source_date": "2013-01-01",
-    "target": "Venetis",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2013_munoz_triplifying",
-    "target_id": "2011_venetis_recovering"
-  },
-  {
-    "type": "cite",
-    "source": "Quercini",
-    "source_date": "2013-01-01",
-    "target": "Venetis",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2013_quercini_entity",
-    "target_id": "2011_venetis_recovering"
-  },
-  {
-    "type": "cite",
-    "source": "Zhang",
-    "source_date": "2013-01-01",
-    "target": "Venetis",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2013_zhang_infogather",
-    "target_id": "2011_venetis_recovering"
-  },
-  {
-    "type": "cite",
     "source": "Zwicklbauer",
     "source_date": "2013-01-01",
     "target": "Venetis",
@@ -418,106 +148,6 @@
     "value": 1,
     "source_id": "2013_zwicklbauer_towards",
     "target_id": "2011_venetis_recovering"
-  },
-  {
-    "type": "cite",
-    "source": "Adelfio",
-    "source_date": "2013-01-01",
-    "target": "Pimplikar",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2013_adelfio_schema",
-    "target_id": "2012_pimplikar_answering"
-  },
-  {
-    "type": "cite",
-    "source": "Cruz",
-    "source_date": "2013-01-01",
-    "target": "Knoblock",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2013_cruz_giva",
-    "target_id": "2012_knoblock_semi-automatically"
-  },
-  {
-    "type": "cite",
-    "source": "Deng",
-    "source_date": "2013-01-01",
-    "target": "Pimplikar",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2013_deng_scalable",
-    "target_id": "2012_pimplikar_answering"
-  },
-  {
-    "type": "cite",
-    "source": "Deng",
-    "source_date": "2013-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2013_deng_scalable",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
-    "source": "Quercini",
-    "source_date": "2013-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2013_quercini_entity",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
-    "source": "Zhang",
-    "source_date": "2013-01-01",
-    "target": "Pimplikar",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2013_zhang_infogather",
-    "target_id": "2012_pimplikar_answering"
-  },
-  {
-    "type": "cite",
-    "source": "Deng",
-    "source_date": "2013-01-01",
-    "target": "Quercini",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2013_deng_scalable",
-    "target_id": "2013_quercini_entity"
-  },
-  {
-    "type": "cite",
-    "source": "Zwicklbauer",
-    "source_date": "2013-01-01",
-    "target": "Quercini",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2013_zwicklbauer_towards",
-    "target_id": "2013_quercini_entity"
-  },
-  {
-    "type": "evolve",
-    "source": "Ermilov",
-    "source_date": "2013-01-01",
-    "target": "Ermilov",
-    "target_date": "2016-01-01",
-    "value": 1,
-    "source_id": "2013_ermilov_user-driven",
-    "target_id": "2016_ermilov_taipan"
-  },
-  {
-    "type": "evolve",
-    "source": "Zhang",
-    "source_date": "2013-01-01",
-    "target": "Zhang",
-    "target_date": "2017-01-01",
-    "value": 1,
-    "source_id": "2013_zhang_infogather",
-    "target_id": "2017_zhang_effective"
   },
   {
     "type": "evolve",
@@ -573,16 +203,6 @@
     "type": "cite",
     "source": "Taheriyan",
     "source_date": "2014-01-01",
-    "target": "Goel",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2014_taheriyan_a",
-    "target_id": "2012_goel_exploiting"
-  },
-  {
-    "type": "cite",
-    "source": "Taheriyan",
-    "source_date": "2014-01-01",
     "target": "Knoblock",
     "target_date": "2012-01-01",
     "value": 1,
@@ -593,31 +213,11 @@
     "type": "cite",
     "source": "Sekhavat",
     "source_date": "2014-01-01",
-    "target": "Adelfio",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2014_sekhavat_knowledge",
-    "target_id": "2013_adelfio_schema"
-  },
-  {
-    "type": "cite",
-    "source": "Sekhavat",
-    "source_date": "2014-01-01",
     "target": "Mulwad",
     "target_date": "2013-01-01",
     "value": 1,
     "source_id": "2014_sekhavat_knowledge",
     "target_id": "2013_mulwad_semantic"
-  },
-  {
-    "type": "cite",
-    "source": "Sekhavat",
-    "source_date": "2014-01-01",
-    "target": "Mu\u00f1oz",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2014_sekhavat_knowledge",
-    "target_id": "2013_munoz_triplifying"
   },
   {
     "type": "cite",
@@ -713,16 +313,6 @@
     "type": "cite",
     "source": "Bhagavatula",
     "source_date": "2015-01-01",
-    "target": "Mulwad",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2015_bhagavatula_tabel",
-    "target_id": "2011_mulwad_automatically"
-  },
-  {
-    "type": "cite",
-    "source": "Bhagavatula",
-    "source_date": "2015-01-01",
     "target": "Venetis",
     "target_date": "2011-01-01",
     "value": 1,
@@ -748,36 +338,6 @@
     "value": 1,
     "source_id": "2015_ritze_matching",
     "target_id": "2011_venetis_recovering"
-  },
-  {
-    "type": "cite",
-    "source": "Bhagavatula",
-    "source_date": "2015-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2015_bhagavatula_tabel",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
-    "source": "Ramnandan",
-    "source_date": "2015-01-01",
-    "target": "Goel",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2015_ramnandan_assigning",
-    "target_id": "2012_goel_exploiting"
-  },
-  {
-    "type": "cite",
-    "source": "Ritze",
-    "source_date": "2015-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2015_ritze_matching",
-    "target_id": "2012_wang_understanding"
   },
   {
     "type": "cite",
@@ -801,16 +361,6 @@
   },
   {
     "type": "cite",
-    "source": "Bhagavatula",
-    "source_date": "2015-01-01",
-    "target": "Mu\u00f1oz",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2015_bhagavatula_tabel",
-    "target_id": "2013_munoz_triplifying"
-  },
-  {
-    "type": "cite",
     "source": "Ramnandan",
     "source_date": "2015-01-01",
     "target": "Mulwad",
@@ -850,6 +400,26 @@
     "target_id": "2014_sekhavat_knowledge"
   },
   {
+    "type": "evolve",
+    "source": "Ritze",
+    "source_date": "2015-01-01",
+    "target": "Ritze",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2015_ritze_matching",
+    "target_id": "2017_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Wu",
+    "source_date": "2016-01-01",
+    "target": "Hignette",
+    "target_date": "2009-01-01",
+    "value": 1,
+    "source_id": "2016_wu_entity",
+    "target_id": "2009_hignette_fuzzy"
+  },
+  {
     "type": "cite",
     "source": "Ermilov",
     "source_date": "2016-01-01",
@@ -861,72 +431,62 @@
   },
   {
     "type": "cite",
-    "source": "Neumaier",
+    "source": "Pham",
+    "source_date": "2016-01-01",
+    "target": "Limaye",
+    "target_date": "2010-01-01",
+    "value": 1,
+    "source_id": "2016_pham_semantic",
+    "target_id": "2010_limaye_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Pham",
     "source_date": "2016-01-01",
     "target": "Syed",
     "target_date": "2010-01-01",
     "value": 1,
-    "source_id": "2016_neumaier_multi-level",
+    "source_id": "2016_pham_semantic",
     "target_id": "2010_syed_exploiting"
   },
   {
     "type": "cite",
-    "source": "Pham",
+    "source": "Taheriyan",
     "source_date": "2016-01-01",
     "target": "Limaye",
     "target_date": "2010-01-01",
     "value": 1,
-    "source_id": "2016_pham_semantic",
+    "source_id": "2016_taheriyan_learning",
     "target_id": "2010_limaye_annotating"
   },
   {
     "type": "cite",
-    "source": "Pham",
+    "source": "Wu",
+    "source_date": "2016-01-01",
+    "target": "Limaye",
+    "target_date": "2010-01-01",
+    "value": 1,
+    "source_id": "2016_wu_entity",
+    "target_id": "2010_limaye_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Wu",
     "source_date": "2016-01-01",
     "target": "Syed",
     "target_date": "2010-01-01",
     "value": 1,
-    "source_id": "2016_pham_semantic",
+    "source_id": "2016_wu_entity",
     "target_id": "2010_syed_exploiting"
   },
   {
     "type": "cite",
-    "source": "Taheriyan",
-    "source_date": "2016-01-01",
-    "target": "Limaye",
-    "target_date": "2010-01-01",
-    "value": 1,
-    "source_id": "2016_taheriyan_learning",
-    "target_id": "2010_limaye_annotating"
-  },
-  {
-    "type": "cite",
-    "source": "Taheriyan",
-    "source_date": "2016-01-01",
-    "target": "Limaye",
-    "target_date": "2010-01-01",
-    "value": 1,
-    "source_id": "2016_taheriyan_leveraging",
-    "target_id": "2010_limaye_annotating"
-  },
-  {
-    "type": "cite",
     "source": "Ermilov",
     "source_date": "2016-01-01",
     "target": "Venetis",
     "target_date": "2011-01-01",
     "value": 1,
     "source_id": "2016_ermilov_taipan",
-    "target_id": "2011_venetis_recovering"
-  },
-  {
-    "type": "cite",
-    "source": "Neumaier",
-    "source_date": "2016-01-01",
-    "target": "Venetis",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2016_neumaier_multi-level",
     "target_id": "2011_venetis_recovering"
   },
   {
@@ -951,12 +511,12 @@
   },
   {
     "type": "cite",
-    "source": "Taheriyan",
+    "source": "Wu",
     "source_date": "2016-01-01",
     "target": "Venetis",
     "target_date": "2011-01-01",
     "value": 1,
-    "source_id": "2016_taheriyan_leveraging",
+    "source_id": "2016_wu_entity",
     "target_id": "2011_venetis_recovering"
   },
   {
@@ -971,36 +531,6 @@
   },
   {
     "type": "cite",
-    "source": "Ermilov",
-    "source_date": "2016-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2016_ermilov_taipan",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
-    "source": "Neumaier",
-    "source_date": "2016-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2016_neumaier_multi-level",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
-    "source": "Pham",
-    "source_date": "2016-01-01",
-    "target": "Goel",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2016_pham_semantic",
-    "target_id": "2012_goel_exploiting"
-  },
-  {
-    "type": "cite",
     "source": "Taheriyan",
     "source_date": "2016-01-01",
     "target": "Knoblock",
@@ -1008,76 +538,6 @@
     "value": 1,
     "source_id": "2016_taheriyan_learning",
     "target_id": "2012_knoblock_semi-automatically"
-  },
-  {
-    "type": "cite",
-    "source": "Taheriyan",
-    "source_date": "2016-01-01",
-    "target": "Knoblock",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2016_taheriyan_leveraging",
-    "target_id": "2012_knoblock_semi-automatically"
-  },
-  {
-    "type": "cite",
-    "source": "Taheriyan",
-    "source_date": "2016-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2016_taheriyan_learning",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
-    "source": "Taheriyan",
-    "source_date": "2016-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2016_taheriyan_leveraging",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
-    "source": "Ermilov",
-    "source_date": "2016-01-01",
-    "target": "Ermilov",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2016_ermilov_taipan",
-    "target_id": "2013_ermilov_user-driven"
-  },
-  {
-    "type": "cite",
-    "source": "Neumaier",
-    "source_date": "2016-01-01",
-    "target": "Adelfio",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2016_neumaier_multi-level",
-    "target_id": "2013_adelfio_schema"
-  },
-  {
-    "type": "cite",
-    "source": "Neumaier",
-    "source_date": "2016-01-01",
-    "target": "Ermilov",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2016_neumaier_multi-level",
-    "target_id": "2013_ermilov_user-driven"
-  },
-  {
-    "type": "cite",
-    "source": "Neumaier",
-    "source_date": "2016-01-01",
-    "target": "Zhang",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2016_neumaier_multi-level",
-    "target_id": "2013_zhang_infogather"
   },
   {
     "type": "cite",
@@ -1101,33 +561,13 @@
   },
   {
     "type": "cite",
-    "source": "Taheriyan",
+    "source": "Wu",
     "source_date": "2016-01-01",
     "target": "Mulwad",
     "target_date": "2013-01-01",
     "value": 1,
-    "source_id": "2016_taheriyan_leveraging",
+    "source_id": "2016_wu_entity",
     "target_id": "2013_mulwad_semantic"
-  },
-  {
-    "type": "cite",
-    "source": "Taheriyan",
-    "source_date": "2016-01-01",
-    "target": "Mu\u00f1oz",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2016_taheriyan_learning",
-    "target_id": "2013_munoz_triplifying"
-  },
-  {
-    "type": "cite",
-    "source": "Neumaier",
-    "source_date": "2016-01-01",
-    "target": "Taheriyan",
-    "target_date": "2014-01-01",
-    "value": 1,
-    "source_id": "2016_neumaier_multi-level",
-    "target_id": "2014_taheriyan_a"
   },
   {
     "type": "cite",
@@ -1147,26 +587,6 @@
     "target_date": "2015-01-01",
     "value": 1,
     "source_id": "2016_ermilov_taipan",
-    "target_id": "2015_ritze_matching"
-  },
-  {
-    "type": "cite",
-    "source": "Neumaier",
-    "source_date": "2016-01-01",
-    "target": "Ramnandan",
-    "target_date": "2015-01-01",
-    "value": 1,
-    "source_id": "2016_neumaier_multi-level",
-    "target_id": "2015_ramnandan_assigning"
-  },
-  {
-    "type": "cite",
-    "source": "Neumaier",
-    "source_date": "2016-01-01",
-    "target": "Ritze",
-    "target_date": "2015-01-01",
-    "value": 1,
-    "source_id": "2016_neumaier_multi-level",
     "target_id": "2015_ritze_matching"
   },
   {
@@ -1191,32 +611,22 @@
   },
   {
     "type": "cite",
+    "source": "Wu",
+    "source_date": "2016-01-01",
+    "target": "Bhagavatula",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2016_wu_entity",
+    "target_id": "2015_bhagavatula_tabel"
+  },
+  {
+    "type": "cite",
     "source": "Pham",
     "source_date": "2016-01-01",
     "target": "Taheriyan",
     "target_date": "2016-01-01",
     "value": 1,
     "source_id": "2016_pham_semantic",
-    "target_id": "2016_taheriyan_learning"
-  },
-  {
-    "type": "cite",
-    "source": "Taheriyan",
-    "source_date": "2016-01-01",
-    "target": "Pham",
-    "target_date": "2016-01-01",
-    "value": 1,
-    "source_id": "2016_taheriyan_leveraging",
-    "target_id": "2016_pham_semantic"
-  },
-  {
-    "type": "cite",
-    "source": "Taheriyan",
-    "source_date": "2016-01-01",
-    "target": "Taheriyan",
-    "target_date": "2016-01-01",
-    "value": 1,
-    "source_id": "2016_taheriyan_leveraging",
     "target_id": "2016_taheriyan_learning"
   },
   {
@@ -1228,16 +638,6 @@
     "value": 1,
     "source_id": "2017_zhang_effective",
     "target_id": "2007_hignette_an"
-  },
-  {
-    "type": "cite",
-    "source": "Lehmberg",
-    "source_date": "2017-01-01",
-    "target": "Cafarella",
-    "target_date": "2009-01-01",
-    "value": 1,
-    "source_id": "2017_lehmberg_stitching",
-    "target_id": "2009_cafarella_data"
   },
   {
     "type": "cite",
@@ -1271,6 +671,26 @@
   },
   {
     "type": "cite",
+    "source": "Ritze",
+    "source_date": "2017-01-01",
+    "target": "Limaye",
+    "target_date": "2010-01-01",
+    "value": 1,
+    "source_id": "2017_ritze_matching",
+    "target_id": "2010_limaye_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Ritze",
+    "source_date": "2017-01-01",
+    "target": "Syed",
+    "target_date": "2010-01-01",
+    "value": 1,
+    "source_id": "2017_ritze_matching",
+    "target_id": "2010_syed_exploiting"
+  },
+  {
+    "type": "cite",
     "source": "Zhang",
     "source_date": "2017-01-01",
     "target": "Limaye",
@@ -1301,26 +721,6 @@
   },
   {
     "type": "cite",
-    "source": "Ell",
-    "source_date": "2017-01-01",
-    "target": "Crestan",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2017_ell_towards",
-    "target_id": "2011_crestan_web-scale"
-  },
-  {
-    "type": "cite",
-    "source": "Ell",
-    "source_date": "2017-01-01",
-    "target": "Mulwad",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2017_ell_towards",
-    "target_id": "2011_mulwad_automatically"
-  },
-  {
-    "type": "cite",
     "source": "Lehmberg",
     "source_date": "2017-01-01",
     "target": "Venetis",
@@ -1331,13 +731,13 @@
   },
   {
     "type": "cite",
-    "source": "Zhang",
+    "source": "Ritze",
     "source_date": "2017-01-01",
-    "target": "Mulwad",
+    "target": "Venetis",
     "target_date": "2011-01-01",
     "value": 1,
-    "source_id": "2017_zhang_effective",
-    "target_id": "2011_mulwad_automatically"
+    "source_id": "2017_ritze_matching",
+    "target_id": "2011_venetis_recovering"
   },
   {
     "type": "cite",
@@ -1351,66 +751,6 @@
   },
   {
     "type": "cite",
-    "source": "Efthymiou",
-    "source_date": "2017-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2017_efthymiou_matching",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
-    "source": "Ell",
-    "source_date": "2017-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2017_ell_towards",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
-    "source": "Lehmberg",
-    "source_date": "2017-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2017_lehmberg_stitching",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
-    "source": "Zhang",
-    "source_date": "2017-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2017_zhang_effective",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
-    "source": "Efthymiou",
-    "source_date": "2017-01-01",
-    "target": "Quercini",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2017_efthymiou_matching",
-    "target_id": "2013_quercini_entity"
-  },
-  {
-    "type": "cite",
-    "source": "Ell",
-    "source_date": "2017-01-01",
-    "target": "Mulwad",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2017_ell_towards",
-    "target_id": "2013_mulwad_semantic"
-  },
-  {
-    "type": "cite",
     "source": "Lehmberg",
     "source_date": "2017-01-01",
     "target": "Mulwad",
@@ -1418,6 +758,26 @@
     "value": 1,
     "source_id": "2017_lehmberg_stitching",
     "target_id": "2013_mulwad_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Ritze",
+    "source_date": "2017-01-01",
+    "target": "Mulwad",
+    "target_date": "2013-01-01",
+    "value": 1,
+    "source_id": "2017_ritze_matching",
+    "target_id": "2013_mulwad_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Ritze",
+    "source_date": "2017-01-01",
+    "target": "Zwicklbauer",
+    "target_date": "2013-01-01",
+    "value": 1,
+    "source_id": "2017_ritze_matching",
+    "target_id": "2013_zwicklbauer_towards"
   },
   {
     "type": "cite",
@@ -1443,16 +803,6 @@
     "type": "cite",
     "source": "Zhang",
     "source_date": "2017-01-01",
-    "target": "Mu\u00f1oz",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2017_zhang_effective",
-    "target_id": "2013_munoz_triplifying"
-  },
-  {
-    "type": "cite",
-    "source": "Zhang",
-    "source_date": "2017-01-01",
     "target": "Zwicklbauer",
     "target_date": "2013-01-01",
     "value": 1,
@@ -1467,6 +817,16 @@
     "target_date": "2014-01-01",
     "value": 1,
     "source_id": "2017_efthymiou_matching",
+    "target_id": "2014_sekhavat_knowledge"
+  },
+  {
+    "type": "cite",
+    "source": "Ritze",
+    "source_date": "2017-01-01",
+    "target": "Sekhavat",
+    "target_date": "2014-01-01",
+    "value": 1,
+    "source_id": "2017_ritze_matching",
     "target_id": "2014_sekhavat_knowledge"
   },
   {
@@ -1491,26 +851,6 @@
   },
   {
     "type": "cite",
-    "source": "Ell",
-    "source_date": "2017-01-01",
-    "target": "Bhagavatula",
-    "target_date": "2015-01-01",
-    "value": 1,
-    "source_id": "2017_ell_towards",
-    "target_id": "2015_bhagavatula_tabel"
-  },
-  {
-    "type": "cite",
-    "source": "Ell",
-    "source_date": "2017-01-01",
-    "target": "Ritze",
-    "target_date": "2015-01-01",
-    "value": 1,
-    "source_id": "2017_ell_towards",
-    "target_id": "2015_ritze_matching"
-  },
-  {
-    "type": "cite",
     "source": "Lehmberg",
     "source_date": "2017-01-01",
     "target": "Bhagavatula",
@@ -1528,6 +868,26 @@
     "value": 1,
     "source_id": "2017_lehmberg_stitching",
     "target_id": "2015_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Ritze",
+    "source_date": "2017-01-01",
+    "target": "Ritze",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2017_ritze_matching",
+    "target_id": "2015_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Lehmberg",
+    "source_date": "2017-01-01",
+    "target": "Ritze",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2017_lehmberg_stitching",
+    "target_id": "2017_ritze_matching"
   },
   {
     "type": "cite",
@@ -1544,20 +904,10 @@
     "source": "Zhang",
     "source_date": "2017-01-01",
     "target": "Zhang",
-    "target_date": "2018-01-01",
+    "target_date": "2020-01-01",
     "value": 1,
     "source_id": "2017_zhang_effective",
-    "target_id": "2018_zhang_ad"
-  },
-  {
-    "type": "cite",
-    "source": "Zhang",
-    "source_date": "2018-01-01",
-    "target": "Cafarella",
-    "target_date": "2009-01-01",
-    "value": 1,
-    "source_id": "2018_zhang_ad",
-    "target_id": "2009_cafarella_data"
+    "target_id": "2020_zhang_novel"
   },
   {
     "type": "cite",
@@ -1591,12 +941,12 @@
   },
   {
     "type": "cite",
-    "source": "Zhang",
+    "source": "R\u00fcmmele",
     "source_date": "2018-01-01",
     "target": "Limaye",
     "target_date": "2010-01-01",
     "value": 1,
-    "source_id": "2018_zhang_ad",
+    "source_id": "2018_rummele_evaluating",
     "target_id": "2010_limaye_annotating"
   },
   {
@@ -1611,83 +961,23 @@
   },
   {
     "type": "cite",
-    "source": "Zhang",
-    "source_date": "2018-01-01",
-    "target": "Crestan",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2018_zhang_ad",
-    "target_id": "2011_crestan_web-scale"
-  },
-  {
-    "type": "cite",
-    "source": "Zhang",
+    "source": "R\u00fcmmele",
     "source_date": "2018-01-01",
     "target": "Venetis",
     "target_date": "2011-01-01",
     "value": 1,
-    "source_id": "2018_zhang_ad",
+    "source_id": "2018_rummele_evaluating",
     "target_id": "2011_venetis_recovering"
   },
   {
     "type": "cite",
-    "source": "Kacprzak",
+    "source": "R\u00fcmmele",
     "source_date": "2018-01-01",
-    "target": "Goel",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2018_kacprzak_making",
-    "target_id": "2012_goel_exploiting"
-  },
-  {
-    "type": "cite",
-    "source": "Kacprzak",
-    "source_date": "2018-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2018_kacprzak_making",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
-    "source": "Luo",
-    "source_date": "2018-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2018_luo_cross-lingual",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
-    "source": "Zhang",
-    "source_date": "2018-01-01",
-    "target": "Pimplikar",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2018_zhang_ad",
-    "target_id": "2012_pimplikar_answering"
-  },
-  {
-    "type": "cite",
-    "source": "Kacprzak",
-    "source_date": "2018-01-01",
-    "target": "Adelfio",
+    "target": "Mulwad",
     "target_date": "2013-01-01",
     "value": 1,
-    "source_id": "2018_kacprzak_making",
-    "target_id": "2013_adelfio_schema"
-  },
-  {
-    "type": "cite",
-    "source": "Zhang",
-    "source_date": "2018-01-01",
-    "target": "Zwicklbauer",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2018_zhang_ad",
-    "target_id": "2013_zwicklbauer_towards"
+    "source_id": "2018_rummele_evaluating",
+    "target_id": "2013_mulwad_semantic"
   },
   {
     "type": "cite",
@@ -1697,16 +987,6 @@
     "target_date": "2014-01-01",
     "value": 1,
     "source_id": "2018_luo_cross-lingual",
-    "target_id": "2014_sekhavat_knowledge"
-  },
-  {
-    "type": "cite",
-    "source": "Zhang",
-    "source_date": "2018-01-01",
-    "target": "Sekhavat",
-    "target_date": "2014-01-01",
-    "value": 1,
-    "source_id": "2018_zhang_ad",
     "target_id": "2014_sekhavat_knowledge"
   },
   {
@@ -1751,13 +1031,23 @@
   },
   {
     "type": "cite",
-    "source": "Zhang",
+    "source": "R\u00fcmmele",
     "source_date": "2018-01-01",
-    "target": "Bhagavatula",
+    "target": "Ramnandan",
     "target_date": "2015-01-01",
     "value": 1,
-    "source_id": "2018_zhang_ad",
-    "target_id": "2015_bhagavatula_tabel"
+    "source_id": "2018_rummele_evaluating",
+    "target_id": "2015_ramnandan_assigning"
+  },
+  {
+    "type": "cite",
+    "source": "R\u00fcmmele",
+    "source_date": "2018-01-01",
+    "target": "Ritze",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2018_rummele_evaluating",
+    "target_id": "2015_ritze_matching"
   },
   {
     "type": "cite",
@@ -1781,6 +1071,36 @@
   },
   {
     "type": "cite",
+    "source": "Luo",
+    "source_date": "2018-01-01",
+    "target": "Wu",
+    "target_date": "2016-01-01",
+    "value": 1,
+    "source_id": "2018_luo_cross-lingual",
+    "target_id": "2016_wu_entity"
+  },
+  {
+    "type": "cite",
+    "source": "R\u00fcmmele",
+    "source_date": "2018-01-01",
+    "target": "Pham",
+    "target_date": "2016-01-01",
+    "value": 1,
+    "source_id": "2018_rummele_evaluating",
+    "target_id": "2016_pham_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "R\u00fcmmele",
+    "source_date": "2018-01-01",
+    "target": "Taheriyan",
+    "target_date": "2016-01-01",
+    "value": 1,
+    "source_id": "2018_rummele_evaluating",
+    "target_id": "2016_taheriyan_learning"
+  },
+  {
+    "type": "cite",
     "source": "Kacprzak",
     "source_date": "2018-01-01",
     "target": "Efthymiou",
@@ -1790,14 +1110,14 @@
     "target_id": "2017_efthymiou_matching"
   },
   {
-    "type": "evolve",
-    "source": "Zhang",
+    "type": "cite",
+    "source": "R\u00fcmmele",
     "source_date": "2018-01-01",
-    "target": "Zhang",
-    "target_date": "2020-01-01",
+    "target": "Ritze",
+    "target_date": "2017-01-01",
     "value": 1,
-    "source_id": "2018_zhang_ad",
-    "target_id": "2020_zhang_novel"
+    "source_id": "2018_rummele_evaluating",
+    "target_id": "2017_ritze_matching"
   },
   {
     "type": "cite",
@@ -1971,36 +1291,6 @@
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2019-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2019_cremaschi_mantistable",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
-    "source": "Hulsebos",
-    "source_date": "2019-01-01",
-    "target": "Goel",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2019_hulsebos_sherlock",
-    "target_id": "2012_goel_exploiting"
-  },
-  {
-    "type": "cite",
-    "source": "Kruit",
-    "source_date": "2019-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2019_kruit_extracting",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
     "source": "Chen",
     "source_date": "2019-01-01",
     "target": "Mulwad",
@@ -2018,16 +1308,6 @@
     "value": 1,
     "source_id": "2019_chen_learning",
     "target_id": "2013_mulwad_semantic"
-  },
-  {
-    "type": "cite",
-    "source": "Chen",
-    "source_date": "2019-01-01",
-    "target": "Quercini",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2019_chen_colnet",
-    "target_id": "2013_quercini_entity"
   },
   {
     "type": "cite",
@@ -2068,16 +1348,6 @@
     "value": 1,
     "source_id": "2019_cremaschi_mantistable",
     "target_id": "2013_mulwad_semantic"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2019-01-01",
-    "target": "Quercini",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2019_cremaschi_mantistable",
-    "target_id": "2013_quercini_entity"
   },
   {
     "type": "cite",
@@ -2131,12 +1401,32 @@
   },
   {
     "type": "cite",
+    "source": "de Alwis",
+    "source_date": "2019-01-01",
+    "target": "Mulwad",
+    "target_date": "2013-01-01",
+    "value": 1,
+    "source_id": "2019_de-alwis_extracting",
+    "target_id": "2013_mulwad_semantic"
+  },
+  {
+    "type": "cite",
     "source": "Kruit",
     "source_date": "2019-01-01",
     "target": "Sekhavat",
     "target_date": "2014-01-01",
     "value": 1,
     "source_id": "2019_kruit_extracting",
+    "target_id": "2014_sekhavat_knowledge"
+  },
+  {
+    "type": "cite",
+    "source": "de Alwis",
+    "source_date": "2019-01-01",
+    "target": "Sekhavat",
+    "target_date": "2014-01-01",
+    "value": 1,
+    "source_id": "2019_de-alwis_extracting",
     "target_id": "2014_sekhavat_knowledge"
   },
   {
@@ -2201,16 +1491,6 @@
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2019-01-01",
-    "target": "Ritze",
-    "target_date": "2015-01-01",
-    "value": 1,
-    "source_id": "2019_cremaschi_semantic",
-    "target_id": "2015_ritze_matching"
-  },
-  {
-    "type": "cite",
     "source": "Hulsebos",
     "source_date": "2019-01-01",
     "target": "Ramnandan",
@@ -2228,6 +1508,16 @@
     "value": 1,
     "source_id": "2019_kruit_extracting",
     "target_id": "2015_bhagavatula_tabel"
+  },
+  {
+    "type": "cite",
+    "source": "Kruit",
+    "source_date": "2019-01-01",
+    "target": "Ran",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2019_kruit_extracting",
+    "target_id": "2015_ran_domain-specific"
   },
   {
     "type": "cite",
@@ -2287,16 +1577,6 @@
     "target_date": "2016-01-01",
     "value": 1,
     "source_id": "2019_cremaschi_mantistable",
-    "target_id": "2016_pham_semantic"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2019-01-01",
-    "target": "Pham",
-    "target_date": "2016-01-01",
-    "value": 1,
-    "source_id": "2019_cremaschi_semantic",
     "target_id": "2016_pham_semantic"
   },
   {
@@ -2343,16 +1623,6 @@
     "type": "cite",
     "source": "Takeoka",
     "source_date": "2019-01-01",
-    "target": "Neumaier",
-    "target_date": "2016-01-01",
-    "value": 1,
-    "source_id": "2019_takeoka_meimei",
-    "target_id": "2016_neumaier_multi-level"
-  },
-  {
-    "type": "cite",
-    "source": "Takeoka",
-    "source_date": "2019-01-01",
     "target": "Pham",
     "target_date": "2016-01-01",
     "value": 1,
@@ -2411,13 +1681,13 @@
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Hulsebos",
     "source_date": "2019-01-01",
-    "target": "Zhang",
+    "target": "Ritze",
     "target_date": "2017-01-01",
     "value": 1,
-    "source_id": "2019_cremaschi_semantic",
-    "target_id": "2017_zhang_effective"
+    "source_id": "2019_hulsebos_sherlock",
+    "target_id": "2017_ritze_matching"
   },
   {
     "type": "cite",
@@ -2501,6 +1771,26 @@
   },
   {
     "type": "cite",
+    "source": "de Alwis",
+    "source_date": "2019-01-01",
+    "target": "Efthymiou",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2019_de-alwis_extracting",
+    "target_id": "2017_efthymiou_matching"
+  },
+  {
+    "type": "cite",
+    "source": "de Alwis",
+    "source_date": "2019-01-01",
+    "target": "Zhang",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2019_de-alwis_extracting",
+    "target_id": "2017_zhang_effective"
+  },
+  {
+    "type": "cite",
     "source": "Chen",
     "source_date": "2019-01-01",
     "target": "Luo",
@@ -2511,6 +1801,16 @@
   },
   {
     "type": "cite",
+    "source": "Takeoka",
+    "source_date": "2019-01-01",
+    "target": "R\u00fcmmele",
+    "target_date": "2018-01-01",
+    "value": 1,
+    "source_id": "2019_takeoka_meimei",
+    "target_id": "2018_rummele_evaluating"
+  },
+  {
+    "type": "cite",
     "source": "Chen",
     "source_date": "2019-01-01",
     "target": "Chen",
@@ -2518,16 +1818,6 @@
     "value": 1,
     "source_id": "2019_chen_learning",
     "target_id": "2019_chen_colnet"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2019-01-01",
-    "target": "Cremaschi",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2019_cremaschi_semantic",
-    "target_id": "2019_cremaschi_mantistable"
   },
   {
     "type": "cite",
@@ -2581,6 +1871,16 @@
   },
   {
     "type": "evolve",
+    "source": "Kruit",
+    "source_date": "2019-01-01",
+    "target": "Kruit",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2019_kruit_extracting",
+    "target_id": "2020_kruit_tab2know"
+  },
+  {
+    "type": "evolve",
     "source": "Nguyen",
     "source_date": "2019-01-01",
     "target": "Nguyen",
@@ -2598,6 +1898,16 @@
     "value": 1,
     "source_id": "2019_steenwinckel_csv2kg",
     "target_id": "2021_steenwinckel_magic"
+  },
+  {
+    "type": "evolve",
+    "source": "Hulsebos",
+    "source_date": "2019-01-01",
+    "target": "Hulsebos",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2019_hulsebos_sherlock",
+    "target_id": "2023_hulsebos_gittables"
   },
   {
     "type": "cite",
@@ -2651,13 +1961,33 @@
   },
   {
     "type": "cite",
-    "source": "Khurana",
+    "source": "Kruit",
     "source_date": "2020-01-01",
     "target": "Limaye",
     "target_date": "2010-01-01",
     "value": 1,
-    "source_id": "2020_khurana_semantic",
+    "source_id": "2020_kruit_tab2know",
     "target_id": "2010_limaye_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Xie",
+    "source_date": "2020-01-01",
+    "target": "Limaye",
+    "target_date": "2010-01-01",
+    "value": 1,
+    "source_id": "2020_xie_joint",
+    "target_id": "2010_limaye_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Xie",
+    "source_date": "2020-01-01",
+    "target": "Syed",
+    "target_date": "2010-01-01",
+    "value": 1,
+    "source_id": "2020_xie_joint",
+    "target_id": "2010_syed_exploiting"
   },
   {
     "type": "cite",
@@ -2697,16 +2027,6 @@
     "target_date": "2011-01-01",
     "value": 1,
     "source_id": "2020_eslahi_annotating",
-    "target_id": "2011_venetis_recovering"
-  },
-  {
-    "type": "cite",
-    "source": "Khurana",
-    "source_date": "2020-01-01",
-    "target": "Venetis",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2020_khurana_semantic",
     "target_id": "2011_venetis_recovering"
   },
   {
@@ -2753,26 +2073,6 @@
     "type": "cite",
     "source": "Cremaschi",
     "source_date": "2020-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2020_cremaschi_a",
-    "target_id": "2012_wang_understanding"
-  },
-  {
-    "type": "cite",
-    "source": "Zhang",
-    "source_date": "2020-01-01",
-    "target": "Goel",
-    "target_date": "2012-01-01",
-    "value": 1,
-    "source_id": "2020_zhang_sato",
-    "target_id": "2012_goel_exploiting"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2020-01-01",
     "target": "Deng",
     "target_date": "2013-01-01",
     "value": 1,
@@ -2791,23 +2091,13 @@
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Xie",
     "source_date": "2020-01-01",
-    "target": "Quercini",
+    "target": "Mulwad",
     "target_date": "2013-01-01",
     "value": 1,
-    "source_id": "2020_cremaschi_a",
-    "target_id": "2013_quercini_entity"
-  },
-  {
-    "type": "cite",
-    "source": "Khurana",
-    "source_date": "2020-01-01",
-    "target": "Deng",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2020_khurana_semantic",
-    "target_id": "2013_deng_scalable"
+    "source_id": "2020_xie_joint",
+    "target_id": "2013_mulwad_semantic"
   },
   {
     "type": "cite",
@@ -2818,26 +2108,6 @@
     "value": 1,
     "source_id": "2020_zhang_novel",
     "target_id": "2013_mulwad_semantic"
-  },
-  {
-    "type": "cite",
-    "source": "Zhang",
-    "source_date": "2020-01-01",
-    "target": "Quercini",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2020_zhang_novel",
-    "target_id": "2013_quercini_entity"
-  },
-  {
-    "type": "cite",
-    "source": "Zhang",
-    "source_date": "2020-01-01",
-    "target": "Zhang",
-    "target_date": "2013-01-01",
-    "value": 1,
-    "source_id": "2020_zhang_novel",
-    "target_id": "2013_zhang_infogather"
   },
   {
     "type": "cite",
@@ -2961,13 +2231,53 @@
   },
   {
     "type": "cite",
-    "source": "Khurana",
+    "source": "Knani",
+    "source_date": "2020-01-01",
+    "target": "Bhagavatula",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2020_knani_a",
+    "target_id": "2015_bhagavatula_tabel"
+  },
+  {
+    "type": "cite",
+    "source": "Knani",
     "source_date": "2020-01-01",
     "target": "Ritze",
     "target_date": "2015-01-01",
     "value": 1,
-    "source_id": "2020_khurana_semantic",
+    "source_id": "2020_knani_a",
     "target_id": "2015_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Kruit",
+    "source_date": "2020-01-01",
+    "target": "Bhagavatula",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2020_kruit_tab2know",
+    "target_id": "2015_bhagavatula_tabel"
+  },
+  {
+    "type": "cite",
+    "source": "Kruit",
+    "source_date": "2020-01-01",
+    "target": "Ritze",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2020_kruit_tab2know",
+    "target_id": "2015_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Xie",
+    "source_date": "2020-01-01",
+    "target": "Bhagavatula",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2020_xie_joint",
+    "target_id": "2015_bhagavatula_tabel"
   },
   {
     "type": "cite",
@@ -3033,16 +2343,6 @@
     "type": "cite",
     "source": "Cremaschi",
     "source_date": "2020-01-01",
-    "target": "Neumaier",
-    "target_date": "2016-01-01",
-    "value": 1,
-    "source_id": "2020_cremaschi_a",
-    "target_id": "2016_neumaier_multi-level"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2020-01-01",
     "target": "Pham",
     "target_date": "2016-01-01",
     "value": 1,
@@ -3061,13 +2361,13 @@
   },
   {
     "type": "cite",
-    "source": "Khurana",
+    "source": "Xie",
     "source_date": "2020-01-01",
-    "target": "Neumaier",
+    "target": "Wu",
     "target_date": "2016-01-01",
     "value": 1,
-    "source_id": "2020_khurana_semantic",
-    "target_id": "2016_neumaier_multi-level"
+    "source_id": "2020_xie_joint",
+    "target_id": "2016_wu_entity"
   },
   {
     "type": "cite",
@@ -3123,6 +2423,16 @@
     "type": "cite",
     "source": "Cremaschi",
     "source_date": "2020-01-01",
+    "target": "Ritze",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2020_cremaschi_a",
+    "target_id": "2017_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Cremaschi",
+    "source_date": "2020-01-01",
     "target": "Zhang",
     "target_date": "2017-01-01",
     "value": 1,
@@ -3161,12 +2471,62 @@
   },
   {
     "type": "cite",
-    "source": "Khurana",
+    "source": "Knani",
     "source_date": "2020-01-01",
     "target": "Efthymiou",
     "target_date": "2017-01-01",
     "value": 1,
-    "source_id": "2020_khurana_semantic",
+    "source_id": "2020_knani_a",
+    "target_id": "2017_efthymiou_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Knani",
+    "source_date": "2020-01-01",
+    "target": "Zhang",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2020_knani_a",
+    "target_id": "2017_zhang_effective"
+  },
+  {
+    "type": "cite",
+    "source": "Kruit",
+    "source_date": "2020-01-01",
+    "target": "Efthymiou",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2020_kruit_tab2know",
+    "target_id": "2017_efthymiou_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Kruit",
+    "source_date": "2020-01-01",
+    "target": "Zhang",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2020_kruit_tab2know",
+    "target_id": "2017_zhang_effective"
+  },
+  {
+    "type": "cite",
+    "source": "Shigapov",
+    "source_date": "2020-01-01",
+    "target": "Ritze",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2020_shigapov_bbw",
+    "target_id": "2017_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Xie",
+    "source_date": "2020-01-01",
+    "target": "Efthymiou",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2020_xie_joint",
     "target_id": "2017_efthymiou_matching"
   },
   {
@@ -3181,33 +2541,43 @@
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2020-01-01",
-    "target": "Zhang",
-    "target_date": "2018-01-01",
-    "value": 1,
-    "source_id": "2020_cremaschi_a",
-    "target_id": "2018_zhang_ad"
-  },
-  {
-    "type": "cite",
-    "source": "Khurana",
-    "source_date": "2020-01-01",
-    "target": "Kacprzak",
-    "target_date": "2018-01-01",
-    "value": 1,
-    "source_id": "2020_khurana_semantic",
-    "target_id": "2018_kacprzak_making"
-  },
-  {
-    "type": "cite",
     "source": "Zhang",
     "source_date": "2020-01-01",
-    "target": "Zhang",
-    "target_date": "2018-01-01",
+    "target": "Ritze",
+    "target_date": "2017-01-01",
     "value": 1,
     "source_id": "2020_zhang_novel",
-    "target_id": "2018_zhang_ad"
+    "target_id": "2017_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Knani",
+    "source_date": "2020-01-01",
+    "target": "Luo",
+    "target_date": "2018-01-01",
+    "value": 1,
+    "source_id": "2020_knani_a",
+    "target_id": "2018_luo_cross-lingual"
+  },
+  {
+    "type": "cite",
+    "source": "Kruit",
+    "source_date": "2020-01-01",
+    "target": "Luo",
+    "target_date": "2018-01-01",
+    "value": 1,
+    "source_id": "2020_kruit_tab2know",
+    "target_id": "2018_luo_cross-lingual"
+  },
+  {
+    "type": "cite",
+    "source": "Xie",
+    "source_date": "2020-01-01",
+    "target": "Luo",
+    "target_date": "2018-01-01",
+    "value": 1,
+    "source_id": "2020_xie_joint",
+    "target_id": "2018_luo_cross-lingual"
   },
   {
     "type": "cite",
@@ -3381,63 +2751,33 @@
   },
   {
     "type": "cite",
-    "source": "Khurana",
+    "source": "Knani",
     "source_date": "2020-01-01",
     "target": "Chen",
     "target_date": "2019-01-01",
     "value": 1,
-    "source_id": "2020_khurana_semantic",
+    "source_id": "2020_knani_a",
     "target_id": "2019_chen_colnet"
   },
   {
     "type": "cite",
-    "source": "Khurana",
+    "source": "Kruit",
     "source_date": "2020-01-01",
     "target": "Chen",
     "target_date": "2019-01-01",
     "value": 1,
-    "source_id": "2020_khurana_semantic",
-    "target_id": "2019_chen_learning"
+    "source_id": "2020_kruit_tab2know",
+    "target_id": "2019_chen_colnet"
   },
   {
     "type": "cite",
-    "source": "Khurana",
+    "source": "Kruit",
     "source_date": "2020-01-01",
-    "target": "Cremaschi",
+    "target": "Kruit",
     "target_date": "2019-01-01",
     "value": 1,
-    "source_id": "2020_khurana_semantic",
-    "target_id": "2019_cremaschi_mantistable"
-  },
-  {
-    "type": "cite",
-    "source": "Khurana",
-    "source_date": "2020-01-01",
-    "target": "Hulsebos",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2020_khurana_semantic",
-    "target_id": "2019_hulsebos_sherlock"
-  },
-  {
-    "type": "cite",
-    "source": "Khurana",
-    "source_date": "2020-01-01",
-    "target": "Morikawa",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2020_khurana_semantic",
-    "target_id": "2019_morikawa_semantic"
-  },
-  {
-    "type": "cite",
-    "source": "Khurana",
-    "source_date": "2020-01-01",
-    "target": "Nguyen",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2020_khurana_semantic",
-    "target_id": "2019_nguyen_mtab"
+    "source_id": "2020_kruit_tab2know",
+    "target_id": "2019_kruit_extracting"
   },
   {
     "type": "cite",
@@ -3610,6 +2950,16 @@
     "target_id": "2020_cremaschi_a"
   },
   {
+    "type": "cite",
+    "source": "Knani",
+    "source_date": "2020-01-01",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2020_knani_a",
+    "target_id": "2020_zhang_novel"
+  },
+  {
     "type": "evolve",
     "source": "Abdelmageed",
     "source_date": "2020-01-01",
@@ -3691,6 +3041,16 @@
   },
   {
     "type": "cite",
+    "source": "Khurana",
+    "source_date": "2021-01-01",
+    "target": "Limaye",
+    "target_date": "2010-01-01",
+    "value": 1,
+    "source_id": "2020_khurana_semantic",
+    "target_id": "2010_limaye_annotating"
+  },
+  {
+    "type": "cite",
     "source": "Wang",
     "source_date": "2021-01-01",
     "target": "Limaye",
@@ -3721,6 +3081,16 @@
   },
   {
     "type": "cite",
+    "source": "Khurana",
+    "source_date": "2021-01-01",
+    "target": "Venetis",
+    "target_date": "2011-01-01",
+    "value": 1,
+    "source_id": "2020_khurana_semantic",
+    "target_id": "2011_venetis_recovering"
+  },
+  {
+    "type": "cite",
     "source": "Wang",
     "source_date": "2021-01-01",
     "target": "Venetis",
@@ -3748,6 +3118,16 @@
     "value": 1,
     "source_id": "2021_baazouzi_kepler-asi",
     "target_id": "2012_knoblock_semi-automatically"
+  },
+  {
+    "type": "cite",
+    "source": "Khurana",
+    "source_date": "2021-01-01",
+    "target": "Deng",
+    "target_date": "2013-01-01",
+    "value": 1,
+    "source_id": "2020_khurana_semantic",
+    "target_id": "2013_deng_scalable"
   },
   {
     "type": "cite",
@@ -3811,6 +3191,36 @@
   },
   {
     "type": "cite",
+    "source": "Cutrona",
+    "source_date": "2021-01-01",
+    "target": "Bhagavatula",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2021_cutrona_nest",
+    "target_id": "2015_bhagavatula_tabel"
+  },
+  {
+    "type": "cite",
+    "source": "Cutrona",
+    "source_date": "2021-01-01",
+    "target": "Ritze",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2021_cutrona_nest",
+    "target_id": "2015_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Khurana",
+    "source_date": "2021-01-01",
+    "target": "Ritze",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2020_khurana_semantic",
+    "target_id": "2015_ritze_matching"
+  },
+  {
+    "type": "cite",
     "source": "Nguyen",
     "source_date": "2021-01-01",
     "target": "Ritze",
@@ -3931,13 +3341,33 @@
   },
   {
     "type": "cite",
-    "source": "Heist",
+    "source": "Cutrona",
     "source_date": "2021-01-01",
-    "target": "Lehmberg",
+    "target": "Efthymiou",
     "target_date": "2017-01-01",
     "value": 1,
-    "source_id": "2021_heist_information",
-    "target_id": "2017_lehmberg_stitching"
+    "source_id": "2021_cutrona_nest",
+    "target_id": "2017_efthymiou_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Cutrona",
+    "source_date": "2021-01-01",
+    "target": "Zhang",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2021_cutrona_nest",
+    "target_id": "2017_zhang_effective"
+  },
+  {
+    "type": "cite",
+    "source": "Khurana",
+    "source_date": "2021-01-01",
+    "target": "Efthymiou",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2020_khurana_semantic",
+    "target_id": "2017_efthymiou_matching"
   },
   {
     "type": "cite",
@@ -3963,6 +3393,16 @@
     "type": "cite",
     "source": "Wang",
     "source_date": "2021-01-01",
+    "target": "Ritze",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2021_wang_tcn",
+    "target_id": "2017_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2021-01-01",
     "target": "Zhang",
     "target_date": "2017-01-01",
     "value": 1,
@@ -3973,11 +3413,41 @@
     "type": "cite",
     "source": "Zhou",
     "source_date": "2021-01-01",
+    "target": "Ritze",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2021_zhou_tabular",
+    "target_id": "2017_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Zhou",
+    "source_date": "2021-01-01",
     "target": "Zhang",
     "target_date": "2017-01-01",
     "value": 1,
     "source_id": "2021_zhou_tabular",
     "target_id": "2017_zhang_effective"
+  },
+  {
+    "type": "cite",
+    "source": "Khurana",
+    "source_date": "2021-01-01",
+    "target": "Kacprzak",
+    "target_date": "2018-01-01",
+    "value": 1,
+    "source_id": "2020_khurana_semantic",
+    "target_id": "2018_kacprzak_making"
+  },
+  {
+    "type": "cite",
+    "source": "Zhou",
+    "source_date": "2021-01-01",
+    "target": "R\u00fcmmele",
+    "target_date": "2018-01-01",
+    "value": 1,
+    "source_id": "2021_zhou_tabular",
+    "target_id": "2018_rummele_evaluating"
   },
   {
     "type": "cite",
@@ -4068,6 +3538,106 @@
     "value": 1,
     "source_id": "2021_baazouzi_kepler-asi",
     "target_id": "2019_chen_learning"
+  },
+  {
+    "type": "cite",
+    "source": "Cutrona",
+    "source_date": "2021-01-01",
+    "target": "Chabot",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2021_cutrona_nest",
+    "target_id": "2019_chabot_dagobah"
+  },
+  {
+    "type": "cite",
+    "source": "Cutrona",
+    "source_date": "2021-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2021_cutrona_nest",
+    "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Cutrona",
+    "source_date": "2021-01-01",
+    "target": "Nguyen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2021_cutrona_nest",
+    "target_id": "2019_nguyen_mtab"
+  },
+  {
+    "type": "cite",
+    "source": "Cutrona",
+    "source_date": "2021-01-01",
+    "target": "Thawani",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2021_cutrona_nest",
+    "target_id": "2019_thawani_entity"
+  },
+  {
+    "type": "cite",
+    "source": "Khurana",
+    "source_date": "2021-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2020_khurana_semantic",
+    "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Khurana",
+    "source_date": "2021-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2020_khurana_semantic",
+    "target_id": "2019_chen_learning"
+  },
+  {
+    "type": "cite",
+    "source": "Khurana",
+    "source_date": "2021-01-01",
+    "target": "Cremaschi",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2020_khurana_semantic",
+    "target_id": "2019_cremaschi_mantistable"
+  },
+  {
+    "type": "cite",
+    "source": "Khurana",
+    "source_date": "2021-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2020_khurana_semantic",
+    "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
+    "source": "Khurana",
+    "source_date": "2021-01-01",
+    "target": "Morikawa",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2020_khurana_semantic",
+    "target_id": "2019_morikawa_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Khurana",
+    "source_date": "2021-01-01",
+    "target": "Nguyen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2020_khurana_semantic",
+    "target_id": "2019_nguyen_mtab"
   },
   {
     "type": "cite",
@@ -4301,13 +3871,13 @@
   },
   {
     "type": "cite",
-    "source": "Heist",
+    "source": "Cutrona",
     "source_date": "2021-01-01",
-    "target": "Zhang",
+    "target": "Cremaschi",
     "target_date": "2020-01-01",
     "value": 1,
-    "source_id": "2021_heist_information",
-    "target_id": "2020_zhang_novel"
+    "source_id": "2021_cutrona_nest",
+    "target_id": "2020_cremaschi_a"
   },
   {
     "type": "cite",
@@ -4550,6 +4120,16 @@
     "target_id": "2021_wang_tcn"
   },
   {
+    "type": "cite",
+    "source": "Cutrona",
+    "source_date": "2021-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2021_cutrona_nest",
+    "target_id": "2022_deng_turl"
+  },
+  {
     "type": "evolve",
     "source": "Abdelmageed",
     "source_date": "2021-01-01",
@@ -4571,6 +4151,16 @@
   },
   {
     "type": "evolve",
+    "source": "Avogadro",
+    "source_date": "2021-01-01",
+    "target": "Avogadro",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2021_avogadro_mantistable",
+    "target_id": "2023_avogadro_estimating"
+  },
+  {
+    "type": "evolve",
     "source": "Baazouzi",
     "source_date": "2021-01-01",
     "target": "Baazouzi",
@@ -4581,26 +4171,6 @@
   },
   {
     "type": "evolve",
-    "source": "Avogadro",
-    "source_date": "2021-01-01",
-    "target": "Avogadro",
-    "target_date": "2024-01-01",
-    "value": 1,
-    "source_id": "2021_avogadro_mantistable",
-    "target_id": "2024_avogadro_featurevector"
-  },
-  {
-    "type": "evolve",
-    "source": "Li",
-    "source_date": "2021-01-01",
-    "target": "Li",
-    "target_date": "2024-01-01",
-    "value": 1,
-    "source_id": "2021_li_deep",
-    "target_id": "2024_li_table-gpt"
-  },
-  {
-    "type": "evolve",
     "source": "Nguyen",
     "source_date": "2021-01-01",
     "target": "Nguyen",
@@ -4608,6 +4178,36 @@
     "value": 1,
     "source_id": "2021_nguyen_semtab",
     "target_id": "2024_nguyen_mtab4d"
+  },
+  {
+    "type": "evolve",
+    "source": "Wang",
+    "source_date": "2021-01-01",
+    "target": "Wang",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2021_wang_tcn",
+    "target_id": "2024_wang_kglink"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2022-01-01",
+    "target": "Limaye",
+    "target_date": "2010-01-01",
+    "value": 1,
+    "source_id": "2022_alobaid_balancing",
+    "target_id": "2010_limaye_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2022-01-01",
+    "target": "Syed",
+    "target_date": "2010-01-01",
+    "value": 1,
+    "source_id": "2022_alobaid_balancing",
+    "target_id": "2010_syed_exploiting"
   },
   {
     "type": "cite",
@@ -4641,6 +4241,26 @@
   },
   {
     "type": "cite",
+    "source": "Mertens",
+    "source_date": "2022-01-01",
+    "target": "Limaye",
+    "target_date": "2010-01-01",
+    "value": 1,
+    "source_id": "2022_mertens_a",
+    "target_id": "2010_limaye_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Sharma",
+    "source_date": "2022-01-01",
+    "target": "Limaye",
+    "target_date": "2010-01-01",
+    "value": 1,
+    "source_id": "2022_sharma_semint",
+    "target_id": "2010_limaye_annotating"
+  },
+  {
+    "type": "cite",
     "source": "Suhara",
     "source_date": "2022-01-01",
     "target": "Limaye",
@@ -4648,6 +4268,16 @@
     "value": 1,
     "source_id": "2022_suhara_annotating",
     "target_id": "2010_limaye_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2022-01-01",
+    "target": "Venetis",
+    "target_date": "2011-01-01",
+    "value": 1,
+    "source_id": "2022_alobaid_balancing",
+    "target_id": "2011_venetis_recovering"
   },
   {
     "type": "cite",
@@ -4661,13 +4291,13 @@
   },
   {
     "type": "cite",
-    "source": "Gottschalk",
+    "source": "Alobaid",
     "source_date": "2022-01-01",
-    "target": "Knoblock",
-    "target_date": "2012-01-01",
+    "target": "Deng",
+    "target_date": "2013-01-01",
     "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
-    "target_id": "2012_knoblock_semi-automatically"
+    "source_id": "2022_alobaid_balancing",
+    "target_id": "2013_deng_scalable"
   },
   {
     "type": "cite",
@@ -4681,42 +4311,82 @@
   },
   {
     "type": "cite",
-    "source": "Deng",
+    "source": "Mertens",
     "source_date": "2022-01-01",
-    "target": "Bhagavatula",
-    "target_date": "2015-01-01",
+    "target": "Deng",
+    "target_date": "2013-01-01",
     "value": 1,
-    "source_id": "2022_deng_turl",
-    "target_id": "2015_bhagavatula_tabel"
+    "source_id": "2022_mertens_a",
+    "target_id": "2013_deng_scalable"
   },
   {
     "type": "cite",
-    "source": "Deng",
+    "source": "Sharma",
+    "source_date": "2022-01-01",
+    "target": "Mulwad",
+    "target_date": "2013-01-01",
+    "value": 1,
+    "source_id": "2022_sharma_semint",
+    "target_id": "2013_mulwad_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Abuoda",
     "source_date": "2022-01-01",
     "target": "Ritze",
     "target_date": "2015-01-01",
     "value": 1,
-    "source_id": "2022_deng_turl",
+    "source_id": "2022_abuoda_accelerating",
     "target_id": "2015_ritze_matching"
   },
   {
     "type": "cite",
-    "source": "Gottschalk",
+    "source": "Alobaid",
     "source_date": "2022-01-01",
     "target": "Ramnandan",
     "target_date": "2015-01-01",
     "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
+    "source_id": "2022_alobaid_balancing",
     "target_id": "2015_ramnandan_assigning"
   },
   {
     "type": "cite",
-    "source": "Gottschalk",
+    "source": "Alobaid",
     "source_date": "2022-01-01",
     "target": "Ritze",
     "target_date": "2015-01-01",
     "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
+    "source_id": "2022_alobaid_balancing",
+    "target_id": "2015_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2022-01-01",
+    "target": "Ritze",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2022_dash_permutation",
+    "target_id": "2015_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Deng",
+    "source_date": "2022-01-01",
+    "target": "Bhagavatula",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2022_deng_turl",
+    "target_id": "2015_bhagavatula_tabel"
+  },
+  {
+    "type": "cite",
+    "source": "Deng",
+    "source_date": "2022-01-01",
+    "target": "Ritze",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2022_deng_turl",
     "target_id": "2015_ritze_matching"
   },
   {
@@ -4751,82 +4421,112 @@
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Ren",
     "source_date": "2022-01-01",
-    "target": "Neumaier",
-    "target_date": "2016-01-01",
+    "target": "Ritze",
+    "target_date": "2015-01-01",
     "value": 1,
-    "source_id": "2022_cremaschi_s-elbat",
-    "target_id": "2016_neumaier_multi-level"
+    "source_id": "2022_ren_a",
+    "target_id": "2015_ritze_matching"
   },
   {
     "type": "cite",
-    "source": "Gottschalk",
+    "source": "Alobaid",
+    "source_date": "2022-01-01",
+    "target": "Ermilov",
+    "target_date": "2016-01-01",
+    "value": 1,
+    "source_id": "2022_alobaid_balancing",
+    "target_id": "2016_ermilov_taipan"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
     "source_date": "2022-01-01",
     "target": "Pham",
     "target_date": "2016-01-01",
     "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
+    "source_id": "2022_alobaid_balancing",
     "target_id": "2016_pham_semantic"
   },
   {
     "type": "cite",
-    "source": "Gottschalk",
+    "source": "Alobaid",
     "source_date": "2022-01-01",
     "target": "Taheriyan",
     "target_date": "2016-01-01",
     "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
+    "source_id": "2022_alobaid_balancing",
     "target_id": "2016_taheriyan_learning"
   },
   {
     "type": "cite",
-    "source": "Gottschalk",
-    "source_date": "2022-01-01",
-    "target": "Taheriyan",
-    "target_date": "2016-01-01",
-    "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
-    "target_id": "2016_taheriyan_leveraging"
-  },
-  {
-    "type": "cite",
-    "source": "Deng",
+    "source": "Abuoda",
     "source_date": "2022-01-01",
     "target": "Efthymiou",
     "target_date": "2017-01-01",
     "value": 1,
-    "source_id": "2022_deng_turl",
+    "source_id": "2022_abuoda_accelerating",
     "target_id": "2017_efthymiou_matching"
   },
   {
     "type": "cite",
-    "source": "Deng",
+    "source": "Alobaid",
+    "source_date": "2022-01-01",
+    "target": "Ritze",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2022_alobaid_balancing",
+    "target_id": "2017_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
     "source_date": "2022-01-01",
     "target": "Zhang",
     "target_date": "2017-01-01",
     "value": 1,
-    "source_id": "2022_deng_turl",
+    "source_id": "2022_alobaid_balancing",
     "target_id": "2017_zhang_effective"
   },
   {
     "type": "cite",
-    "source": "Gottschalk",
+    "source": "Dash",
     "source_date": "2022-01-01",
     "target": "Efthymiou",
     "target_date": "2017-01-01",
     "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
+    "source_id": "2022_dash_permutation",
     "target_id": "2017_efthymiou_matching"
   },
   {
     "type": "cite",
-    "source": "Gottschalk",
+    "source": "Dash",
     "source_date": "2022-01-01",
     "target": "Zhang",
     "target_date": "2017-01-01",
     "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
+    "source_id": "2022_dash_permutation",
+    "target_id": "2017_zhang_effective"
+  },
+  {
+    "type": "cite",
+    "source": "Deng",
+    "source_date": "2022-01-01",
+    "target": "Efthymiou",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2022_deng_turl",
+    "target_id": "2017_efthymiou_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Deng",
+    "source_date": "2022-01-01",
+    "target": "Zhang",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2022_deng_turl",
     "target_id": "2017_zhang_effective"
   },
   {
@@ -4853,6 +4553,16 @@
     "type": "cite",
     "source": "Liu",
     "source_date": "2022-01-01",
+    "target": "Ritze",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2022_liu_radar",
+    "target_id": "2017_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Liu",
+    "source_date": "2022-01-01",
     "target": "Zhang",
     "target_date": "2017-01-01",
     "value": 1,
@@ -4861,23 +4571,113 @@
   },
   {
     "type": "cite",
-    "source": "Chen",
+    "source": "Abuoda",
     "source_date": "2022-01-01",
-    "target": "Zhang",
-    "target_date": "2018-01-01",
+    "target": "Cremaschi",
+    "target_date": "2019-01-01",
     "value": 1,
-    "source_id": "2022_chen_linkingpark",
-    "target_id": "2018_zhang_ad"
+    "source_id": "2022_abuoda_accelerating",
+    "target_id": "2019_cremaschi_mantistable"
   },
   {
     "type": "cite",
-    "source": "Gottschalk",
+    "source": "Alobaid",
     "source_date": "2022-01-01",
-    "target": "Luo",
-    "target_date": "2018-01-01",
+    "target": "Chabot",
+    "target_date": "2019-01-01",
     "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
-    "target_id": "2018_luo_cross-lingual"
+    "source_id": "2022_alobaid_balancing",
+    "target_id": "2019_chabot_dagobah"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2022-01-01",
+    "target": "Cremaschi",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_alobaid_balancing",
+    "target_id": "2019_cremaschi_mantistable"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2022-01-01",
+    "target": "Morikawa",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_alobaid_balancing",
+    "target_id": "2019_morikawa_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2022-01-01",
+    "target": "Nguyen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_alobaid_balancing",
+    "target_id": "2019_nguyen_mtab"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2022-01-01",
+    "target": "Oliveira",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_alobaid_balancing",
+    "target_id": "2019_oliveira_adog"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2022-01-01",
+    "target": "Steenwinckel",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_alobaid_balancing",
+    "target_id": "2019_steenwinckel_csv2kg"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2022-01-01",
+    "target": "Thawani",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_alobaid_balancing",
+    "target_id": "2019_thawani_entity"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2022-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_dash_permutation",
+    "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2022-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_dash_permutation",
+    "target_id": "2019_chen_learning"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2022-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_dash_permutation",
+    "target_id": "2019_hulsebos_sherlock"
   },
   {
     "type": "cite",
@@ -4901,56 +4701,6 @@
   },
   {
     "type": "cite",
-    "source": "Gottschalk",
-    "source_date": "2022-01-01",
-    "target": "Chabot",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
-    "target_id": "2019_chabot_dagobah"
-  },
-  {
-    "type": "cite",
-    "source": "Gottschalk",
-    "source_date": "2022-01-01",
-    "target": "Chen",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
-    "target_id": "2019_chen_colnet"
-  },
-  {
-    "type": "cite",
-    "source": "Gottschalk",
-    "source_date": "2022-01-01",
-    "target": "Hulsebos",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
-    "target_id": "2019_hulsebos_sherlock"
-  },
-  {
-    "type": "cite",
-    "source": "Gottschalk",
-    "source_date": "2022-01-01",
-    "target": "Nguyen",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
-    "target_id": "2019_nguyen_mtab"
-  },
-  {
-    "type": "cite",
-    "source": "Gottschalk",
-    "source_date": "2022-01-01",
-    "target": "Steenwinckel",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
-    "target_id": "2019_steenwinckel_csv2kg"
-  },
-  {
-    "type": "cite",
     "source": "Huynh",
     "source_date": "2022-01-01",
     "target": "Chabot",
@@ -4958,6 +4708,56 @@
     "value": 1,
     "source_id": "2022_huynh_from",
     "target_id": "2019_chabot_dagobah"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2022-01-01",
+    "target": "Chabot",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_li_kgcode-tab",
+    "target_id": "2019_chabot_dagobah"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2022-01-01",
+    "target": "Cremaschi",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_li_kgcode-tab",
+    "target_id": "2019_cremaschi_mantistable"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2022-01-01",
+    "target": "Morikawa",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_li_kgcode-tab",
+    "target_id": "2019_morikawa_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2022-01-01",
+    "target": "Oliveira",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_li_kgcode-tab",
+    "target_id": "2019_oliveira_adog"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2022-01-01",
+    "target": "Steenwinckel",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_li_kgcode-tab",
+    "target_id": "2019_steenwinckel_csv2kg"
   },
   {
     "type": "cite",
@@ -4971,13 +4771,93 @@
   },
   {
     "type": "cite",
-    "source": "Sarthou-Camy",
+    "source": "Mertens",
+    "source_date": "2022-01-01",
+    "target": "Chabot",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_mertens_a",
+    "target_id": "2019_chabot_dagobah"
+  },
+  {
+    "type": "cite",
+    "source": "Mertens",
+    "source_date": "2022-01-01",
+    "target": "Nguyen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_mertens_a",
+    "target_id": "2019_nguyen_mtab"
+  },
+  {
+    "type": "cite",
+    "source": "Sharma",
+    "source_date": "2022-01-01",
+    "target": "Chabot",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_sharma_semint",
+    "target_id": "2019_chabot_dagobah"
+  },
+  {
+    "type": "cite",
+    "source": "Sharma",
     "source_date": "2022-01-01",
     "target": "Cremaschi",
     "target_date": "2019-01-01",
     "value": 1,
-    "source_id": "2021_sarthou-camy_dagobah",
+    "source_id": "2022_sharma_semint",
     "target_id": "2019_cremaschi_mantistable"
+  },
+  {
+    "type": "cite",
+    "source": "Sharma",
+    "source_date": "2022-01-01",
+    "target": "Morikawa",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_sharma_semint",
+    "target_id": "2019_morikawa_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Sharma",
+    "source_date": "2022-01-01",
+    "target": "Nguyen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_sharma_semint",
+    "target_id": "2019_nguyen_mtab"
+  },
+  {
+    "type": "cite",
+    "source": "Sharma",
+    "source_date": "2022-01-01",
+    "target": "Oliveira",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_sharma_semint",
+    "target_id": "2019_oliveira_adog"
+  },
+  {
+    "type": "cite",
+    "source": "Sharma",
+    "source_date": "2022-01-01",
+    "target": "Steenwinckel",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_sharma_semint",
+    "target_id": "2019_steenwinckel_csv2kg"
+  },
+  {
+    "type": "cite",
+    "source": "Sharma",
+    "source_date": "2022-01-01",
+    "target": "Thawani",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2022_sharma_semint",
+    "target_id": "2019_thawani_entity"
   },
   {
     "type": "cite",
@@ -5041,6 +4921,46 @@
   },
   {
     "type": "cite",
+    "source": "Abuoda",
+    "source_date": "2022-01-01",
+    "target": "Abdelmageed",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2022_abuoda_accelerating",
+    "target_id": "2020_abdelmageed_jentab"
+  },
+  {
+    "type": "cite",
+    "source": "Abuoda",
+    "source_date": "2022-01-01",
+    "target": "Chen",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2022_abuoda_accelerating",
+    "target_id": "2020_chen_linkingpark"
+  },
+  {
+    "type": "cite",
+    "source": "Abuoda",
+    "source_date": "2022-01-01",
+    "target": "Huynh",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2022_abuoda_accelerating",
+    "target_id": "2020_huynh_dagobah"
+  },
+  {
+    "type": "cite",
+    "source": "Abuoda",
+    "source_date": "2022-01-01",
+    "target": "Shigapov",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2022_abuoda_accelerating",
+    "target_id": "2020_shigapov_bbw"
+  },
+  {
+    "type": "cite",
     "source": "Cremaschi",
     "source_date": "2022-01-01",
     "target": "Cremaschi",
@@ -5061,43 +4981,53 @@
   },
   {
     "type": "cite",
-    "source": "Gottschalk",
+    "source": "Li",
+    "source_date": "2022-01-01",
+    "target": "Azzi",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2022_li_kgcode-tab",
+    "target_id": "2020_azzi_amalgam"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
     "source_date": "2022-01-01",
     "target": "Chen",
     "target_date": "2020-01-01",
     "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
+    "source_id": "2022_li_kgcode-tab",
     "target_id": "2020_chen_linkingpark"
   },
   {
     "type": "cite",
-    "source": "Gottschalk",
-    "source_date": "2022-01-01",
-    "target": "Cremaschi",
-    "target_date": "2020-01-01",
-    "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
-    "target_id": "2020_cremaschi_a"
-  },
-  {
-    "type": "cite",
-    "source": "Gottschalk",
+    "source": "Li",
     "source_date": "2022-01-01",
     "target": "Huynh",
     "target_date": "2020-01-01",
     "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
+    "source_id": "2022_li_kgcode-tab",
     "target_id": "2020_huynh_dagobah"
   },
   {
     "type": "cite",
-    "source": "Gottschalk",
+    "source": "Li",
     "source_date": "2022-01-01",
-    "target": "Zhang",
+    "target": "Tyagi",
     "target_date": "2020-01-01",
     "value": 1,
-    "source_id": "2022_gottschalk_tab2kg",
-    "target_id": "2020_zhang_novel"
+    "source_id": "2022_li_kgcode-tab",
+    "target_id": "2020_tyagi_lexma"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2022-01-01",
+    "target": "Yumusak",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2022_li_kgcode-tab",
+    "target_id": "2020_yumusak_knowledge"
   },
   {
     "type": "cite",
@@ -5158,6 +5088,76 @@
     "value": 1,
     "source_id": "2022_liu_radar",
     "target_id": "2020_shigapov_bbw"
+  },
+  {
+    "type": "cite",
+    "source": "Mertens",
+    "source_date": "2022-01-01",
+    "target": "Baazouzi",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2022_mertens_a",
+    "target_id": "2020_baazouzi_kepler-asi"
+  },
+  {
+    "type": "cite",
+    "source": "Mertens",
+    "source_date": "2022-01-01",
+    "target": "Cremaschi",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2022_mertens_a",
+    "target_id": "2020_cremaschi_mantistable"
+  },
+  {
+    "type": "cite",
+    "source": "Ren",
+    "source_date": "2022-01-01",
+    "target": "Nguyen",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2022_ren_a",
+    "target_id": "2020_nguyen_mtab4wikidata"
+  },
+  {
+    "type": "cite",
+    "source": "Ren",
+    "source_date": "2022-01-01",
+    "target": "Tyagi",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2022_ren_a",
+    "target_id": "2020_tyagi_lexma"
+  },
+  {
+    "type": "cite",
+    "source": "Sharma",
+    "source_date": "2022-01-01",
+    "target": "Cremaschi",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2022_sharma_semint",
+    "target_id": "2020_cremaschi_mantistable"
+  },
+  {
+    "type": "cite",
+    "source": "Sharma",
+    "source_date": "2022-01-01",
+    "target": "Huynh",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2022_sharma_semint",
+    "target_id": "2020_huynh_dagobah"
+  },
+  {
+    "type": "cite",
+    "source": "Sharma",
+    "source_date": "2022-01-01",
+    "target": "Nguyen",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2022_sharma_semint",
+    "target_id": "2020_nguyen_mtab4wikidata"
   },
   {
     "type": "cite",
@@ -5221,6 +5221,16 @@
   },
   {
     "type": "cite",
+    "source": "Dash",
+    "source_date": "2022-01-01",
+    "target": "Wang",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2022_dash_permutation",
+    "target_id": "2021_wang_tcn"
+  },
+  {
+    "type": "cite",
     "source": "Huynh",
     "source_date": "2022-01-01",
     "target": "Huynh",
@@ -5241,23 +5251,93 @@
   },
   {
     "type": "cite",
-    "source": "Sarthou-Camy",
+    "source": "Ren",
+    "source_date": "2022-01-01",
+    "target": "Abdelmageed",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2022_ren_a",
+    "target_id": "2021_abdelmageed_jentab-1"
+  },
+  {
+    "type": "cite",
+    "source": "Ren",
+    "source_date": "2022-01-01",
+    "target": "Avogadro",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2022_ren_a",
+    "target_id": "2021_avogadro_mantistable"
+  },
+  {
+    "type": "cite",
+    "source": "Ren",
+    "source_date": "2022-01-01",
+    "target": "Baazouzi",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2022_ren_a",
+    "target_id": "2021_baazouzi_kepler-asi"
+  },
+  {
+    "type": "cite",
+    "source": "Ren",
     "source_date": "2022-01-01",
     "target": "Huynh",
     "target_date": "2021-01-01",
     "value": 1,
-    "source_id": "2021_sarthou-camy_dagobah",
+    "source_id": "2022_ren_a",
     "target_id": "2021_huynh_dagobah"
   },
   {
     "type": "cite",
-    "source": "Sarthou-Camy",
+    "source": "Ren",
     "source_date": "2022-01-01",
     "target": "Nguyen",
     "target_date": "2021-01-01",
     "value": 1,
-    "source_id": "2021_sarthou-camy_dagobah",
+    "source_id": "2022_ren_a",
     "target_id": "2021_nguyen_semtab"
+  },
+  {
+    "type": "cite",
+    "source": "Ren",
+    "source_date": "2022-01-01",
+    "target": "Steenwinckel",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2022_ren_a",
+    "target_id": "2021_steenwinckel_magic"
+  },
+  {
+    "type": "cite",
+    "source": "Sharma",
+    "source_date": "2022-01-01",
+    "target": "Nguyen",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2022_sharma_semint",
+    "target_id": "2021_nguyen_semtab"
+  },
+  {
+    "type": "cite",
+    "source": "Sharma",
+    "source_date": "2022-01-01",
+    "target": "Wang",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2022_sharma_semint",
+    "target_id": "2021_wang_tcn"
+  },
+  {
+    "type": "cite",
+    "source": "Sharma",
+    "source_date": "2022-01-01",
+    "target": "Yang",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2022_sharma_semint",
+    "target_id": "2021_yang_gbmtab"
   },
   {
     "type": "cite",
@@ -5268,6 +5348,26 @@
     "value": 1,
     "source_id": "2022_suhara_annotating",
     "target_id": "2021_wang_tcn"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2022-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2022_dash_permutation",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2022-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2022_dash_permutation",
+    "target_id": "2022_suhara_annotating"
   },
   {
     "type": "cite",
@@ -5291,43 +5391,53 @@
   },
   {
     "type": "cite",
-    "source": "Huynh",
+    "source": "Mertens",
     "source_date": "2022-01-01",
-    "target": "Sarthou-Camy",
+    "target": "Li",
     "target_date": "2022-01-01",
     "value": 1,
-    "source_id": "2022_huynh_from",
-    "target_id": "2021_sarthou-camy_dagobah"
+    "source_id": "2022_mertens_a",
+    "target_id": "2022_li_kgcode-tab"
   },
   {
     "type": "cite",
-    "source": "Liu",
+    "source": "Jiomekong",
     "source_date": "2022-01-01",
-    "target": "Sarthou-Camy",
-    "target_date": "2022-01-01",
+    "target": "Hulsebos",
+    "target_date": "2023-01-01",
     "value": 1,
-    "source_id": "2022_liu_radar",
-    "target_id": "2021_sarthou-camy_dagobah"
+    "source_id": "2022_jiomekong_towards",
+    "target_id": "2023_hulsebos_gittables"
   },
   {
     "type": "evolve",
-    "source": "Cremaschi",
+    "source": "Dash",
     "source_date": "2022-01-01",
-    "target": "Cremaschi",
-    "target_date": "2025-01-01",
+    "target": "Dash",
+    "target_date": "2023-01-01",
     "value": 1,
-    "source_id": "2022_cremaschi_s-elbat",
-    "target_id": "2025_cremaschi_steellm"
+    "source_id": "2022_dash_permutation",
+    "target_id": "2023_dash_linking"
   },
   {
-    "type": "cite",
-    "source": "Khatiwada",
-    "source_date": "2023-01-01",
-    "target": "Cafarella",
-    "target_date": "2009-01-01",
+    "type": "evolve",
+    "source": "Alobaid",
+    "source_date": "2022-01-01",
+    "target": "Alobaid",
+    "target_date": "2024-01-01",
     "value": 1,
-    "source_id": "2023_khatiwada_santos",
-    "target_id": "2009_cafarella_data"
+    "source_id": "2022_alobaid_balancing",
+    "target_id": "2024_alobaid_linear"
+  },
+  {
+    "type": "evolve",
+    "source": "Li",
+    "source_date": "2022-01-01",
+    "target": "Li",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2022_li_kgcode-tab",
+    "target_id": "2024_li_matching"
   },
   {
     "type": "cite",
@@ -5361,23 +5471,23 @@
   },
   {
     "type": "cite",
-    "source": "Khatiwada",
+    "source": "Miao",
     "source_date": "2023-01-01",
     "target": "Limaye",
     "target_date": "2010-01-01",
     "value": 1,
-    "source_id": "2023_khatiwada_santos",
+    "source_id": "2023_miao_watchog",
     "target_id": "2010_limaye_annotating"
   },
   {
     "type": "cite",
-    "source": "Khatiwada",
+    "source": "Ye",
     "source_date": "2023-01-01",
-    "target": "Syed",
+    "target": "Limaye",
     "target_date": "2010-01-01",
     "value": 1,
-    "source_id": "2023_khatiwada_santos",
-    "target_id": "2010_syed_exploiting"
+    "source_id": "2023_ye_teta",
+    "target_id": "2010_limaye_annotating"
   },
   {
     "type": "cite",
@@ -5387,16 +5497,6 @@
     "target_date": "2011-01-01",
     "value": 1,
     "source_id": "2023_dorodnykh_knowledge",
-    "target_id": "2011_venetis_recovering"
-  },
-  {
-    "type": "cite",
-    "source": "Khatiwada",
-    "source_date": "2023-01-01",
-    "target": "Venetis",
-    "target_date": "2011-01-01",
-    "value": 1,
-    "source_id": "2023_khatiwada_santos",
     "target_id": "2011_venetis_recovering"
   },
   {
@@ -5421,13 +5521,23 @@
   },
   {
     "type": "cite",
-    "source": "Khatiwada",
+    "source": "Dash",
     "source_date": "2023-01-01",
-    "target": "Adelfio",
-    "target_date": "2013-01-01",
+    "target": "Bhagavatula",
+    "target_date": "2015-01-01",
     "value": 1,
-    "source_id": "2023_khatiwada_santos",
-    "target_id": "2013_adelfio_schema"
+    "source_id": "2023_dash_linking",
+    "target_id": "2015_bhagavatula_tabel"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2023-01-01",
+    "target": "Ritze",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2023_dash_linking",
+    "target_id": "2015_ritze_matching"
   },
   {
     "type": "cite",
@@ -5451,13 +5561,43 @@
   },
   {
     "type": "cite",
-    "source": "Khatiwada",
+    "source": "Langenecker",
     "source_date": "2023-01-01",
-    "target": "Ritze",
+    "target": "Bhagavatula",
     "target_date": "2015-01-01",
     "value": 1,
-    "source_id": "2023_khatiwada_santos",
-    "target_id": "2015_ritze_matching"
+    "source_id": "2023_langenecker_steered",
+    "target_id": "2015_bhagavatula_tabel"
+  },
+  {
+    "type": "cite",
+    "source": "Langenecker",
+    "source_date": "2023-01-01",
+    "target": "Ramnandan",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2023_langenecker_steered",
+    "target_id": "2015_ramnandan_assigning"
+  },
+  {
+    "type": "cite",
+    "source": "Lou",
+    "source_date": "2023-01-01",
+    "target": "Bhagavatula",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2023_lou_s2abel",
+    "target_id": "2015_bhagavatula_tabel"
+  },
+  {
+    "type": "cite",
+    "source": "Miao",
+    "source_date": "2023-01-01",
+    "target": "Ramnandan",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2023_miao_watchog",
+    "target_id": "2015_ramnandan_assigning"
   },
   {
     "type": "cite",
@@ -5468,16 +5608,6 @@
     "value": 1,
     "source_id": "2023_sun_reca",
     "target_id": "2015_ramnandan_assigning"
-  },
-  {
-    "type": "cite",
-    "source": "Dasoulas",
-    "source_date": "2023-01-01",
-    "target": "Neumaier",
-    "target_date": "2016-01-01",
-    "value": 1,
-    "source_id": "2023_dasoulas_torchictab",
-    "target_id": "2016_neumaier_multi-level"
   },
   {
     "type": "cite",
@@ -5501,6 +5631,26 @@
   },
   {
     "type": "cite",
+    "source": "Dorodnykh",
+    "source_date": "2023-01-01",
+    "target": "Wu",
+    "target_date": "2016-01-01",
+    "value": 1,
+    "source_id": "2023_dorodnykh_knowledge",
+    "target_id": "2016_wu_entity"
+  },
+  {
+    "type": "cite",
+    "source": "Miao",
+    "source_date": "2023-01-01",
+    "target": "Pham",
+    "target_date": "2016-01-01",
+    "value": 1,
+    "source_id": "2023_miao_watchog",
+    "target_id": "2016_pham_semantic"
+  },
+  {
+    "type": "cite",
     "source": "Sun",
     "source_date": "2023-01-01",
     "target": "Pham",
@@ -5508,6 +5658,16 @@
     "value": 1,
     "source_id": "2023_sun_reca",
     "target_id": "2016_pham_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Zhang",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2017_zhang_effective"
   },
   {
     "type": "cite",
@@ -5533,6 +5693,16 @@
     "type": "cite",
     "source": "Dorodnykh",
     "source_date": "2023-01-01",
+    "target": "Ritze",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2023_dorodnykh_knowledge",
+    "target_id": "2017_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Dorodnykh",
+    "source_date": "2023-01-01",
     "target": "Zhang",
     "target_date": "2017-01-01",
     "value": 1,
@@ -5541,23 +5711,43 @@
   },
   {
     "type": "cite",
-    "source": "Khatiwada",
+    "source": "He",
     "source_date": "2023-01-01",
-    "target": "Lehmberg",
+    "target": "Ritze",
     "target_date": "2017-01-01",
     "value": 1,
-    "source_id": "2023_khatiwada_santos",
-    "target_id": "2017_lehmberg_stitching"
+    "source_id": "2023_he_anameta",
+    "target_id": "2017_ritze_matching"
   },
   {
     "type": "cite",
-    "source": "Khatiwada",
+    "source": "Hulsebos",
     "source_date": "2023-01-01",
-    "target": "Zhang",
+    "target": "Ritze",
     "target_date": "2017-01-01",
     "value": 1,
-    "source_id": "2023_khatiwada_santos",
-    "target_id": "2017_zhang_effective"
+    "source_id": "2023_hulsebos_gittables",
+    "target_id": "2017_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2019_hulsebos_sherlock"
   },
   {
     "type": "cite",
@@ -5568,6 +5758,36 @@
     "value": 1,
     "source_id": "2023_baazouzi_kepler-asi",
     "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2023-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2023_dash_linking",
+    "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2023-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2023_dash_linking",
+    "target_id": "2019_chen_learning"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2023-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2023_dash_linking",
+    "target_id": "2019_hulsebos_sherlock"
   },
   {
     "type": "cite",
@@ -5641,23 +5861,63 @@
   },
   {
     "type": "cite",
-    "source": "Khatiwada",
+    "source": "Gao",
+    "source_date": "2023-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2023_gao_towards",
+    "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Gao",
+    "source_date": "2023-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2023_gao_towards",
+    "target_id": "2019_chen_learning"
+  },
+  {
+    "type": "cite",
+    "source": "Gao",
     "source_date": "2023-01-01",
     "target": "Hulsebos",
     "target_date": "2019-01-01",
     "value": 1,
-    "source_id": "2023_khatiwada_santos",
+    "source_id": "2023_gao_towards",
     "target_id": "2019_hulsebos_sherlock"
   },
   {
     "type": "cite",
-    "source": "Khatiwada",
+    "source": "He",
     "source_date": "2023-01-01",
-    "target": "Takeoka",
+    "target": "Hulsebos",
     "target_date": "2019-01-01",
     "value": 1,
-    "source_id": "2023_khatiwada_santos",
-    "target_id": "2019_takeoka_meimei"
+    "source_id": "2023_he_anameta",
+    "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
+    "source": "He",
+    "source_date": "2023-01-01",
+    "target": "Nguyen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2023_he_anameta",
+    "target_id": "2019_nguyen_mtab"
+  },
+  {
+    "type": "cite",
+    "source": "Hulsebos",
+    "source_date": "2023-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2023_hulsebos_gittables",
+    "target_id": "2019_hulsebos_sherlock"
   },
   {
     "type": "cite",
@@ -5671,12 +5931,52 @@
   },
   {
     "type": "cite",
+    "source": "Langenecker",
+    "source_date": "2023-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2023_langenecker_steered",
+    "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Langenecker",
+    "source_date": "2023-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2023_langenecker_steered",
+    "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
     "source": "Mehryar",
     "source_date": "2023-01-01",
     "target": "Hulsebos",
     "target_date": "2019-01-01",
     "value": 1,
     "source_id": "2023_mehryar_semantic",
+    "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
+    "source": "Miao",
+    "source_date": "2023-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2023_miao_watchog",
+    "target_id": "2019_chen_learning"
+  },
+  {
+    "type": "cite",
+    "source": "Miao",
+    "source_date": "2023-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2023_miao_watchog",
     "target_id": "2019_hulsebos_sherlock"
   },
   {
@@ -5721,6 +6021,56 @@
   },
   {
     "type": "cite",
+    "source": "Ye",
+    "source_date": "2023-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2023_ye_teta",
+    "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Ye",
+    "source_date": "2023-01-01",
+    "target": "Takeoka",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2023_ye_teta",
+    "target_id": "2019_takeoka_meimei"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Cremaschi",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2020_cremaschi_a"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Shigapov",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2020_shigapov_bbw"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2020_zhang_sato"
+  },
+  {
+    "type": "cite",
     "source": "Baazouzi",
     "source_date": "2023-01-01",
     "target": "Baazouzi",
@@ -5728,6 +6078,16 @@
     "value": 1,
     "source_id": "2023_baazouzi_kepler-asi",
     "target_id": "2020_baazouzi_kepler-asi"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2023-01-01",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2023_dash_linking",
+    "target_id": "2020_zhang_sato"
   },
   {
     "type": "cite",
@@ -5763,6 +6123,16 @@
     "type": "cite",
     "source": "Dorodnykh",
     "source_date": "2023-01-01",
+    "target": "Xie",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2023_dorodnykh_knowledge",
+    "target_id": "2020_xie_joint"
+  },
+  {
+    "type": "cite",
+    "source": "Dorodnykh",
+    "source_date": "2023-01-01",
     "target": "Zhang",
     "target_date": "2020-01-01",
     "value": 1,
@@ -5781,12 +6151,12 @@
   },
   {
     "type": "cite",
-    "source": "Khatiwada",
+    "source": "Gao",
     "source_date": "2023-01-01",
     "target": "Zhang",
     "target_date": "2020-01-01",
     "value": 1,
-    "source_id": "2023_khatiwada_santos",
+    "source_id": "2023_gao_towards",
     "target_id": "2020_zhang_sato"
   },
   {
@@ -5801,6 +6171,26 @@
   },
   {
     "type": "cite",
+    "source": "Langenecker",
+    "source_date": "2023-01-01",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2023_langenecker_steered",
+    "target_id": "2020_zhang_sato"
+  },
+  {
+    "type": "cite",
+    "source": "Lou",
+    "source_date": "2023-01-01",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2023_lou_s2abel",
+    "target_id": "2020_zhang_novel"
+  },
+  {
+    "type": "cite",
     "source": "Mehryar",
     "source_date": "2023-01-01",
     "target": "Abdelmageed",
@@ -5808,6 +6198,16 @@
     "value": 1,
     "source_id": "2023_mehryar_semantic",
     "target_id": "2020_abdelmageed_jentab"
+  },
+  {
+    "type": "cite",
+    "source": "Miao",
+    "source_date": "2023-01-01",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2023_miao_watchog",
+    "target_id": "2020_zhang_sato"
   },
   {
     "type": "cite",
@@ -5841,6 +6241,46 @@
   },
   {
     "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Abdelmageed",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2021_abdelmageed_jentab-2"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Cutrona",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2021_cutrona_nest"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Nguyen",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2021_nguyen_semtab"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Steenwinckel",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2021_steenwinckel_magic"
+  },
+  {
+    "type": "cite",
     "source": "Baazouzi",
     "source_date": "2023-01-01",
     "target": "Baazouzi",
@@ -5851,6 +6291,46 @@
   },
   {
     "type": "cite",
+    "source": "Dash",
+    "source_date": "2023-01-01",
+    "target": "Abdelmageed",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2023_dash_linking",
+    "target_id": "2021_abdelmageed_jentab-1"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2023-01-01",
+    "target": "Baazouzi",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2023_dash_linking",
+    "target_id": "2021_baazouzi_kepler-asi"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2023-01-01",
+    "target": "Huynh",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2023_dash_linking",
+    "target_id": "2021_huynh_dagobah"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2023-01-01",
+    "target": "Nguyen",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2023_dash_linking",
+    "target_id": "2021_nguyen_semtab"
+  },
+  {
+    "type": "cite",
     "source": "Dasoulas",
     "source_date": "2023-01-01",
     "target": "Nguyen",
@@ -5921,12 +6401,52 @@
   },
   {
     "type": "cite",
+    "source": "Gao",
+    "source_date": "2023-01-01",
+    "target": "Wang",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2023_gao_towards",
+    "target_id": "2021_wang_tcn"
+  },
+  {
+    "type": "cite",
+    "source": "He",
+    "source_date": "2023-01-01",
+    "target": "Wang",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2023_he_anameta",
+    "target_id": "2021_wang_tcn"
+  },
+  {
+    "type": "cite",
+    "source": "Hulsebos",
+    "source_date": "2023-01-01",
+    "target": "Wang",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2023_hulsebos_gittables",
+    "target_id": "2021_wang_tcn"
+  },
+  {
+    "type": "cite",
     "source": "Korini",
     "source_date": "2023-01-01",
     "target": "Wang",
     "target_date": "2021-01-01",
     "value": 1,
     "source_id": "2023_korini_column",
+    "target_id": "2021_wang_tcn"
+  },
+  {
+    "type": "cite",
+    "source": "Miao",
+    "source_date": "2023-01-01",
+    "target": "Wang",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2023_miao_watchog",
     "target_id": "2021_wang_tcn"
   },
   {
@@ -5971,6 +6491,106 @@
   },
   {
     "type": "cite",
+    "source": "Ye",
+    "source_date": "2023-01-01",
+    "target": "Wang",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2023_ye_teta",
+    "target_id": "2021_wang_tcn"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Chen",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2022_chen_linkingpark"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Cremaschi",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2022_cremaschi_s-elbat"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Huynh",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2022_huynh_from"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Liu",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2022_liu_radar"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2023-01-01",
+    "target": "Dash",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_dash_linking",
+    "target_id": "2022_dash_permutation"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2023-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_dash_linking",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Dash",
+    "source_date": "2023-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_dash_linking",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
     "source": "Dasoulas",
     "source_date": "2023-01-01",
     "target": "Abdelmageed",
@@ -5978,6 +6598,16 @@
     "value": 1,
     "source_id": "2023_dasoulas_torchictab",
     "target_id": "2022_abdelmageed_jentab"
+  },
+  {
+    "type": "cite",
+    "source": "Dasoulas",
+    "source_date": "2023-01-01",
+    "target": "Alobaid",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_dasoulas_torchictab",
+    "target_id": "2022_alobaid_balancing"
   },
   {
     "type": "cite",
@@ -6013,6 +6643,16 @@
     "type": "cite",
     "source": "Dasoulas",
     "source_date": "2023-01-01",
+    "target": "Li",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_dasoulas_torchictab",
+    "target_id": "2022_li_kgcode-tab"
+  },
+  {
+    "type": "cite",
+    "source": "Dasoulas",
+    "source_date": "2023-01-01",
     "target": "Suhara",
     "target_date": "2022-01-01",
     "value": 1,
@@ -6031,6 +6671,46 @@
   },
   {
     "type": "cite",
+    "source": "Foko",
+    "source_date": "2023-01-01",
+    "target": "Jiomekong",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_foko_exploring",
+    "target_id": "2022_jiomekong_towards"
+  },
+  {
+    "type": "cite",
+    "source": "Gao",
+    "source_date": "2023-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_gao_towards",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Gao",
+    "source_date": "2023-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_gao_towards",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "He",
+    "source_date": "2023-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_he_anameta",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
     "source": "Henriksen",
     "source_date": "2023-01-01",
     "target": "Cremaschi",
@@ -6041,13 +6721,23 @@
   },
   {
     "type": "cite",
-    "source": "Khatiwada",
+    "source": "Henriksen",
     "source_date": "2023-01-01",
-    "target": "Suhara",
+    "target": "Li",
     "target_date": "2022-01-01",
     "value": 1,
-    "source_id": "2023_khatiwada_santos",
-    "target_id": "2022_suhara_annotating"
+    "source_id": "2023_henriksen_semtex",
+    "target_id": "2022_li_kgcode-tab"
+  },
+  {
+    "type": "cite",
+    "source": "Hulsebos",
+    "source_date": "2023-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_hulsebos_gittables",
+    "target_id": "2022_deng_turl"
   },
   {
     "type": "cite",
@@ -6071,6 +6761,76 @@
   },
   {
     "type": "cite",
+    "source": "Langenecker",
+    "source_date": "2023-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_langenecker_steered",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Langenecker",
+    "source_date": "2023-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_langenecker_steered",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Lou",
+    "source_date": "2023-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_lou_s2abel",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Mehryar",
+    "source_date": "2023-01-01",
+    "target": "Sharma",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_mehryar_semantic",
+    "target_id": "2022_sharma_semint"
+  },
+  {
+    "type": "cite",
+    "source": "Miao",
+    "source_date": "2023-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_miao_watchog",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Miao",
+    "source_date": "2023-01-01",
+    "target": "Li",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_miao_watchog",
+    "target_id": "2022_li_kgcode-tab"
+  },
+  {
+    "type": "cite",
+    "source": "Miao",
+    "source_date": "2023-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_miao_watchog",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
     "source": "Sun",
     "source_date": "2023-01-01",
     "target": "Suhara",
@@ -6081,6 +6841,36 @@
   },
   {
     "type": "cite",
+    "source": "Ye",
+    "source_date": "2023-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_ye_teta",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Ye",
+    "source_date": "2023-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2023_ye_teta",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Gao",
+    "source_date": "2023-01-01",
+    "target": "Hulsebos",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2023_gao_towards",
+    "target_id": "2023_hulsebos_gittables"
+  },
+  {
+    "type": "cite",
     "source": "Korini",
     "source_date": "2023-01-01",
     "target": "Sun",
@@ -6088,6 +6878,56 @@
     "value": 1,
     "source_id": "2023_korini_column",
     "target_id": "2023_sun_reca"
+  },
+  {
+    "type": "cite",
+    "source": "Langenecker",
+    "source_date": "2023-01-01",
+    "target": "Hulsebos",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2023_langenecker_steered",
+    "target_id": "2023_hulsebos_gittables"
+  },
+  {
+    "type": "cite",
+    "source": "Miao",
+    "source_date": "2023-01-01",
+    "target": "Hulsebos",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2023_miao_watchog",
+    "target_id": "2023_hulsebos_gittables"
+  },
+  {
+    "type": "cite",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Nguyen",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2024_nguyen_mtab4d"
+  },
+  {
+    "type": "evolve",
+    "source": "Avogadro",
+    "source_date": "2023-01-01",
+    "target": "Avogadro",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2023_avogadro_estimating",
+    "target_id": "2024_avogadro_featurevector"
+  },
+  {
+    "type": "evolve",
+    "source": "Baazouzi",
+    "source_date": "2023-01-01",
+    "target": "Baazouzi",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2023_baazouzi_kepler-asi",
+    "target_id": "2024_baazouzi_kepler-asi"
   },
   {
     "type": "evolve",
@@ -6110,14 +6950,34 @@
     "target_id": "2024_parmar_wikidata-driven"
   },
   {
-    "type": "evolve",
-    "source": "Baazouzi",
-    "source_date": "2023-01-01",
-    "target": "Baazouzi",
-    "target_date": "2025-01-01",
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2024-01-01",
+    "target": "Limaye",
+    "target_date": "2010-01-01",
     "value": 1,
-    "source_id": "2023_baazouzi_kepler-asi",
-    "target_id": "2025_baazouzi_kepler-asi"
+    "source_id": "2024_alobaid_linear",
+    "target_id": "2010_limaye_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Limaye",
+    "target_date": "2010-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2010_limaye_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Hoseinzade",
+    "source_date": "2024-01-01",
+    "target": "Limaye",
+    "target_date": "2010-01-01",
+    "value": 1,
+    "source_id": "2024_hoseinzade_graph",
+    "target_id": "2010_limaye_annotating"
   },
   {
     "type": "cite",
@@ -6127,6 +6987,16 @@
     "target_date": "2010-01-01",
     "value": 1,
     "source_id": "2024_korini_column",
+    "target_id": "2010_limaye_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Limaye",
+    "target_date": "2010-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
     "target_id": "2010_limaye_annotating"
   },
   {
@@ -6151,13 +7021,33 @@
   },
   {
     "type": "cite",
-    "source": "Nguyen",
+    "source": "Baazouzi",
     "source_date": "2024-01-01",
-    "target": "Quercini",
+    "target": "Deng",
     "target_date": "2013-01-01",
     "value": 1,
-    "source_id": "2024_nguyen_mtab4d",
-    "target_id": "2013_quercini_entity"
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2013_deng_scalable"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2024-01-01",
+    "target": "Ramnandan",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2024_alobaid_linear",
+    "target_id": "2015_ramnandan_assigning"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Bhagavatula",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2015_bhagavatula_tabel"
   },
   {
     "type": "cite",
@@ -6171,12 +7061,62 @@
   },
   {
     "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Ramnandan",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2015_ramnandan_assigning"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Ritze",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2015_ritze_matching"
+  },
+  {
+    "type": "cite",
     "source": "Nguyen",
     "source_date": "2024-01-01",
     "target": "Ritze",
     "target_date": "2015-01-01",
     "value": 1,
     "source_id": "2024_nguyen_mtab4d",
+    "target_id": "2015_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Tobola",
+    "source_date": "2024-01-01",
+    "target": "Bhagavatula",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2024_tobola_semantic",
+    "target_id": "2015_bhagavatula_tabel"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Bhagavatula",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2024_wang_rocel",
+    "target_id": "2015_bhagavatula_tabel"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Ritze",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2024_wang_rocel",
     "target_id": "2015_ritze_matching"
   },
   {
@@ -6191,6 +7131,36 @@
   },
   {
     "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2024-01-01",
+    "target": "Ermilov",
+    "target_date": "2016-01-01",
+    "value": 1,
+    "source_id": "2024_alobaid_linear",
+    "target_id": "2016_ermilov_taipan"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2024-01-01",
+    "target": "Pham",
+    "target_date": "2016-01-01",
+    "value": 1,
+    "source_id": "2024_alobaid_linear",
+    "target_id": "2016_pham_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2024-01-01",
+    "target": "Taheriyan",
+    "target_date": "2016-01-01",
+    "value": 1,
+    "source_id": "2024_alobaid_linear",
+    "target_id": "2016_taheriyan_learning"
+  },
+  {
+    "type": "cite",
     "source": "Nguyen",
     "source_date": "2024-01-01",
     "target": "Pham",
@@ -6201,12 +7171,52 @@
   },
   {
     "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2024-01-01",
+    "target": "Ritze",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2024_alobaid_linear",
+    "target_id": "2017_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2024-01-01",
+    "target": "Zhang",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2024_alobaid_linear",
+    "target_id": "2017_zhang_effective"
+  },
+  {
+    "type": "cite",
     "source": "Feuer",
     "source_date": "2024-01-01",
     "target": "Efthymiou",
     "target_date": "2017-01-01",
     "value": 1,
     "source_id": "2024_feuer_archetype",
+    "target_id": "2017_efthymiou_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Kayali",
+    "source_date": "2024-01-01",
+    "target": "Ritze",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2024_kayali_chorus",
+    "target_id": "2017_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Efthymiou",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
     "target_id": "2017_efthymiou_matching"
   },
   {
@@ -6241,6 +7251,36 @@
   },
   {
     "type": "cite",
+    "source": "Tobola",
+    "source_date": "2024-01-01",
+    "target": "Ritze",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2024_tobola_semantic",
+    "target_id": "2017_ritze_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Tobola",
+    "source_date": "2024-01-01",
+    "target": "Zhang",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2024_tobola_semantic",
+    "target_id": "2017_zhang_effective"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Efthymiou",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2024_wang_rocel",
+    "target_id": "2017_efthymiou_matching"
+  },
+  {
+    "type": "cite",
     "source": "Avogadro",
     "source_date": "2024-01-01",
     "target": "Chen",
@@ -6248,6 +7288,86 @@
     "value": 1,
     "source_id": "2024_avogadro_featurevector",
     "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Chabot",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2019_chabot_dagobah"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2019_chen_learning"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Cremaschi",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2019_cremaschi_mantistable"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Morikawa",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2019_morikawa_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Oliveira",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2019_oliveira_adog"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Thawani",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2019_thawani_entity"
   },
   {
     "type": "cite",
@@ -6271,6 +7391,46 @@
   },
   {
     "type": "cite",
+    "source": "Hoseinzade",
+    "source_date": "2024-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_hoseinzade_graph",
+    "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Hoseinzade",
+    "source_date": "2024-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_hoseinzade_graph",
+    "target_id": "2019_chen_learning"
+  },
+  {
+    "type": "cite",
+    "source": "Hoseinzade",
+    "source_date": "2024-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_hoseinzade_graph",
+    "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
+    "source": "Kayali",
+    "source_date": "2024-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_kayali_chorus",
+    "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
     "source": "Korini",
     "source_date": "2024-01-01",
     "target": "Nguyen",
@@ -6283,11 +7443,61 @@
     "type": "cite",
     "source": "Li",
     "source_date": "2024-01-01",
+    "target": "Chabot",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2019_chabot_dagobah"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Cremaschi",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2019_cremaschi_mantistable"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
     "target": "Hulsebos",
     "target_date": "2019-01-01",
     "value": 1,
     "source_id": "2024_li_table-gpt",
     "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Nguyen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2019_nguyen_mtab"
   },
   {
     "type": "cite",
@@ -6391,6 +7601,76 @@
   },
   {
     "type": "cite",
+    "source": "Tobola",
+    "source_date": "2024-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_tobola_semantic",
+    "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Tobola",
+    "source_date": "2024-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_tobola_semantic",
+    "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
+    "source": "Tobola",
+    "source_date": "2024-01-01",
+    "target": "Takeoka",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_tobola_semantic",
+    "target_id": "2019_takeoka_meimei"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_wang_kglink",
+    "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_wang_kglink",
+    "target_id": "2019_chen_learning"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_wang_kglink",
+    "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Oliveira",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2024_wang_kglink",
+    "target_id": "2019_oliveira_adog"
+  },
+  {
+    "type": "cite",
     "source": "Zhang",
     "source_date": "2024-01-01",
     "target": "Hulsebos",
@@ -6401,12 +7681,162 @@
   },
   {
     "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Abdelmageed",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2020_abdelmageed_jentab"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Baazouzi",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2020_baazouzi_kepler-asi"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Chen",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2020_chen_linkingpark"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Tyagi",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2020_tyagi_lexma"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2020_zhang_sato"
+  },
+  {
+    "type": "cite",
     "source": "Feuer",
     "source_date": "2024-01-01",
     "target": "Zhang",
     "target_date": "2020-01-01",
     "value": 1,
     "source_id": "2024_feuer_archetype",
+    "target_id": "2020_zhang_sato"
+  },
+  {
+    "type": "cite",
+    "source": "Hoseinzade",
+    "source_date": "2024-01-01",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_hoseinzade_graph",
+    "target_id": "2020_zhang_sato"
+  },
+  {
+    "type": "cite",
+    "source": "Kayali",
+    "source_date": "2024-01-01",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_kayali_chorus",
+    "target_id": "2020_zhang_sato"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Abdelmageed",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2020_abdelmageed_jentab"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Azzi",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2020_azzi_amalgam"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Chen",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2020_chen_linkingpark"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Huynh",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2020_huynh_dagobah"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Nguyen",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2020_nguyen_mtab4wikidata"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Shigapov",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2020_shigapov_bbw"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2020_zhang_novel"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
     "target_id": "2020_zhang_sato"
   },
   {
@@ -6451,13 +7881,133 @@
   },
   {
     "type": "cite",
-    "source": "Li",
+    "source": "Tobola",
     "source_date": "2024-01-01",
-    "target": "Li",
+    "target": "Cremaschi",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_tobola_semantic",
+    "target_id": "2020_cremaschi_a"
+  },
+  {
+    "type": "cite",
+    "source": "Tobola",
+    "source_date": "2024-01-01",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_tobola_semantic",
+    "target_id": "2020_zhang_sato"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Abdelmageed",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_wang_kglink",
+    "target_id": "2020_abdelmageed_jentab"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_wang_kglink",
+    "target_id": "2020_zhang_sato"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2024_wang_rocel",
+    "target_id": "2020_zhang_novel"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2024-01-01",
+    "target": "Khurana",
     "target_date": "2021-01-01",
     "value": 1,
-    "source_id": "2024_li_table-gpt",
-    "target_id": "2021_li_deep"
+    "source_id": "2024_alobaid_linear",
+    "target_id": "2020_khurana_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Baazouzi",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2021_baazouzi_kepler-asi"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Steenwinckel",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2021_steenwinckel_magic"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Wang",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2021_wang_tcn"
+  },
+  {
+    "type": "cite",
+    "source": "Hoseinzade",
+    "source_date": "2024-01-01",
+    "target": "Wang",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2024_hoseinzade_graph",
+    "target_id": "2021_wang_tcn"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Abdelmageed",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2021_abdelmageed_jentab-1"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Huynh",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2021_huynh_dagobah"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Wang",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2021_wang_tcn"
   },
   {
     "type": "cite",
@@ -6491,6 +8041,66 @@
   },
   {
     "type": "cite",
+    "source": "Tobola",
+    "source_date": "2024-01-01",
+    "target": "Khurana",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2024_tobola_semantic",
+    "target_id": "2020_khurana_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Tobola",
+    "source_date": "2024-01-01",
+    "target": "Wang",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2024_tobola_semantic",
+    "target_id": "2021_wang_tcn"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Khurana",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2024_wang_kglink",
+    "target_id": "2020_khurana_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Nguyen",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2024_wang_kglink",
+    "target_id": "2021_nguyen_semtab"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Wang",
+    "target_date": "2021-01-01",
+    "value": 1,
+    "source_id": "2024_wang_kglink",
+    "target_id": "2021_wang_tcn"
+  },
+  {
+    "type": "cite",
+    "source": "Alobaid",
+    "source_date": "2024-01-01",
+    "target": "Alobaid",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_alobaid_linear",
+    "target_id": "2022_alobaid_balancing"
+  },
+  {
+    "type": "cite",
     "source": "Avogadro",
     "source_date": "2024-01-01",
     "target": "Cremaschi",
@@ -6511,6 +8121,46 @@
   },
   {
     "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Alobaid",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2022_alobaid_balancing"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Liu",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2022_liu_radar"
+  },
+  {
+    "type": "cite",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
     "source": "Feuer",
     "source_date": "2024-01-01",
     "target": "Deng",
@@ -6527,6 +8177,36 @@
     "target_date": "2022-01-01",
     "value": 1,
     "source_id": "2024_feuer_archetype",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Hoseinzade",
+    "source_date": "2024-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_hoseinzade_graph",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Hoseinzade",
+    "source_date": "2024-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_hoseinzade_graph",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Kayali",
+    "source_date": "2024-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_kayali_chorus",
     "target_id": "2022_suhara_annotating"
   },
   {
@@ -6546,8 +8226,38 @@
     "target": "Deng",
     "target_date": "2022-01-01",
     "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
     "source_id": "2024_li_table-gpt",
     "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Liu",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2022_liu_radar"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2022_suhara_annotating"
   },
   {
     "type": "cite",
@@ -6557,6 +8267,36 @@
     "target_date": "2022-01-01",
     "value": 1,
     "source_id": "2024_li_table-gpt",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Li Tin Yue",
+    "source_date": "2024-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_li-tin-yue_citysti",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Li Tin Yue",
+    "source_date": "2024-01-01",
+    "target": "Huynh",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_li-tin-yue_citysti",
+    "target_id": "2022_huynh_from"
+  },
+  {
+    "type": "cite",
+    "source": "Li Tin Yue",
+    "source_date": "2024-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_li-tin-yue_citysti",
     "target_id": "2022_suhara_annotating"
   },
   {
@@ -6571,13 +8311,63 @@
   },
   {
     "type": "cite",
+    "source": "Tobola",
+    "source_date": "2024-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_tobola_semantic",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Tobola",
+    "source_date": "2024-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_tobola_semantic",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_wang_kglink",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_wang_rocel",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2024_wang_kglink",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
     "source": "Feuer",
     "source_date": "2024-01-01",
-    "target": "Khatiwada",
+    "target": "Hulsebos",
     "target_date": "2023-01-01",
     "value": 1,
     "source_id": "2024_feuer_archetype",
-    "target_id": "2023_khatiwada_santos"
+    "target_id": "2023_hulsebos_gittables"
   },
   {
     "type": "cite",
@@ -6588,6 +8378,16 @@
     "value": 1,
     "source_id": "2024_feuer_archetype",
     "target_id": "2023_korini_column"
+  },
+  {
+    "type": "cite",
+    "source": "Hoseinzade",
+    "source_date": "2024-01-01",
+    "target": "Sun",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2024_hoseinzade_graph",
+    "target_id": "2023_sun_reca"
   },
   {
     "type": "cite",
@@ -6608,6 +8408,26 @@
     "value": 1,
     "source_id": "2024_li_table-gpt",
     "target_id": "2023_korini_column"
+  },
+  {
+    "type": "cite",
+    "source": "Li Tin Yue",
+    "source_date": "2024-01-01",
+    "target": "Dasoulas",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2024_li-tin-yue_citysti",
+    "target_id": "2023_dasoulas_torchictab"
+  },
+  {
+    "type": "cite",
+    "source": "Oshima",
+    "source_date": "2024-01-01",
+    "target": "Lou",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2024_oshima_synthetic",
+    "target_id": "2023_lou_s2abel"
   },
   {
     "type": "cite",
@@ -6621,6 +8441,36 @@
   },
   {
     "type": "cite",
+    "source": "Tobola",
+    "source_date": "2024-01-01",
+    "target": "Dorodnykh",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2024_tobola_semantic",
+    "target_id": "2023_dorodnykh_knowledge"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Sun",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2024_wang_kglink",
+    "target_id": "2023_sun_reca"
+  },
+  {
+    "type": "cite",
+    "source": "Hoseinzade",
+    "source_date": "2024-01-01",
+    "target": "Feuer",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2024_hoseinzade_graph",
+    "target_id": "2024_feuer_archetype"
+  },
+  {
+    "type": "cite",
     "source": "Korini",
     "source_date": "2024-01-01",
     "target": "Li",
@@ -6628,6 +8478,36 @@
     "value": 1,
     "source_id": "2024_korini_column",
     "target_id": "2024_li_table-gpt"
+  },
+  {
+    "type": "cite",
+    "source": "Li Tin Yue",
+    "source_date": "2024-01-01",
+    "target": "Baazouzi",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2024_li-tin-yue_citysti",
+    "target_id": "2024_baazouzi_kepler-asi"
+  },
+  {
+    "type": "cite",
+    "source": "Li Tin Yue",
+    "source_date": "2024-01-01",
+    "target": "Zhang",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2024_li-tin-yue_citysti",
+    "target_id": "2024_zhang_tablellama"
+  },
+  {
+    "type": "cite",
+    "source": "Wang",
+    "source_date": "2024-01-01",
+    "target": "Zhang",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2024_wang_rocel",
+    "target_id": "2024_zhang_tablellama"
   },
   {
     "type": "cite",
@@ -6640,533 +8520,973 @@
     "target_id": "2024_li_table-gpt"
   },
   {
+    "type": "evolve",
+    "source": "Baazouzi",
+    "source_date": "2024-01-01",
+    "target": "Baazouzi",
+    "target_date": "2025-01-01",
+    "value": 1,
+    "source_id": "2024_baazouzi_kepler-asi",
+    "target_id": "2025_baazouzi_kepler-asi"
+  },
+  {
+    "type": "evolve",
+    "source": "Korini",
+    "source_date": "2024-01-01",
+    "target": "Korini",
+    "target_date": "2025-01-01",
+    "value": 1,
+    "source_id": "2024_korini_column",
+    "target_id": "2026_korini_evaluating"
+  },
+  {
+    "type": "evolve",
+    "source": "Li",
+    "source_date": "2024-01-01",
+    "target": "Li",
+    "target_date": "2025-01-01",
+    "value": 1,
+    "source_id": "2024_li_matching",
+    "target_id": "2025_li_2d-tpe"
+  },
+  {
+    "type": "evolve",
+    "source": "Tobola",
+    "source_date": "2024-01-01",
+    "target": "Tobola",
+    "target_date": "2025-01-01",
+    "value": 1,
+    "source_id": "2024_tobola_semantic",
+    "target_id": "2025_tobola_colem"
+  },
+  {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Korini",
     "source_date": "2025-01-01",
     "target": "Limaye",
     "target_date": "2010-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
+    "source_id": "2026_korini_evaluating",
     "target_id": "2010_limaye_annotating"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Li",
     "source_date": "2025-01-01",
-    "target": "Mulwad",
+    "target": "Limaye",
     "target_date": "2010-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2010_mulwad_t2ld"
+    "source_id": "2025_li_taste",
+    "target_id": "2010_limaye_annotating"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Vu",
     "source_date": "2025-01-01",
-    "target": "Syed",
+    "target": "Limaye",
     "target_date": "2010-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2010_syed_exploiting"
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2010_limaye_annotating"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Xiao",
     "source_date": "2025-01-01",
-    "target": "Mulwad",
+    "target": "Limaye",
+    "target_date": "2010-01-01",
+    "value": 1,
+    "source_id": "2025_xiao_cents",
+    "target_id": "2010_limaye_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Korini",
+    "source_date": "2025-01-01",
+    "target": "Venetis",
     "target_date": "2011-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2011_mulwad_automatically"
+    "source_id": "2026_korini_evaluating",
+    "target_id": "2011_venetis_recovering"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Li",
     "source_date": "2025-01-01",
-    "target": "Wang",
-    "target_date": "2012-01-01",
+    "target": "Venetis",
+    "target_date": "2011-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2012_wang_understanding"
+    "source_id": "2025_li_taste",
+    "target_id": "2011_venetis_recovering"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Vu",
     "source_date": "2025-01-01",
     "target": "Mulwad",
     "target_date": "2013-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
+    "source_id": "2025_vu_exploiting",
     "target_id": "2013_mulwad_semantic"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Yan",
     "source_date": "2025-01-01",
-    "target": "Zhang",
-    "target_date": "2013-01-01",
+    "target": "Sekhavat",
+    "target_date": "2014-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2013_zhang_infogather"
+    "source_id": "2025_yan_a",
+    "target_id": "2014_sekhavat_knowledge"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Ding",
+    "source_date": "2025-01-01",
+    "target": "Ramnandan",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2025_ding_retrieve-and-verify",
+    "target_id": "2015_ramnandan_assigning"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
     "source_date": "2025-01-01",
     "target": "Bhagavatula",
     "target_date": "2015-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
+    "source_id": "2025_li_taste",
     "target_id": "2015_bhagavatula_tabel"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Vu",
+    "source_date": "2025-01-01",
+    "target": "Bhagavatula",
+    "target_date": "2015-01-01",
+    "value": 1,
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2015_bhagavatula_tabel"
+  },
+  {
+    "type": "cite",
+    "source": "Vu",
     "source_date": "2025-01-01",
     "target": "Ritze",
     "target_date": "2015-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
+    "source_id": "2025_vu_exploiting",
     "target_id": "2015_ritze_matching"
   },
   {
     "type": "cite",
-    "source": "Tachioka",
+    "source": "Yan",
     "source_date": "2025-01-01",
     "target": "Bhagavatula",
     "target_date": "2015-01-01",
     "value": 1,
-    "source_id": "2025_tachioka_cell",
+    "source_id": "2025_yan_a",
     "target_id": "2015_bhagavatula_tabel"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Ding",
+    "source_date": "2025-01-01",
+    "target": "Pham",
+    "target_date": "2016-01-01",
+    "value": 1,
+    "source_id": "2025_ding_retrieve-and-verify",
+    "target_id": "2016_pham_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Vu",
+    "source_date": "2025-01-01",
+    "target": "Pham",
+    "target_date": "2016-01-01",
+    "value": 1,
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2016_pham_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Vu",
+    "source_date": "2025-01-01",
+    "target": "Taheriyan",
+    "target_date": "2016-01-01",
+    "value": 1,
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2016_taheriyan_learning"
+  },
+  {
+    "type": "cite",
+    "source": "Korini",
     "source_date": "2025-01-01",
     "target": "Efthymiou",
     "target_date": "2017-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
+    "source_id": "2026_korini_evaluating",
     "target_id": "2017_efthymiou_matching"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Ell",
-    "target_date": "2017-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2017_ell_towards"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
+    "source": "Li",
     "source_date": "2025-01-01",
     "target": "Zhang",
     "target_date": "2017-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
+    "source_id": "2025_li_taste",
     "target_id": "2017_zhang_effective"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Vu",
+    "source_date": "2025-01-01",
+    "target": "Efthymiou",
+    "target_date": "2017-01-01",
+    "value": 1,
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2017_efthymiou_matching"
+  },
+  {
+    "type": "cite",
+    "source": "Vu",
     "source_date": "2025-01-01",
     "target": "Zhang",
-    "target_date": "2018-01-01",
+    "target_date": "2017-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2018_zhang_ad"
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2017_zhang_effective"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Yan",
     "source_date": "2025-01-01",
-    "target": "Chabot",
-    "target_date": "2019-01-01",
+    "target": "Efthymiou",
+    "target_date": "2017-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2019_chabot_dagobah"
+    "source_id": "2025_yan_a",
+    "target_id": "2017_efthymiou_matching"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Yan",
     "source_date": "2025-01-01",
-    "target": "Chen",
-    "target_date": "2019-01-01",
+    "target": "Zhang",
+    "target_date": "2017-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2019_chen_colnet"
+    "source_id": "2025_yan_a",
+    "target_id": "2017_zhang_effective"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Cremaschi",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2019_cremaschi_mantistable"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Cremaschi",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2019_cremaschi_semantic"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Kruit",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2019_kruit_extracting"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Morikawa",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2019_morikawa_semantic"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Nguyen",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2019_nguyen_mtab"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Steenwinckel",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2019_steenwinckel_csv2kg"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Thawani",
-    "target_date": "2019-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2019_thawani_entity"
-  },
-  {
-    "type": "cite",
-    "source": "Tachioka",
+    "source": "Ding",
     "source_date": "2025-01-01",
     "target": "Hulsebos",
     "target_date": "2019-01-01",
     "value": 1,
-    "source_id": "2025_tachioka_cell",
+    "source_id": "2025_ding_retrieve-and-verify",
     "target_id": "2019_hulsebos_sherlock"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Korini",
     "source_date": "2025-01-01",
-    "target": "Abdelmageed",
-    "target_date": "2020-01-01",
+    "target": "Chabot",
+    "target_date": "2019-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2020_abdelmageed_jentab"
+    "source_id": "2026_korini_evaluating",
+    "target_id": "2019_chabot_dagobah"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Korini",
     "source_date": "2025-01-01",
-    "target": "Azzi",
-    "target_date": "2020-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2020_azzi_amalgam"
+    "source_id": "2026_korini_evaluating",
+    "target_id": "2019_chen_colnet"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Korini",
+    "source_date": "2025-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2026_korini_evaluating",
+    "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
+    "source": "Korini",
+    "source_date": "2025-01-01",
+    "target": "Nguyen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2026_korini_evaluating",
+    "target_id": "2019_nguyen_mtab"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2025-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2025_li_taste",
+    "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2025-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2025_li_taste",
+    "target_id": "2019_chen_learning"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2025-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2025_li_taste",
+    "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
+    "source": "Vu",
+    "source_date": "2025-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2019_chen_colnet"
+  },
+  {
+    "type": "cite",
+    "source": "Vu",
+    "source_date": "2025-01-01",
+    "target": "Chen",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2019_chen_learning"
+  },
+  {
+    "type": "cite",
+    "source": "Vu",
+    "source_date": "2025-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
+    "source": "Xiao",
+    "source_date": "2025-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2025_xiao_cents",
+    "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
+    "source": "Yan",
+    "source_date": "2025-01-01",
+    "target": "Hulsebos",
+    "target_date": "2019-01-01",
+    "value": 1,
+    "source_id": "2025_yan_a",
+    "target_id": "2019_hulsebos_sherlock"
+  },
+  {
+    "type": "cite",
+    "source": "Ding",
+    "source_date": "2025-01-01",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2025_ding_retrieve-and-verify",
+    "target_id": "2020_zhang_sato"
+  },
+  {
+    "type": "cite",
+    "source": "Geng",
     "source_date": "2025-01-01",
     "target": "Chen",
     "target_date": "2020-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
+    "source_id": "2026_geng_an",
     "target_id": "2020_chen_linkingpark"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Li",
     "source_date": "2025-01-01",
-    "target": "Cremaschi",
+    "target": "Zhang",
     "target_date": "2020-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2020_cremaschi_a"
+    "source_id": "2025_li_taste",
+    "target_id": "2020_zhang_sato"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Vu",
     "source_date": "2025-01-01",
-    "target": "Cremaschi",
+    "target": "Chen",
     "target_date": "2020-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2020_cremaschi_mantistable"
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2020_chen_linkingpark"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Eslahi",
-    "target_date": "2020-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2020_eslahi_annotating"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Huynh",
-    "target_date": "2020-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2020_huynh_dagobah"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Kim",
-    "target_date": "2020-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2020_kim_generating"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Nguyen",
-    "target_date": "2020-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2020_nguyen_mtab4wikidata"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
+    "source": "Vu",
     "source_date": "2025-01-01",
     "target": "Shigapov",
     "target_date": "2020-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
+    "source_id": "2025_vu_exploiting",
     "target_id": "2020_shigapov_bbw"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Tyagi",
-    "target_date": "2020-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2020_tyagi_lexma"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
+    "source": "Xiao",
     "source_date": "2025-01-01",
     "target": "Zhang",
     "target_date": "2020-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2020_zhang_novel"
+    "source_id": "2025_xiao_cents",
+    "target_id": "2020_zhang_sato"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Yan",
     "source_date": "2025-01-01",
-    "target": "Avogadro",
+    "target": "Zhang",
+    "target_date": "2020-01-01",
+    "value": 1,
+    "source_id": "2025_yan_a",
+    "target_id": "2020_zhang_sato"
+  },
+  {
+    "type": "cite",
+    "source": "Geng",
+    "source_date": "2025-01-01",
+    "target": "Abdelmageed",
     "target_date": "2021-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2021_avogadro_mantistable"
+    "source_id": "2026_geng_an",
+    "target_id": "2021_abdelmageed_jentab-2"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Geng",
     "source_date": "2025-01-01",
     "target": "Baazouzi",
     "target_date": "2021-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
+    "source_id": "2026_geng_an",
     "target_id": "2021_baazouzi_kepler-asi"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Korini",
     "source_date": "2025-01-01",
-    "target": "Huynh",
+    "target": "Avogadro",
     "target_date": "2021-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2021_huynh_dagobah"
+    "source_id": "2026_korini_evaluating",
+    "target_id": "2021_avogadro_mantistable"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Vu",
     "source_date": "2025-01-01",
     "target": "Nguyen",
     "target_date": "2021-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
+    "source_id": "2025_vu_exploiting",
     "target_id": "2021_nguyen_semtab"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Xiao",
     "source_date": "2025-01-01",
-    "target": "Steenwinckel",
+    "target": "Wang",
     "target_date": "2021-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2021_steenwinckel_magic"
+    "source_id": "2025_xiao_cents",
+    "target_id": "2021_wang_tcn"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Yan",
     "source_date": "2025-01-01",
-    "target": "Yang",
+    "target": "Wang",
     "target_date": "2021-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2021_yang_gbmtab"
+    "source_id": "2025_yan_a",
+    "target_id": "2021_wang_tcn"
   },
   {
     "type": "cite",
-    "source": "Bar",
+    "source": "Babamahmoudi",
     "source_date": "2025-01-01",
     "target": "Deng",
     "target_date": "2022-01-01",
     "value": 1,
-    "source_id": "2025_bar_llm-driven",
+    "source_id": "2025_babamahmoudi_improving",
     "target_id": "2022_deng_turl"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Chen",
-    "target_date": "2022-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2022_chen_linkingpark"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Cremaschi",
-    "target_date": "2022-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2022_cremaschi_s-elbat"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Deng",
-    "target_date": "2022-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2022_deng_turl"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Huynh",
-    "target_date": "2022-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2022_huynh_from"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
-    "source_date": "2025-01-01",
-    "target": "Liu",
-    "target_date": "2022-01-01",
-    "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2022_liu_radar"
-  },
-  {
-    "type": "cite",
-    "source": "Cremaschi",
+    "source": "Babamahmoudi",
     "source_date": "2025-01-01",
     "target": "Suhara",
     "target_date": "2022-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
+    "source_id": "2025_babamahmoudi_improving",
     "target_id": "2022_suhara_annotating"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Ding",
+    "source_date": "2025-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2025_ding_retrieve-and-verify",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Ding",
+    "source_date": "2025-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2025_ding_retrieve-and-verify",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Geng",
+    "source_date": "2025-01-01",
+    "target": "Abdelmageed",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2026_geng_an",
+    "target_id": "2022_abdelmageed_jentab"
+  },
+  {
+    "type": "cite",
+    "source": "Geng",
+    "source_date": "2025-01-01",
+    "target": "Cremaschi",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2026_geng_an",
+    "target_id": "2022_cremaschi_s-elbat"
+  },
+  {
+    "type": "cite",
+    "source": "Geng",
+    "source_date": "2025-01-01",
+    "target": "Huynh",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2026_geng_an",
+    "target_id": "2022_huynh_from"
+  },
+  {
+    "type": "cite",
+    "source": "Geng",
+    "source_date": "2025-01-01",
+    "target": "Li",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2026_geng_an",
+    "target_id": "2022_li_kgcode-tab"
+  },
+  {
+    "type": "cite",
+    "source": "Geng",
+    "source_date": "2025-01-01",
+    "target": "Mertens",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2026_geng_an",
+    "target_id": "2022_mertens_a"
+  },
+  {
+    "type": "cite",
+    "source": "Korini",
+    "source_date": "2025-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2026_korini_evaluating",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Korini",
+    "source_date": "2025-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2026_korini_evaluating",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2025-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2025_li_2d-tpe",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2025-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2025_li_taste",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2025-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2025_li_taste",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Vu",
+    "source_date": "2025-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Vu",
+    "source_date": "2025-01-01",
+    "target": "Huynh",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2022_huynh_from"
+  },
+  {
+    "type": "cite",
+    "source": "Vu",
+    "source_date": "2025-01-01",
+    "target": "Li",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2022_li_kgcode-tab"
+  },
+  {
+    "type": "cite",
+    "source": "Vu",
+    "source_date": "2025-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Xiao",
+    "source_date": "2025-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2025_xiao_cents",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Xiao",
+    "source_date": "2025-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2025_xiao_cents",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Yan",
+    "source_date": "2025-01-01",
+    "target": "Deng",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2025_yan_a",
+    "target_id": "2022_deng_turl"
+  },
+  {
+    "type": "cite",
+    "source": "Yan",
+    "source_date": "2025-01-01",
+    "target": "Suhara",
+    "target_date": "2022-01-01",
+    "value": 1,
+    "source_id": "2025_yan_a",
+    "target_id": "2022_suhara_annotating"
+  },
+  {
+    "type": "cite",
+    "source": "Ding",
+    "source_date": "2025-01-01",
+    "target": "Hulsebos",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2025_ding_retrieve-and-verify",
+    "target_id": "2023_hulsebos_gittables"
+  },
+  {
+    "type": "cite",
+    "source": "Ding",
+    "source_date": "2025-01-01",
+    "target": "Miao",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2025_ding_retrieve-and-verify",
+    "target_id": "2023_miao_watchog"
+  },
+  {
+    "type": "cite",
+    "source": "Ding",
+    "source_date": "2025-01-01",
+    "target": "Sun",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2025_ding_retrieve-and-verify",
+    "target_id": "2023_sun_reca"
+  },
+  {
+    "type": "cite",
+    "source": "Geng",
+    "source_date": "2025-01-01",
+    "target": "Mehryar",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2026_geng_an",
+    "target_id": "2023_mehryar_semantic"
+  },
+  {
+    "type": "cite",
+    "source": "Korini",
     "source_date": "2025-01-01",
     "target": "Dasoulas",
     "target_date": "2023-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
+    "source_id": "2026_korini_evaluating",
     "target_id": "2023_dasoulas_torchictab"
   },
   {
     "type": "cite",
-    "source": "Cremaschi",
+    "source": "Li",
     "source_date": "2025-01-01",
-    "target": "Korini",
+    "target": "Hulsebos",
     "target_date": "2023-01-01",
     "value": 1,
-    "source_id": "2025_cremaschi_steellm",
-    "target_id": "2023_korini_column"
+    "source_id": "2025_li_taste",
+    "target_id": "2023_hulsebos_gittables"
   },
   {
     "type": "cite",
-    "source": "Bar",
+    "source": "Vu",
+    "source_date": "2025-01-01",
+    "target": "Dasoulas",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2023_dasoulas_torchictab"
+  },
+  {
+    "type": "cite",
+    "source": "Vu",
+    "source_date": "2025-01-01",
+    "target": "Henriksen",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2025_vu_exploiting",
+    "target_id": "2023_henriksen_semtex"
+  },
+  {
+    "type": "cite",
+    "source": "Xiao",
+    "source_date": "2025-01-01",
+    "target": "Hulsebos",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2025_xiao_cents",
+    "target_id": "2023_hulsebos_gittables"
+  },
+  {
+    "type": "cite",
+    "source": "Xiao",
+    "source_date": "2025-01-01",
+    "target": "Miao",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2025_xiao_cents",
+    "target_id": "2023_miao_watchog"
+  },
+  {
+    "type": "cite",
+    "source": "Yan",
+    "source_date": "2025-01-01",
+    "target": "Sun",
+    "target_date": "2023-01-01",
+    "value": 1,
+    "source_id": "2025_yan_a",
+    "target_id": "2023_sun_reca"
+  },
+  {
+    "type": "cite",
+    "source": "Babamahmoudi",
+    "source_date": "2025-01-01",
+    "target": "Korini",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2025_babamahmoudi_improving",
+    "target_id": "2024_korini_column"
+  },
+  {
+    "type": "cite",
+    "source": "Ding",
+    "source_date": "2025-01-01",
+    "target": "Feuer",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2025_ding_retrieve-and-verify",
+    "target_id": "2024_feuer_archetype"
+  },
+  {
+    "type": "cite",
+    "source": "Ding",
+    "source_date": "2025-01-01",
+    "target": "Korini",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2025_ding_retrieve-and-verify",
+    "target_id": "2024_korini_column"
+  },
+  {
+    "type": "cite",
+    "source": "Ding",
     "source_date": "2025-01-01",
     "target": "Zhang",
     "target_date": "2024-01-01",
     "value": 1,
-    "source_id": "2025_bar_llm-driven",
+    "source_id": "2025_ding_retrieve-and-verify",
     "target_id": "2024_zhang_tablellama"
   },
   {
     "type": "cite",
-    "source": "Tachioka",
+    "source": "Geng",
+    "source_date": "2025-01-01",
+    "target": "Feuer",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2026_geng_an",
+    "target_id": "2024_feuer_archetype"
+  },
+  {
+    "type": "cite",
+    "source": "Korini",
+    "source_date": "2025-01-01",
+    "target": "Feuer",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2026_korini_evaluating",
+    "target_id": "2024_feuer_archetype"
+  },
+  {
+    "type": "cite",
+    "source": "Korini",
+    "source_date": "2025-01-01",
+    "target": "Kayali",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2026_korini_evaluating",
+    "target_id": "2024_kayali_chorus"
+  },
+  {
+    "type": "cite",
+    "source": "Korini",
     "source_date": "2025-01-01",
     "target": "Zhang",
     "target_date": "2024-01-01",
     "value": 1,
-    "source_id": "2025_tachioka_cell",
+    "source_id": "2026_korini_evaluating",
+    "target_id": "2024_zhang_tablellama"
+  },
+  {
+    "type": "cite",
+    "source": "Li",
+    "source_date": "2025-01-01",
+    "target": "Zhang",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2025_li_2d-tpe",
+    "target_id": "2024_zhang_tablellama"
+  },
+  {
+    "type": "cite",
+    "source": "Xiao",
+    "source_date": "2025-01-01",
+    "target": "Feuer",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2025_xiao_cents",
+    "target_id": "2024_feuer_archetype"
+  },
+  {
+    "type": "cite",
+    "source": "Xiao",
+    "source_date": "2025-01-01",
+    "target": "Kayali",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2025_xiao_cents",
+    "target_id": "2024_kayali_chorus"
+  },
+  {
+    "type": "cite",
+    "source": "Yan",
+    "source_date": "2025-01-01",
+    "target": "Zhang",
+    "target_date": "2024-01-01",
+    "value": 1,
+    "source_id": "2025_yan_a",
     "target_id": "2024_zhang_tablellama"
   }
 ]
