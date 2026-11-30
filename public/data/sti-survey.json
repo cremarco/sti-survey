@@ -248,7 +248,7 @@
       "tripleStore": "Data-frame ontology; WordNet lexical hierarchy",
       "index": ""
     },
-    "output": "column-to-class annotations. The ontology instance model additionally records relations and constraints.",
+    "output": "Semantically enriched conceptual-model instance with concepts, relationships, and constraints",
     "applicationPurpose": {
       "category": "KG CONSTRUCTION",
       "objective": "Create ontology assertions about table concepts, relationships, and constraints.",
@@ -4926,7 +4926,7 @@
       "tripleStore": "DBpedia",
       "index": ""
     },
-    "output": "cell-to-entity annotations. The resulting document graph also records extracted relationships and provenance.",
+    "output": "JSON document synthesis with entity annotations, extracted relationships, and provenance",
     "applicationPurpose": {
       "category": "DATA ENRICHMENT",
       "objective": "Identify referent entities for table cells using table and knowledge-resource context.",
@@ -5000,7 +5000,7 @@
         "candidateGeneration": "Use the T2K blocking and selected lexical matching variants to restrict DBpedia instance candidates (§5–6).",
         "entityDisambiguation": "Compare lexical, schema and table-context feature combinations to select the matching knowledge base entity (§6–8)."
       },
-      "predicateAnnotationCluster": "machine_learning_language_models"
+      "predicateAnnotationCluster": "statistical_similarity_based_matching"
     },
     "mainMethod": {
       "type": "Hybrid",
@@ -5037,7 +5037,7 @@
       "tripleStore": "DBpedia",
       "index": ""
     },
-    "output": "column-to-property annotations, cell-to-entity annotations. The matched subject-cell row entities and attribute-to-property alignments support linked-data extraction; the paper also matches entire tables to classes.",
+    "output": "Row-to-instance, attribute-to-property, and table-to-class correspondences",
     "applicationPurpose": {
       "category": "KG EXTENSION",
       "objective": "Match tables to a knowledge base to identify new facts and fill missing values.",
@@ -10832,7 +10832,7 @@
     },
     "output": "cell-to-entity annotations",
     "applicationPurpose": {
-      "category": "KG EXTENSION",
+      "category": "DATA ENRICHMENT",
       "objective": "Extract machine-readable entity links from relational web tables.",
       "legacy": "Extract machine-readable entity links from relational web tables."
     },
@@ -14370,7 +14370,7 @@
       "tripleStore": "Wikidata; DBpedia",
       "index": "Approximate nearest-neighbor indexing and product quantization"
     },
-    "output": "column-to-class annotations, cell-to-entity annotations",
+    "output": "Top-k candidate knowledge-graph entities from semantic lookup. Evaluated within cell-to-entity and column-to-class annotation pipelines.",
     "applicationPurpose": {
       "category": "DATA ENRICHMENT",
       "objective": "Produce semantic annotations for relational or document tables.",
@@ -14494,7 +14494,7 @@
     },
     "domain": {
       "domain": "Independent",
-      "type": "web tables"
+      "type": "generic"
     },
     "validation": {
       "goldStandard": "§4.1–4.2 Table 2 compares emitted classes against external manually annotated T2Dv2 gold with precision, recall and F1; SemTab provides another independent reference.",
@@ -15908,8 +15908,8 @@
         "candidateGeneration": "Reuse refined local subgraphs and query external KG/lookup services for missing matches (§2).",
         "entityDisambiguation": "Rank candidates within refined graphs and use resolved labels as evidence for type and relation choices (§2)."
       },
-      "typeAnnotationCluster": "other",
-      "predicateAnnotationCluster": "statistical_similarity_based_matching"
+      "typeAnnotationCluster": "majority_voting",
+      "predicateAnnotationCluster": "majority_voting"
     },
     "mainMethod": {
       "type": "Unsupervised",
@@ -16457,7 +16457,7 @@
         "candidateGeneration": "Look up exact cell labels in the compressed local Wikidata index (§3–4).",
         "entityDisambiguation": "Exploit common classes and compatible row values to select a sequence of key-column answers (§4)."
       },
-      "typeAnnotationCluster": "statistical_methods",
+      "typeAnnotationCluster": "other",
       "subjectDetectionCluster": "entity_support_keyness_scoring"
     },
     "mainMethod": {
@@ -16598,7 +16598,7 @@
         "candidateGeneration": "Retrieve candidate KG entities and expand neighborhoods for training and inference (§III).",
         "entityDisambiguation": "Combine BERT candidate scores with Hungarian matching and iteratively revise links using predicate evidence (§III)."
       },
-      "predicateAnnotationCluster": "machine_learning_language_models"
+      "predicateAnnotationCluster": "majority_voting"
     },
     "mainMethod": {
       "type": "Hybrid",
@@ -19198,7 +19198,7 @@
     },
     "domain": {
       "domain": "Independent",
-      "type": "generic"
+      "type": "structured sources"
     },
     "validation": {
       "goldStandard": "§4.3 (PDF p. 12) compares each annotator with independent hand-labeled T2Dv2, 173/321 semantic and 114/187 syntactic matches, plus manual review on discrepancies.",
@@ -19651,7 +19651,7 @@
       "tripleStore": "Papers with Code structured metadata and paper/resource inventories",
       "index": ""
     },
-    "output": "cell-to-entity annotations, no-entity labels for cells",
+    "output": "cell-to-entity annotations and NIL annotations. NIL marks mentions of entities absent from the knowledge base.",
     "applicationPurpose": {
       "category": "KG CONSTRUCTION",
       "objective": "Link scientific results-table concepts to a knowledge base for question answering and analytics.",
@@ -19937,7 +19937,7 @@
     },
     "domain": {
       "domain": "Independent",
-      "type": "generic"
+      "type": "web tables"
     },
     "validation": {
       "goldStandard": "§5.1, p. PDF 12, e Tab. 2: separa train/val/test TURL e usa cross-validation VizNet; precisione/F1 dei tipi e delle relazioni allineati a Freebase.",
@@ -20986,7 +20986,7 @@
       "tripleStore": "Wikidata; DBpedia",
       "index": "SPARQL lookup and local match dictionary indexed in MongoDB"
     },
-    "output": "column-to-class annotations. The described pipeline also supports cell, column-pair, row, and table annotations. Reported accuracy in Table 1 is for CTA.",
+    "output": "column-to-class annotations. The described pipeline also supports cell, column-pair, row, and table annotations. Table 1 reports CTA F1 scores and precision for two datasets.",
     "applicationPurpose": {
       "category": "DATA ENRICHMENT",
       "objective": "Identify semantic types of table columns for data understanding or integration.",
@@ -22731,7 +22731,7 @@
       "tripleStore": "Papers with Code and linked resource inventories (S2abEL)",
       "index": ""
     },
-    "output": "cell-to-entity annotations, no-entity labels for cells",
+    "output": "cell-to-entity annotations and NIL annotations. NIL marks mentions of entities absent from the knowledge base.",
     "applicationPurpose": {
       "category": "DATA ENRICHMENT",
       "objective": "Produce semantic annotations for relational or document tables.",
@@ -23015,8 +23015,8 @@
       "description": "The documented method predicts annotations automatically after inputs and any training or prompts have been configured."
     },
     "domain": {
-      "domain": "Independent",
-      "type": "web tables"
+      "domain": "Dependent",
+      "type": "Russian-language"
     },
     "validation": {
       "goldStandard": "§IV splits generated RWT gold 70/20/10 and reports .852 micro / .657 macro F1 for neighbor-column input, Table V.",
@@ -24232,7 +24232,7 @@
         "candidateGeneration": "Use DBpedia Lookup and ontology search to generate candidate entities and classes (§3).",
         "entityDisambiguation": "Rank candidates using an LLM and table context and propagate high-similarity links (§3)."
       },
-      "typeAnnotationCluster": "majority_voting"
+      "typeAnnotationCluster": "machine_learning"
     },
     "mainMethod": {
       "type": "Unsupervised",
