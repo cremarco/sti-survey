@@ -13,13 +13,28 @@ import { useState, useRef, useMemo, useEffect } from 'react';
 import Navigation from './Navigation';
 import * as d3 from "d3";
 import Icon from './Icon';
+import ChartFlipCard from './components/charts/ChartFlipCard';
+import downloadSvg from './lib/downloadSvg';
 import MainMethodStackedChart from './components/charts/MainMethodStackedChart';
-import { SYSTEM_LEVEL_CRITERIA } from './components/charts/systemLevelSvg';
+import { buildSystemLevelSeries, SYSTEM_LEVEL_CRITERIA } from './components/charts/systemLevelSvg';
+import { CORE_TASKS } from './lib/surveyTerms';
+import { buildYearlyCounts } from './lib/yearlyCounts';
 import ConferenceJournalBarChart from './components/charts/ConferenceJournalBarChart';
 import YearWiseCoreTasksChart from './components/charts/YearWiseCoreTasksChart';
 import useResizeObserver from './hooks/useResizeObserver';
 import { buildBaseSurveyStats, toChartsStats } from './lib/surveyStats';
 import { getTechniqueTags } from './lib/surveyDataAccess';
+
+const TECHNIQUE_TRENDS = {
+  label: 'Technique trends by publication year',
+  categories: ['ontology-driven', 'rule-based', 'embeddings', 'transformer', 'CRF'],
+};
+const CORE_TASK_TRENDS = {
+  label: 'Core tasks by publication year',
+  categories: Object.keys(CORE_TASKS),
+  labels: Object.keys(CORE_TASKS).map((task) => task.toUpperCase()),
+};
+const coreTasksForPaper = (paper) => CORE_TASK_TRENDS.categories.filter((task) => paper.coreTasks?.[task]);
 
 const TAXONOMY_COLORS = {
   coreTasks: '#ef4444',
@@ -58,18 +73,18 @@ function getMonochromeShade(baseColor, index, total, options = {}) {
  * Creates a multi-line chart showing the evolution of specific technique tags over time
  * using D3.js for data visualization.
  */
-const TechniqueTrendsChart = ({ data }) => {
+const TechniqueTrendsChart = ({ entries }) => {
   const containerRef = useRef();
   const svgRef = useRef();
   const dimensions = useResizeObserver(containerRef);
 
   useEffect(() => {
-    if (!data || data.length === 0 || !dimensions) return;
+    if (!entries.length || !dimensions) return;
 
     const svg = d3.select(svgRef.current);
     svg.selectAll("*").remove();
 
-    const selectedTags = ['ontology-driven', 'rule-based', 'embeddings', 'transformer', 'CRF'];
+    const selectedTags = TECHNIQUE_TRENDS.categories;
     const legendRowHeight = 18;
     const legendHeight = selectedTags.length * legendRowHeight;
     const legendTopGap = 10;
@@ -79,12 +94,14 @@ const TechniqueTrendsChart = ({ data }) => {
 
     if (width <= 0) return;
 
-    const years = [...new Set(data.map(d => d.year))].sort((a, b) => a - b);
+    const years = entries.map(({ year }) => year);
     const yearExtent = d3.extent(years);
     if (!Number.isFinite(yearExtent[0]) || !Number.isFinite(yearExtent[1])) return;
 
     const chartSvg = svg
       .append("svg")
+      .attr("role", "img")
+      .attr("aria-label", TECHNIQUE_TRENDS.label)
       .attr("width", dimensions.width)
       .attr("height", height + margin.top + margin.bottom)
       .append("g")
@@ -98,20 +115,11 @@ const TechniqueTrendsChart = ({ data }) => {
       { year: 2022, label: "ChatGPT" }
     ];
 
-    const trendsData = years.map(year => {
-      const yearData = data.filter(d => d.year === year);
-      const result = { year };
-      selectedTags.forEach(tag => {
-        result[tag] = yearData.filter(d => getTechniqueTags(d).includes(tag)).length;
-      });
-      return result;
-    });
-
     const x = d3.scaleLinear()
       .domain(yearExtent)
       .range([0, width]);
 
-    const maxValue = d3.max(trendsData, d => Math.max(...selectedTags.map(tag => d[tag])));
+    const maxValue = d3.max(entries, ({ counts }) => Math.max(...selectedTags.map((tag) => counts[tag])));
     const y = d3.scaleLinear()
       .domain([0, maxValue + 1]) // Add some headroom
       .range([height, 0]);
@@ -167,7 +175,7 @@ const TechniqueTrendsChart = ({ data }) => {
 
     const dotRadius = width < 520 ? 3 : 4;
     selectedTags.forEach(tag => {
-      const lineData = trendsData.map(d => ({ year: d.year, count: d[tag] }));
+      const lineData = entries.map(({ year, counts }) => ({ year, count: counts[tag] }));
 
       chartSvg.append("path")
         .datum(lineData)
@@ -245,7 +253,7 @@ const TechniqueTrendsChart = ({ data }) => {
       .style("font-size", "12px")
       .text("Count");
 
-  }, [data, dimensions]);
+  }, [entries, dimensions]);
 
   return (
     <div ref={containerRef} className="w-full h-full overflow-hidden">
@@ -254,62 +262,52 @@ const TechniqueTrendsChart = ({ data }) => {
   );
 };
 
-/**
- * Utility Functions
- */
-
-
-/**
- * Downloads an SVG element as a file
- * @param {SVGElement} svgElement - The SVG element to download
- * @param {string} filename - The filename for the downloaded file
- */
-function downloadSVG(svgElement, filename = "chart.svg") {
-  if (!svgElement) return;
-
-  const svgNode = svgElement.tagName?.toLowerCase() === "svg"
-    ? svgElement
-    : svgElement.querySelector?.("svg");
-
-  if (!svgNode) return;
-
-  const serializer = new XMLSerializer();
-  let svgString = serializer.serializeToString(svgNode);
-
-  if (!svgString.match(/^<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/)) {
-    svgString = svgString.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
-  }
-
-  const svgBlob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
-  const svgUrl = URL.createObjectURL(svgBlob);
-  
-  const downloadLink = document.createElement("a");
-  downloadLink.href = svgUrl;
-  downloadLink.download = filename;
-  document.body.appendChild(downloadLink);
-  downloadLink.click();
-  document.body.removeChild(downloadLink);
-  URL.revokeObjectURL(svgUrl);
+function AnnualDataTable({ entries, config, label = 'Annual data table', percentages = true }) {
+  return (
+    <details className="mb-6 border-t border-neutral-700">
+      <summary className="cursor-pointer py-3 font-medium">{label}</summary>
+      <div className="overflow-x-auto">
+        <table className="table table-sm w-full text-sm tabular-nums">
+          <caption className="sr-only">{config.label}{percentages ? ' by publication year' : ''}</caption>
+          <thead><tr>
+            <th scope="col">Year</th>
+            <th scope="col">{percentages ? 'Total' : 'Papers'}</th>
+            {config.categories.map((category, index) => <th scope="col" key={category}>{config.labels?.[index] ?? category}</th>)}
+          </tr></thead>
+          <tbody>
+            {entries.map(({ year, total, counts: byCategory }) => (
+              <tr key={year}>
+                <th scope="row">{year}</th><td>{total}</td>
+                {config.categories.map((category) => (
+                  <td key={category}>{byCategory[category]}{percentages && total > 0 && ` (${(byCategory[category] / total * 100).toFixed(1)}%)`}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  );
 }
 
-/**
- * Main Charts Component
- * 
- * Renders the complete charts dashboard with interactive visualizations
- * and comprehensive data analytics for the STI survey data.
- */
 function Charts({ data = [] }) {
   // Calculate summary statistics using the data
   const summaryStats = useMemo(() => toChartsStats(buildBaseSurveyStats(data)), [data]);
 
-  // State for chart visibility toggles
-  const [showMainMethodChart, setShowMainMethodChart] = useState(false);
-  const [criterion, setCriterion] = useState('supervision');
-  const systemLevel = SYSTEM_LEVEL_CRITERIA[criterion];
-  const [showTechniqueChart, setShowTechniqueChart] = useState(false);
-  const [showLicensesChart, setShowLicensesChart] = useState(false);
-  const [showConferenceJournalChart, setShowConferenceJournalChart] = useState(false);
-  const chartRef = useRef();
+  const [systemLevelCriterion, setSystemLevelCriterion] = useState('supervision');
+  const systemLevel = SYSTEM_LEVEL_CRITERIA[systemLevelCriterion];
+  const annualData = useMemo(() => {
+    try {
+      return buildSystemLevelSeries(data, systemLevelCriterion);
+    } catch {
+      return null;
+    }
+  }, [data, systemLevelCriterion]);
+  const techniqueTrends = useMemo(() =>
+    buildYearlyCounts(data, TECHNIQUE_TRENDS.categories, getTechniqueTags), [data]);
+  const coreTaskTrends = useMemo(() =>
+    buildYearlyCounts(data, CORE_TASK_TRENDS.categories, coreTasksForPaper), [data]);
+  const coreTasksChartRef = useRef(null);
 
   if (!data || !summaryStats) {
     return (
@@ -322,7 +320,7 @@ function Charts({ data = [] }) {
   return (
     <div className="min-h-screen bg-neutral-900 flex flex-col">
       <Navigation />
-      <div className="flex-1 flex flex-col items-center justify-center py-12 px-4">
+      <main id="charts-main" className="flex-1 flex flex-col items-center justify-center py-12 px-4">
         <div className="w-full max-w-7xl flex flex-col items-center">
           <div className="w-full pb-4 mb-8">
             <h1 className="text-3xl md:text-4xl text-neutral-100 font-bold tracking-tight mb-2">Data Analytics & Charts</h1>
@@ -334,120 +332,81 @@ function Charts({ data = [] }) {
         <div className="w-full">
           <div className="w-full flex justify-center items-center">
             <div className="w-full max-w-7xl">
-              {/* Row 1: Main Method Types (Full Width - Flip Box) */}
-              <div className="grid grid-cols-1 gap-6 mb-6">
-                <div className="relative perspective-1000 h-[500px]">
-                  <div 
-                    className={`bg-gradient-to-r from-yellow-500/10 to-yellow-600/10 p-4 transition-transform duration-700 ease-in-out transform-style-preserve-3d h-[500px] ${showMainMethodChart ? 'rotate-y-180' : ''}`}
-                    style={{ 
-                      transformStyle: 'preserve-3d',
-                      transform: showMainMethodChart ? 'rotateY(180deg)' : 'rotateY(0deg)'
-                    }}
-                  >
-                    {/* Front side - Statistics */}
-                    <div className="backface-hidden h-[500px]">
-                      <div className="flex items-center justify-between mb-4 w-full">
-                        <span className="text-yellow-300 font-semibold text-lg flex items-center gap-2">
-                          Main Method Types
-                          <span className="ml-2 px-2 py-0.5 bg-yellow-700/40 text-yellow-200 text-xs font-mono align-middle">
-                            {Object.keys(summaryStats.mainMethodTypeDistribution).length}
-                          </span>
-                        </span>
-                        <div className="flex items-center gap-2">
-                          <button
-                            onClick={() => setShowMainMethodChart(!showMainMethodChart)}
-                            className="flex items-center justify-center w-8 h-8 bg-yellow-600/30 hover:bg-yellow-600/50 transition-colors duration-200 text-yellow-300 hover:text-yellow-100"
-                            title={showMainMethodChart ? 'Show statistics' : 'Show chart'}
-                          >
-                            <Icon name="360" className="text-lg" />
-                          </button>
-                        </div>
-                      </div>
-                      
-                      <div className="space-y-3">
-                        {Object.entries(summaryStats.mainMethodTypeDistribution)
-                          .sort(([, a], [, b]) => b.count - a.count)
-                          .map(([type, data], index, items) => (
-                          <div key={type} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                            <div className="flex justify-between items-center mb-1">
-                              <span className="text-yellow-200 text-sm font-medium">{type}</span>
-                              <span className="text-yellow-300 text-sm">{data.count} ({data.percentage.toFixed(1)}%)</span>
-                            </div>
-                            <div className="h-2 w-full bg-gray-700 overflow-hidden">
-                              <div 
-                                className="h-2 transition-all duration-1000 ease-out"
-                                style={{
-                                  width: `${data.percentage}%`,
-                                  backgroundColor: getMonochromeShade(TAXONOMY_COLORS.mainMethod, index, items.length)
-                                }}
-                              ></div>
-                            </div>
+              <ChartFlipCard
+                accent="yellow"
+                chartLabel="Annual charts"
+                summary={{
+                  title: 'Main Method Types',
+                  count: Object.keys(summaryStats.mainMethodTypeDistribution).length,
+                  content: (
+                    <div className="space-y-3">
+                      {Object.entries(summaryStats.mainMethodTypeDistribution)
+                        .sort(([, a], [, b]) => b.count - a.count)
+                        .map(([type, data], index, items) => (
+                        <div key={type} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                          <div className="flex justify-between items-center mb-1">
+                            <span className="text-yellow-200 text-sm font-medium">{type}</span>
+                            <span className="text-yellow-300 text-sm">{data.count} ({data.percentage.toFixed(1)}%)</span>
                           </div>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    {/* Back side - Chart */}
-                    <div 
-                      className="absolute inset-0 bg-gradient-to-r from-yellow-500/10 to-yellow-600/10 p-4 backface-hidden h-[500px]"
-                      style={{ 
-                        transform: 'rotateY(180deg)',
-                        backfaceVisibility: 'hidden'
-                      }}
-                    >
-                      <div className="flex flex-col h-full w-full">
-                        <div className="flex items-center justify-between mb-4 w-full">
-                          <span className="text-yellow-300 font-semibold text-lg flex items-center gap-2">
-                            Annual distribution
-                            <select className="select select-sm" aria-label="System-level criterion"
-                              value={criterion} onChange={(event) => setCriterion(event.target.value)}>
-                              {Object.entries(SYSTEM_LEVEL_CRITERIA).map(([key, value]) => (
-                                <option key={key} value={key}>{value.label}</option>
-                              ))}
-                            </select>
-                          </span>
-                          <div className="flex items-center gap-4">
-                            <button
-                              onClick={() => setShowMainMethodChart(!showMainMethodChart)}
-                              className="flex items-center justify-center w-8 h-8 bg-yellow-600/30 hover:bg-yellow-600/50 transition-colors duration-200 text-yellow-300 hover:text-yellow-100"
-                              title={showMainMethodChart ? "Show statistics" : "Show chart"}
-                            >
-                              <Icon name="360" className="text-lg" />
-                            </button>
-                            <button
-                              onClick={() => {
-                                const chartElement = chartRef.current?.querySelector("svg");
-                                if (chartElement) {
-                                  downloadSVG(chartElement, systemLevel.filename);
-                                }
+                          <div className="h-2 w-full bg-gray-700 overflow-hidden">
+                            <div
+                              className="h-2 transition-all duration-1000 ease-out"
+                              style={{
+                                width: `${data.percentage}%`,
+                                backgroundColor: getMonochromeShade(TAXONOMY_COLORS.mainMethod, index, items.length)
                               }}
-                              className="flex items-center justify-center w-8 h-8 bg-yellow-600/30 hover:bg-yellow-600/50 transition-colors duration-200 text-yellow-300 hover:text-yellow-100"
-                              title="Download SVG"
-                            >
-                              <Icon name="download" className="text-lg" />
-                            </button>
+                            ></div>
                           </div>
                         </div>
-                        <div className="flex-grow flex flex-col justify-end pt-2 h-[400px] w-full min-w-0 overflow-hidden" ref={chartRef}>
-                          <MainMethodStackedChart data={data} criterion={criterion} />
-                        </div>
-                      </div>
+                      ))}
                     </div>
-                  </div>
-                </div>
-              </div>
+                  ),
+                }}
+                chart={{
+                  title: 'System-level Distribution by Year',
+                  count: systemLevel.categories.length,
+                  filename: systemLevel.filename,
+                  content: (
+                    <>
+                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-yellow-200">
+                        <label className="flex items-center gap-2">
+                          Criterion
+                          <select className="select select-sm" aria-label="System-level criterion" value={systemLevelCriterion} onChange={(event) => setSystemLevelCriterion(event.target.value)}>
+                            {Object.entries(SYSTEM_LEVEL_CRITERIA).map(([key, config]) => <option key={key} value={key}>{config.label}</option>)}
+                          </select>
+                        </label>
+                        <span id="annual-chart-guide" role="status" className="text-neutral-300">
+                          {systemLevel.categories.length} categories ·{' '}
+                          <span className="sm:hidden">n per year · Scroll sideways</span>
+                          <span className="hidden sm:inline">n per year above each bar</span>
+                        </span>
+                      </div>
+                      {annualData === null ? (
+                        <p className="mt-5 text-sm text-yellow-200" role="alert">This criterion has incomplete data. Select another criterion.</p>
+                      ) : (
+                        <div className="mt-3 min-h-0 flex-1 overflow-x-auto" role="region" tabIndex={0} aria-label="Scrollable annual distribution chart" aria-describedby="annual-chart-guide">
+                          <div className="min-w-[38rem] h-full">
+                            <MainMethodStackedChart data={data} criterion={systemLevelCriterion} />
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  ),
+                }}
+                footer={annualData?.length > 0 && <AnnualDataTable entries={annualData} config={systemLevel} />}
+              />
 
               {/* Row 2: Domains & Tasks Addressed (Two Columns) */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
                 {/* Domains */}
                 <div className="bg-gradient-to-r from-emerald-500/10 to-emerald-600/10 p-4 h-[500px]">
-                  <div className="flex items-center justify-between mb-4 w-full">
-                    <span className="text-emerald-300 font-semibold text-lg flex items-center gap-2">
+                  <div className="flex items-center justify-between gap-2 mb-4 w-full">
+                    <h2 className="text-emerald-300 font-semibold text-lg flex items-center gap-2">
                       Domains
                       <span className="ml-2 px-2 py-0.5 bg-emerald-700/40 text-emerald-200 text-xs font-mono align-middle">
                         {Object.keys(summaryStats.domainDistribution).length}
                       </span>
-                    </span>
+                    </h2>
                   </div>
                   <div className="space-y-3">
                     {Object.entries(summaryStats.domainDistribution)
@@ -474,19 +433,19 @@ function Charts({ data = [] }) {
 
                 {/* Tasks Addressed */}
                 <div className="bg-gradient-to-r from-red-500/10 to-red-600/10 p-4 h-[500px]">
-                  <div className="flex items-center justify-between mb-4 w-full">
-                    <span className="text-red-300 font-semibold text-lg flex items-center gap-2">
+                  <div className="flex items-center justify-between gap-2 mb-4 w-full">
+                    <h2 className="text-red-300 font-semibold text-lg flex items-center gap-2">
                       Tasks Addressed
                       <span className="ml-2 px-2 py-0.5 bg-red-700/40 text-red-200 text-xs font-mono align-middle">
                         {Object.keys(summaryStats.taskCounts).length}
                       </span>
-                    </span>
+                    </h2>
                   </div>
                   <div className="space-y-3">
                     {Object.entries(summaryStats.taskPercentages).map(([task, percentage], index, items) => (
                       <div key={task} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
                         <div className="flex justify-between items-center mb-1">
-                          <span className="text-red-200 text-sm font-medium">{task.toUpperCase()}</span>
+                          <span className="text-red-200 text-sm font-medium">{task.toUpperCase()} <span className="text-red-100/85">· {CORE_TASKS[task]}</span></span>
                           <span className="text-red-300 text-sm">{summaryStats.taskCounts[task]} ({percentage.toFixed(1)}%)</span>
                         </div>
                         <div className="h-2 w-full bg-gray-700 overflow-hidden">
@@ -508,13 +467,13 @@ function Charts({ data = [] }) {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
                 {/* Steps Coverage */}
                 <div className="bg-gradient-to-r from-orange-500/10 to-orange-600/10 p-4 h-[500px]">
-                  <div className="flex items-center justify-between mb-4 w-full">
-                    <span className="text-orange-300 font-semibold text-lg flex items-center gap-2">
+                  <div className="flex items-center justify-between gap-2 mb-4 w-full">
+                    <h2 className="text-orange-300 font-semibold text-lg flex items-center gap-2">
                       Steps Coverage
                       <span className="ml-2 px-2 py-0.5 bg-orange-700/40 text-orange-200 text-xs font-mono align-middle">
                         {Object.keys(summaryStats.stepsCoverage).length}
                       </span>
-                    </span>
+                    </h2>
                   </div>
                   <div className="space-y-3">
                     {Object.entries(summaryStats.stepsCoverage)
@@ -541,13 +500,13 @@ function Charts({ data = [] }) {
 
                 {/* User Revision */}
                 <div className="bg-gradient-to-r from-green-500/10 to-green-600/10 p-4 h-[500px]">
-                  <div className="flex items-center justify-between mb-4 w-full">
-                    <span className="text-green-300 font-semibold text-lg flex items-center gap-2">
+                  <div className="flex items-center justify-between gap-2 mb-4 w-full">
+                    <h2 className="text-green-300 font-semibold text-lg flex items-center gap-2">
                       User Revision
                       <span className="ml-2 px-2 py-0.5 bg-green-700/40 text-green-200 text-xs font-mono align-middle">
                         {Object.keys(summaryStats.userRevisionDistribution).length}
                       </span>
-                    </span>
+                    </h2>
                   </div>
                   <div className="space-y-3">
                     {Object.entries(summaryStats.userRevisionDistribution)
@@ -573,337 +532,171 @@ function Charts({ data = [] }) {
                 </div>
               </div>
 
-              {/* Row 3.5: Technique Trends (Full Width - Flip Box) */}
-              <div className="grid grid-cols-1 gap-6 mb-6">
-                <div className="relative perspective-1000 h-[500px]">
-                  <div 
-                    className={`bg-gradient-to-r from-yellow-500/10 to-yellow-600/10 p-4 transition-transform duration-700 ease-in-out transform-style-preserve-3d h-[500px] ${showTechniqueChart ? 'rotate-y-180' : ''}`}
-                    style={{ 
-                      transformStyle: 'preserve-3d',
-                      transform: showTechniqueChart ? 'rotateY(180deg)' : 'rotateY(0deg)'
-                    }}
-                  >
-                    {/* Front side - Statistics */}
-                    <div className="backface-hidden h-[500px]">
-                      <div className="flex items-center justify-between mb-4 w-full">
-                        <span className="text-yellow-300 font-semibold text-lg flex items-center gap-2">
-                          Technique Evolution
-                          <span className="ml-2 px-2 py-0.5 rounded bg-yellow-700/40 text-yellow-200 text-xs font-mono align-middle">
-                            {Object.keys(summaryStats.techniqueTagDistribution).length}
-                          </span>
-                        </span>
-                        <div className="flex items-center gap-2">
-                          <button
-                            onClick={() => setShowTechniqueChart(!showTechniqueChart)}
-                            className="flex items-center justify-center w-8 h-8 rounded-lg bg-yellow-600/30 hover:bg-yellow-600/50 transition-colors duration-200 text-yellow-300 hover:text-yellow-100"
-                            title={showTechniqueChart ? 'Show statistics' : 'Show chart'}
-                          >
-                            <Icon name="360" className="text-lg" />
-                          </button>
-                        </div>
-                      </div>
-                      
-                      <div className="space-y-3">
-                        {Object.entries(summaryStats.techniqueTagDistribution)
-                          .sort(([, a], [, b]) => b.count - a.count)
-                          .map(([tag, data], index, items) => (
-                          <div key={tag} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                            <div className="flex justify-between items-center mb-1">
-                              <span className="text-yellow-200 text-sm font-medium">{tag}</span>
-                              <span className="text-yellow-300 text-sm">{data.count} ({data.percentage.toFixed(1)}%)</span>
-                            </div>
-                            <div className="h-2 w-full bg-gray-700 rounded-full overflow-hidden">
-                              <div 
-                                className="h-2 rounded-full transition-all duration-1000 ease-out"
-                                style={{
-                                  width: `${data.percentage}%`,
-                                  backgroundColor: getMonochromeShade(TAXONOMY_COLORS.mainMethod, index, items.length)
-                                }}
-                              ></div>
-                            </div>
+              <ChartFlipCard
+                accent="yellow"
+                chartLabel="By year"
+                summary={{
+                  title: 'Technique Evolution',
+                  count: Object.keys(summaryStats.techniqueTagDistribution).length,
+                  content: (
+                    <div className="space-y-3">
+                      {Object.entries(summaryStats.techniqueTagDistribution)
+                        .sort(([, a], [, b]) => b.count - a.count)
+                        .map(([tag, data], index, items) => (
+                        <div key={tag} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                          <div className="flex justify-between items-center mb-1">
+                            <span className="text-yellow-200 text-sm font-medium">{tag}</span>
+                            <span className="text-yellow-300 text-sm">{data.count} ({data.percentage.toFixed(1)}%)</span>
                           </div>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    {/* Back side - Chart */}
-                    <div 
-                      className="absolute inset-0 bg-gradient-to-r from-yellow-500/10 to-yellow-600/10 p-4 backface-hidden h-[500px]"
-                      style={{ 
-                        transform: 'rotateY(180deg)',
-                        backfaceVisibility: 'hidden'
-                      }}
-                    >
-                      <div className="flex flex-col h-full w-full">
-                        <div className="flex items-center justify-between mb-4 w-full">
-                          <span className="text-yellow-300 font-semibold text-lg flex items-center gap-2">
-                            Technique Trends over Time
-                          </span>
-                          <div className="flex items-center gap-4">
-                            <button
-                              onClick={() => setShowTechniqueChart(!showTechniqueChart)}
-                              className="flex items-center justify-center w-8 h-8 rounded-lg bg-yellow-600/30 hover:bg-yellow-600/50 transition-colors duration-200 text-yellow-300 hover:text-yellow-100"
-                              title={showTechniqueChart ? "Show statistics" : "Show chart"}
-                            >
-                              <Icon name="360" className="text-lg" />
-                            </button>
-                            <button
-                              onClick={() => {
-                                const chart = document.querySelector('.technique-chart svg');
-                                if (chart) downloadSVG(chart, "technique-trends.svg");
+                          <div className="h-2 w-full bg-gray-700 rounded-full overflow-hidden">
+                            <div
+                              className="h-2 rounded-full transition-all duration-1000 ease-out"
+                              style={{
+                                width: `${data.percentage}%`,
+                                backgroundColor: getMonochromeShade(TAXONOMY_COLORS.mainMethod, index, items.length)
                               }}
-                              className="flex items-center justify-center w-8 h-8 rounded-lg bg-yellow-600/30 hover:bg-yellow-600/50 transition-colors duration-200 text-yellow-300 hover:text-yellow-100"
-                              title="Download SVG"
-                            >
-                              <Icon name="download" className="text-lg" />
-                            </button>
+                            ></div>
                           </div>
                         </div>
-                        <div className="flex-grow flex flex-col justify-end pt-2 h-[400px] w-full min-w-0 overflow-hidden technique-chart">
-                          <TechniqueTrendsChart data={data} />
-                        </div>
-                      </div>
+                      ))}
                     </div>
-                  </div>
-                </div>
-              </div>
+                  ),
+                }}
+                chart={{
+                  title: 'Technique Trends over Time',
+                  filename: 'technique-trends.svg',
+                  content: (
+                    <div className="flex-grow flex flex-col justify-end pt-2 h-[400px] w-full min-w-0 overflow-hidden">
+                      <TechniqueTrendsChart entries={techniqueTrends} />
+                    </div>
+                  ),
+                }}
+                footer={techniqueTrends.length > 0 && <AnnualDataTable entries={techniqueTrends} config={TECHNIQUE_TRENDS} label="Technique data table" percentages={false} />}
+              />
 
-              {/* Row 4: Licenses (Full Width - Flip Box) */}
-              <div className="grid grid-cols-1 gap-6 mb-6">
-                <div className="relative perspective-1000 h-[500px]">
-                  <div 
-                    className={`bg-gradient-to-r from-sky-500/10 to-sky-600/10 p-4 transition-transform duration-700 ease-in-out transform-style-preserve-3d h-[500px] ${showLicensesChart ? 'rotate-y-180' : ''}`}
-                    style={{ 
-                      transformStyle: 'preserve-3d',
-                      transform: showLicensesChart ? 'rotateY(180deg)' : 'rotateY(0deg)'
-                    }}
-                  >
-                    {/* Front side - Statistics */}
-                    <div className="backface-hidden h-[500px]">
-                      <div className="flex items-center justify-between mb-4 w-full">
-                        <span className="text-sky-300 font-semibold text-lg flex items-center gap-2">
-                          Licenses
-                          <span className="ml-2 px-2 py-0.5 bg-sky-700/40 text-sky-200 text-xs font-mono align-middle">
-                            {Object.keys(summaryStats.licenseDistribution).length}
-                          </span>
-                        </span>
-                        <div className="flex items-center gap-2">
-                          <button
-                            onClick={() => setShowLicensesChart(!showLicensesChart)}
-                            className="flex items-center justify-center w-8 h-8 bg-sky-600/30 hover:bg-sky-600/50 transition-colors duration-200 text-sky-300 hover:text-sky-100"
-                            title={showLicensesChart ? 'Show statistics' : 'Show chart'}
-                          >
-                            <Icon name="360" className="text-lg" />
-                          </button>
+              <ChartFlipCard
+                accent="sky"
+                chartLabel="Bar chart"
+                summary={{
+                  title: 'Licenses',
+                  count: Object.keys(summaryStats.licenseDistribution).length,
+                  content: (
+                    <div className="space-y-3 h-[400px] overflow-y-auto pr-1">
+                      {Object.entries(summaryStats.licenseDistribution)
+                        .sort(([, a], [, b]) => b.count - a.count)
+                        .map(([license, data], index, items) => (
+                        <div key={license} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                          <div className="flex justify-between items-center mb-1">
+                            <span className="text-sky-200 text-sm font-medium">{/^ns$/i.test(license) ? 'Not specified' : license}</span>
+                            <span className="text-sky-300 text-sm">{data.count} ({data.percentage.toFixed(1)}%)</span>
+                          </div>
+                          <div className="h-2 w-full bg-gray-700 overflow-hidden">
+                            <div
+                              className="h-2 transition-all duration-1000 ease-out"
+                              style={{
+                                width: `${data.percentage}%`,
+                                backgroundColor: getMonochromeShade(TAXONOMY_COLORS.license, index, items.length)
+                              }}
+                            ></div>
+                          </div>
                         </div>
-                      </div>
-                      <div className="space-y-3 h-[400px] overflow-y-auto pr-1">
-                        {Object.entries(summaryStats.licenseDistribution)
-                          .sort(([, a], [, b]) => b.count - a.count)
-                          .map(([license, data], index, items) => (
-                          <div key={license} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                      ))}
+                    </div>
+                  ),
+                }}
+                chart={{
+                  title: 'License Distribution',
+                  count: Object.keys(summaryStats.licenseDistribution).length,
+                  filename: 'licenses-chart.svg',
+                  content: (
+                    <div className="flex-grow flex flex-col justify-end pt-2 h-[400px] w-full min-w-0 overflow-hidden">
+                      <ConferenceJournalBarChart
+                        data={Object.fromEntries(Object.entries(summaryStats.licenseDistribution).map(([name, item]) => [/^ns$/i.test(name) ? 'Not specified' : name, item.count]))}
+                        total={summaryStats.totalEntries}
+                        groupSingletons={false}
+                        barColor={TAXONOMY_COLORS.license}
+                        labelColor="#e0f2fe"
+                      />
+                    </div>
+                  ),
+                }}
+              />
+
+              <ChartFlipCard
+                accent="cyan"
+                chartLabel="Bar chart"
+                className=""
+                summary={{
+                  title: 'Approaches per Conference/Journal',
+                  count: Object.keys(summaryStats.conferenceJournalDistribution).length,
+                  content: (
+                    <div className="space-y-3 overflow-y-scroll h-[400px]">
+                      {Object.entries(summaryStats.conferenceJournalDistribution)
+                        .sort(([, a], [, b]) => b - a)
+                        .map(([venue, count], index, items) => (
+                          <div key={venue} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
                             <div className="flex justify-between items-center mb-1">
-                          <span className="text-sky-200 text-sm font-medium">{/^ns$/i.test(license) ? 'Not specified' : license}</span>
-                          <span className="text-sky-300 text-sm">{data.count} ({data.percentage.toFixed(1)}%)</span>
+                              <span className="text-cyan-200 text-sm font-medium truncate max-w-[180px]" title={venue}>{venue}</span>
+                              <span className="text-cyan-300 text-sm">{count} ({(count / summaryStats.totalEntries * 100).toFixed(1)}%)</span>
                             </div>
-                            <div className="h-2 w-full bg-gray-700 overflow-hidden">
-                              <div 
+                            <div className="h-2 w-full bg-neutral-700 overflow-hidden">
+                              <div
                                 className="h-2 transition-all duration-1000 ease-out"
                                 style={{
-                                  width: `${data.percentage}%`,
-                                  backgroundColor: getMonochromeShade(TAXONOMY_COLORS.license, index, items.length)
+                                  width: `${(count / summaryStats.totalEntries * 100)}%`,
+                                  backgroundColor: getMonochromeShade(TAXONOMY_COLORS.resourcheImplementation, index, items.length)
                                 }}
                               ></div>
                             </div>
                           </div>
                         ))}
-                      </div>
+                      {Object.keys(summaryStats.conferenceJournalDistribution).length === 0 && (
+                        <div className="text-cyan-200 text-sm">No data available</div>
+                      )}
                     </div>
-                    
-                    {/* Back side - Chart */}
-                    <div 
-                      className="absolute inset-0 bg-gradient-to-r from-sky-500/10 to-sky-600/10 p-4 backface-hidden h-[500px]"
-                      style={{ 
-                        transform: 'rotateY(180deg)',
-                        backfaceVisibility: 'hidden'
-                      }}
-                    >
-                      <div className="flex flex-col h-full w-full">
-                        <div className="flex items-center justify-between mb-4 w-full">
-                          <span className="text-sky-300 font-semibold text-lg flex items-center gap-2">
-                            License Distribution
-                            <span className="ml-2 px-2 py-0.5 bg-sky-700/40 text-sky-200 text-xs font-mono align-middle">
-                              {Object.keys(summaryStats.licenseDistribution).length}
-                            </span>
-                          </span>
-                          <div className="flex items-center gap-4">
-                            <button
-                              onClick={() => setShowLicensesChart(!showLicensesChart)}
-                              className="flex items-center justify-center w-8 h-8 bg-sky-600/30 hover:bg-sky-600/50 transition-colors duration-200 text-sky-300 hover:text-sky-100"
-                              title={showLicensesChart ? 'Show statistics' : 'Show chart'}
-                            >
-                              <Icon name="360" className="text-lg" />
-                            </button>
-                            <button
-                              onClick={() => {
-                                const chartElement = document.querySelector('.licenses-chart svg');
-                                if (chartElement) {
-                                  downloadSVG(chartElement, "licenses-chart.svg");
-                                }
-                              }}
-                              className="flex items-center justify-center w-8 h-8 bg-sky-600/30 hover:bg-sky-600/50 transition-colors duration-200 text-sky-300 hover:text-sky-100"
-                              title="Download SVG"
-                            >
-                              <Icon name="download" className="text-lg" />
-                            </button>
-                          </div>
-                        </div>
-                        <div className="flex-grow flex flex-col justify-end pt-2 h-[400px] w-full min-w-0 overflow-hidden licenses-chart">
-                          <ConferenceJournalBarChart 
-                            data={Object.fromEntries(Object.entries(summaryStats.licenseDistribution).map(([name, item]) => [/^ns$/i.test(name) ? 'Not specified' : name, item.count]))}
-                            total={summaryStats.totalEntries} 
-                            groupSingletons={false}
-                            barColor={TAXONOMY_COLORS.license}
-                            labelColor="#e0f2fe"
-                          />
-                        </div>
-                      </div>
+                  ),
+                }}
+                chart={{
+                  title: 'Approaches per Conference/Journal',
+                  count: Object.keys(summaryStats.conferenceJournalDistribution).length,
+                  filename: 'conference-journal-chart.svg',
+                  content: (
+                    <div className="flex-grow flex flex-col justify-end pt-2 h-[400px] w-full min-w-0 overflow-hidden">
+                      <ConferenceJournalBarChart
+                        data={summaryStats.conferenceJournalDistribution}
+                        total={summaryStats.totalEntries}
+                        barColor={TAXONOMY_COLORS.resourcheImplementation}
+                        labelColor="#cffafe"
+                      />
                     </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Row 5: Approaches per Conference/Journal (Full Width - Flip Box) */}
-              <div className="grid grid-cols-1 gap-6">
-                <div className="relative perspective-1000 h-[500px]">
-                  <div 
-                    className={`bg-gradient-to-r from-cyan-500/10 to-cyan-600/10 p-4 transition-transform duration-700 ease-in-out transform-style-preserve-3d h-[500px] ${showConferenceJournalChart ? 'rotate-y-180' : ''}`}
-                    style={{ 
-                      transformStyle: 'preserve-3d',
-                      transform: showConferenceJournalChart ? 'rotateY(180deg)' : 'rotateY(0deg)'
-                    }}
-                  >
-                    {/* Front: Text statistics */}
-                    <div className="backface-hidden h-[500px]">
-                      <div className="flex items-center justify-between mb-4 w-full">
-                        <span className="text-cyan-300 font-semibold text-lg flex items-center gap-2">
-                          Approaches per Conference/Journal
-                          {/* Unique venues count label */}
-                          <span className="ml-2 px-2 py-0.5 bg-cyan-700/40 text-cyan-200 text-xs font-mono align-middle">
-                            {Object.keys(summaryStats.conferenceJournalDistribution).length}
-                          </span>
-                        </span>
-                        <div className="flex items-center gap-2">
-                          <button
-                            onClick={() => setShowConferenceJournalChart(!showConferenceJournalChart)}
-                            className="flex items-center justify-center w-8 h-8 bg-cyan-600/30 hover:bg-cyan-600/50 transition-colors duration-200 text-cyan-300 hover:text-cyan-100"
-                            title={showConferenceJournalChart ? 'Show statistics' : 'Show chart'}
-                          >
-                            <Icon name="360" className="text-lg" />
-                          </button>
-                        </div>
-                      </div>
-                      <div className="space-y-3 overflow-y-scroll h-[400px]">
-                        {Object.entries(summaryStats.conferenceJournalDistribution)
-                          .sort(([, a], [, b]) => b - a)
-                          .map(([venue, count], index, items) => (
-                            <div key={venue} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                              <div className="flex justify-between items-center mb-1">
-                                <span className="text-cyan-200 text-sm font-medium truncate max-w-[180px]" title={venue}>{venue}</span>
-                                <span className="text-cyan-300 text-sm">{count} ({(count / summaryStats.totalEntries * 100).toFixed(1)}%)</span>
-                              </div>
-                              <div className="h-2 w-full bg-neutral-700 overflow-hidden">
-                                <div 
-                                  className="h-2 transition-all duration-1000 ease-out"
-                                  style={{
-                                    width: `${(count / summaryStats.totalEntries * 100)}%`,
-                                    backgroundColor: getMonochromeShade(TAXONOMY_COLORS.resourcheImplementation, index, items.length)
-                                  }}
-                                ></div>
-                              </div>
-                            </div>
-                          ))}
-                        {Object.keys(summaryStats.conferenceJournalDistribution).length === 0 && (
-                          <div className="text-cyan-200 text-sm">No data available</div>
-                        )}
-                      </div>
-                    </div>
-                    {/* Back: D3 Chart */}
-                    <div 
-                      className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-cyan-600/10 p-4 backface-hidden h-[500px]"
-                      style={{ transform: 'rotateY(180deg)', backfaceVisibility: 'hidden' }}
-                    >
-                      <div className="flex flex-col h-full w-full">
-                        <div className="flex items-center justify-between mb-4 w-full">
-                          <span className="text-cyan-300 font-semibold text-lg flex items-center gap-2">
-                            Approaches per Conference/Journal
-                            <span className="ml-2 px-2 py-0.5 bg-cyan-700/40 text-cyan-200 text-xs font-mono align-middle">
-                              {Object.keys(summaryStats.conferenceJournalDistribution).length}
-                            </span>
-                          </span>
-                          <div className="flex items-center gap-4">
-                            <button
-                              onClick={() => setShowConferenceJournalChart(!showConferenceJournalChart)}
-                              className="flex items-center justify-center w-8 h-8 bg-cyan-600/30 hover:bg-cyan-600/50 transition-colors duration-200 text-cyan-300 hover:text-cyan-100"
-                              title={showConferenceJournalChart ? 'Show statistics' : 'Show chart'}
-                            >
-                              <Icon name="360" className="text-lg" />
-                            </button>
-                            <button
-                              onClick={() => {
-                                const chartElement = document.querySelector('.conference-journal-chart svg');
-                                if (chartElement) {
-                                  downloadSVG(chartElement, "conference-journal-chart.svg");
-                                }
-                              }}
-                              className="flex items-center justify-center w-8 h-8 bg-cyan-600/30 hover:bg-cyan-600/50 transition-colors duration-200 text-cyan-300 hover:text-cyan-100"
-                              title="Download SVG"
-                            >
-                              <Icon name="download" className="text-lg" />
-                            </button>
-                          </div>
-                        </div>
-                        <div className="flex-grow flex flex-col justify-end pt-2 h-[400px] w-full min-w-0 overflow-hidden conference-journal-chart">
-                          <ConferenceJournalBarChart 
-                            data={summaryStats.conferenceJournalDistribution} 
-                            total={summaryStats.totalEntries} 
-                            barColor={TAXONOMY_COLORS.resourcheImplementation}
-                            labelColor="#cffafe"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                  ),
+                }}
+              />
 
               {/* Row 6: Year-wise Core Tasks (Full Width) */}
               <div className="grid grid-cols-1 gap-6 mb-6 mt-6">
                 <div className="bg-gradient-to-r from-red-500/10 to-red-600/10 p-4 overflow-hidden">
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-red-300 font-semibold text-lg">Year-wise Trends of Core Tasks</span>
+                    <h2 className="text-red-300 font-semibold text-lg">Year-wise Trends of Core Tasks</h2>
                     <button
-                      onClick={() => {
-                        const chartElement = document.querySelector('.year-wise-core-tasks-chart svg');
-                        if (chartElement) {
-                          downloadSVG(chartElement, "year-wise-core-tasks-chart.svg");
-                        }
-                      }}
-                      className="flex items-center justify-center w-8 h-8 bg-red-600/30 hover:bg-red-600/50 transition-colors duration-200 text-red-300 hover:text-red-100"
+                      type="button"
+                      onClick={() => downloadSvg(coreTasksChartRef.current?.querySelector('svg'), 'year-wise-core-tasks-chart.svg')}
+                      className="flex items-center justify-center w-11 h-11 shrink-0 bg-red-600/30 hover:bg-red-600/50 transition-colors duration-200 text-red-300 hover:text-red-100"
                       title="Download SVG"
                     >
                       <Icon name="download" className="text-lg" />
                     </button>
                   </div>
-                  <div className="h-[400px] min-w-0 overflow-hidden year-wise-core-tasks-chart">
-                    <YearWiseCoreTasksChart data={data} />
+                  <div ref={coreTasksChartRef} className="h-[400px] min-w-0 overflow-hidden">
+                    <YearWiseCoreTasksChart entries={coreTaskTrends} tasks={CORE_TASK_TRENDS.categories} />
                   </div>
                 </div>
+                {coreTaskTrends.length > 0 && <AnnualDataTable entries={coreTaskTrends} config={CORE_TASK_TRENDS} label="Core task data table" percentages={false} />}
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

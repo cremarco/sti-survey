@@ -5,10 +5,13 @@
  * Colors are preserved while layout and rendering logic are optimized.
  */
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
-import Icon from './Icon';
 import Navigation from './Navigation';
+import Icon from './Icon';
+import { CORE_TASKS } from './lib/surveyTerms';
+import downloadSvg from './lib/downloadSvg';
+import schema from '../public/data/sti-survey.schema.json';
 
 const GROUP_LABELS = {
   systemLevel: 'System level',
@@ -34,21 +37,21 @@ const TAILWIND_LABEL_ORDER = [
   '#06b6d4', // cyan-500
   '#0ea5e9', // sky-500
   '#3b82f6', // blue-500
-  '#6366f1', // indigo-500
-  '#8b5cf6', // violet-500
+  '#818cf8', // indigo-400
+  '#a78bfa', // violet-400
   '#a855f7', // purple-500
   '#d946ef', // fuchsia-500
   '#ec4899', // pink-500
   '#f43f5e', // rose-500
-  '#64748b', // slate-500
-  '#6b7280', // gray-500
-  '#71717a', // zinc-500
-  '#737373', // neutral-500
-  '#78716c', // stone-500
-  '#8b7d6b', // taupe
+  '#94a3b8', // slate-400
+  '#9ca3af', // gray-400
+  '#a1a1aa', // zinc-400
+  '#a3a3a3', // neutral-400
+  '#a8a29e', // stone-400
+  '#b7a38b', // taupe
   '#9b7ba8', // mauve
-  '#94a3b8', // mist
-  '#6b8e23' // olive
+  '#cbd5e1', // mist
+  '#8aab46' // olive
 ];
 
 function getTopLevelLabel(meta, prop, fallback) {
@@ -113,46 +116,6 @@ function drawCurvedConnection(group, sourceNode, targetNode) {
   const pathData = `M${sx},${sy} Q${cx},${cy} ${tx},${ty}`;
 
   group.append('path').attr('d', pathData);
-}
-
-function animatePathReveal(selection, options = {}) {
-  const {
-    duration = 720,
-    delayBase = 0,
-    delayStep = 5,
-    targetOpacity = 1
-  } = options;
-
-  selection.each(function animateEach(_, index) {
-    const path = d3.select(this);
-    const length = typeof this.getTotalLength === 'function' ? this.getTotalLength() : 0;
-    const delay = delayBase + index * delayStep;
-
-    if (!Number.isFinite(length) || length <= 0) {
-      path
-        .attr('opacity', 0)
-        .transition()
-        .delay(delay)
-        .duration(Math.round(duration * 0.6))
-        .ease(d3.easeCubicOut)
-        .attr('opacity', targetOpacity);
-      return;
-    }
-
-    path
-      .attr('stroke-dasharray', `${length} ${length}`)
-      .attr('stroke-dashoffset', length)
-      .attr('opacity', 0)
-      .transition()
-      .delay(delay)
-      .duration(duration)
-      .ease(d3.easeCubicOut)
-      .attr('stroke-dashoffset', 0)
-      .attr('opacity', targetOpacity)
-      .on('end', function onEnd() {
-        d3.select(this).attr('stroke-dasharray', null).attr('stroke-dashoffset', null);
-      });
-  });
 }
 
 function buildTopLevelNode(name, meta, schemaProps, uiTaxonomyChildren) {
@@ -266,308 +229,230 @@ function getLayoutConfig(root, width) {
   };
 }
 
-function Taxonomy() {
+const { treeData, branchColorMap } = buildTaxonomyFromSchema(schema);
+
+const crossLinks = [
+  ...CORE_TASK_KEYS.map((target) => ['supportTasks.dataPreparation', target]),
+  ...CORE_TASK_KEYS.map((target) => ['supportTasks.columnClassification', target]),
+  ['supportTasks.subjectDetection', 'coreTasks.cpa'],
+  ['supportTasks.datatypeAnnotation', 'coreTasks.cpa'],
+  ['supportTasks.entityLinking', 'coreTasks.cta'],
+  ['supportTasks.entityLinking', 'coreTasks.cea'],
+  ['supportTasks.typeAnnotation', 'coreTasks.cta'],
+  ['supportTasks.predicateAnnotation', 'coreTasks.cpa'],
+  ['supportTasks.nilAnnotation', 'coreTasks.cnea'],
+];
+
+function getCoreTaskName(key) {
+  return CORE_TASKS[key.split('.').pop()];
+}
+
+function TaxonomyBranch({ node }) {
+  const label = capitalizeFirstLetter(node.name);
+  const fullTask = node.key.startsWith('coreTasks.') && getCoreTaskName(node.key);
+  const related = crossLinks.filter(([from]) => from === node.key).map(([, to]) => to.split('.').pop().toUpperCase());
+
+  return (
+    <li className="py-1.5">
+      <span>{label}{fullTask && <span className="text-base-content/75"> · {fullTask}</span>}</span>
+      {related.length > 0 && (
+        <p className="text-sm text-base-content/75">Supports {related.join(', ')}</p>
+      )}
+      {node.children?.length > 0 && (
+        <ul className="mt-1 border-l border-base-300 pl-4">
+          {node.children.map((child) => <TaxonomyBranch key={child.key} node={child} />)}
+        </ul>
+      )}
+    </li>
+  );
+}
+
+function drawRadialTidyTree(container, width) {
+  const root = d3.hierarchy(treeData);
+  const {
+    radius,
+    siblingSeparation,
+    branchSeparation,
+    groupSeparation,
+    leafFontSize,
+    midFontSize,
+    topFontSize,
+    labelOffset
+  } = getLayoutConfig(root, width);
+
+  const topKey = (node) => {
+    let current = node;
+    while (current.depth > 1) current = current.parent;
+    return current.data.key;
+  };
+
+  d3
+    .cluster()
+    .size([2 * Math.PI, radius])
+    .separation((a, b) => {
+      if (a.parent === b.parent) return siblingSeparation;
+      if (topKey(a) === topKey(b)) return branchSeparation;
+      return groupSeparation;
+    })(root);
+
+  // Force concentric depth rings: same depth => same distance from center.
+  const maxDepth = d3.max(root.descendants(), (node) => node.depth) || 1;
+  root.each((node) => {
+    node.y = (node.depth / maxDepth) * radius;
+  });
+
+  const linkGenerator = d3.linkRadial().angle((d) => d.x).radius((d) => d.y);
+  const labelColorMap = buildOrderedLabelColorMap(root);
+  const nodeTransform = (d) => `rotate(${(d.x * 180) / Math.PI - 90}) translate(${d.y},0)`;
+  const textTransform = (d, radialDistance = d.y) =>
+    `rotate(${(d.x * 180) / Math.PI - 90}) translate(${radialDistance},0) rotate(${d.x >= Math.PI ? 180 : 0})`;
+
+  const svg = d3
+    .create('svg')
+    .attr('viewBox', [-width / 2, -width / 2, width, width])
+    .attr('width', '100%')
+    .attr('height', width)
+    .attr('role', 'img')
+    .attr('aria-label', 'Radial STI taxonomy. Switch to Outline for the hierarchy in text.')
+    .attr('style', 'height: auto; font: 12px ui-sans-serif, system-ui, sans-serif; background: none;');
+
+  svg
+    .append('g')
+    .attr('fill', 'none')
+    .attr('stroke-width', 1.35)
+    .selectAll('path')
+    .data(root.links())
+    .join('path')
+    .attr('d', linkGenerator)
+    .attr('stroke', BASE_EDGE_COLOR)
+    .attr('stroke-opacity', 0.72);
+
+  svg
+    .append('g')
+    .selectAll('circle')
+    .data(root.descendants())
+    .join('circle')
+    .attr('transform', nodeTransform)
+    .attr('r', 2.6)
+    .attr('fill', BASE_EDGE_COLOR)
+    .attr('opacity', 0.95);
+
+  svg
+    .append('g')
+    .attr('stroke-linejoin', 'round')
+    .attr('stroke-width', 2.8)
+    .selectAll('text')
+    .data(root.descendants())
+    .join('text')
+    .attr('transform', (d) => textTransform(d))
+    .attr('dy', '0.31em')
+    .attr('x', (d) => (d.x < Math.PI === !d.children ? labelOffset : -labelOffset))
+    .attr('text-anchor', (d) => (d.x < Math.PI === !d.children ? 'start' : 'end'))
+    .attr('paint-order', 'stroke')
+    .attr('stroke', '#171717')
+    .attr('fill', (d) => {
+      if (d.depth === 0) return '#ffffff';
+      if (!d.children && d.parent?.depth > 0) {
+        return labelColorMap.get(d.parent) || getBranchColor(d.parent, branchColorMap);
+      }
+      return labelColorMap.get(d) || getBranchColor(d, branchColorMap);
+    })
+    .attr('font-size', (d) => {
+      if (d.depth <= 1) return topFontSize;
+      if (d.depth === 2) return midFontSize;
+      return leafFontSize;
+    })
+    .attr('font-weight', (d) => (d.depth <= 2 ? '700' : '500'))
+    .text((d) => capitalizeFirstLetter(d.data.name));
+
+  container.replaceChildren(svg.node());
+  const nodeByKey = new Map(root.descendants().map((node) => [node.data.key, node]));
+
+  const customLinksGroup = d3
+    .select(svg.node())
+    .append('g')
+    .attr('fill', 'none')
+    .attr('stroke', BASE_EDGE_COLOR)
+    .attr('stroke-width', 1)
+    .attr('stroke-dasharray', '5,4')
+    .attr('stroke-opacity', 0.42);
+
+  crossLinks.forEach(([from, to]) => {
+    drawCurvedConnection(customLinksGroup, nodeByKey.get(from), nodeByKey.get(to));
+  });
+}
+
+export default function Taxonomy() {
   const chartRef = useRef(null);
-  const chartContainerRef = useRef(null);
-  const hasAnimatedRef = useRef(false);
-  const [data, setData] = useState(null);
-  const [error, setError] = useState(null);
-  const [svgNode, setSvgNode] = useState(null);
-  const [labelStroke, setLabelStroke] = useState('black');
-  const [isDownloading, setIsDownloading] = useState(false);
-  const [colorMap, setColorMap] = useState({});
-  const [chartSize, setChartSize] = useState(1400);
+  const [showOutline, setShowOutline] = useState(false);
+  const view = showOutline ? 'outline' : 'diagram';
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/sti-survey.schema.json`)
-      .then((res) => {
-        if (!res.ok) throw new Error('Error loading schema data');
-        return res.json();
-      })
-      .then((json) => {
-        const { treeData, branchColorMap } = buildTaxonomyFromSchema(json);
-        setColorMap(branchColorMap);
-        setData(treeData);
-      })
-      .catch((err) => setError(err.message));
-  }, []);
+    const container = chartRef.current;
+    if (view !== 'diagram' || !container) return;
 
-  useEffect(() => {
-    const container = chartContainerRef.current;
-    if (!container) return undefined;
-
-    const updateSize = () => {
-      const nextSize = Math.max(
-        MIN_CHART_SIZE,
-        Math.min(MAX_CHART_SIZE, Math.round(container.clientWidth * CHART_SCALE_FACTOR))
-      );
-      setChartSize((prev) => (prev === nextSize ? prev : nextSize));
+    const draw = () => {
+      const size = Math.max(MIN_CHART_SIZE, Math.min(MAX_CHART_SIZE, Math.round(container.clientWidth * CHART_SCALE_FACTOR)));
+      drawRadialTidyTree(container, size);
     };
-
-    updateSize();
-    const observer = new ResizeObserver(updateSize);
+    draw();
+    const observer = new ResizeObserver(draw);
     observer.observe(container);
     return () => observer.disconnect();
-  }, []);
-
-  const drawRadialTidyTree = useCallback(
-    (treeData, container, size, strokeForLabel, branchColorMap = {}, animateIntro = false) => {
-      const width = size;
-      const root = d3.hierarchy(treeData);
-      const {
-        radius,
-        siblingSeparation,
-        branchSeparation,
-        groupSeparation,
-        leafFontSize,
-        midFontSize,
-        topFontSize,
-        labelOffset
-      } = getLayoutConfig(root, width);
-
-      const topKey = (node) => {
-        let current = node;
-        while (current.depth > 1) current = current.parent;
-        return current.data.key;
-      };
-
-      d3
-        .cluster()
-        .size([2 * Math.PI, radius])
-        .separation((a, b) => {
-          if (a.parent === b.parent) return siblingSeparation;
-          if (topKey(a) === topKey(b)) return branchSeparation;
-          return groupSeparation;
-        })(root);
-
-      // Force concentric depth rings: same depth => same distance from center.
-      const maxDepth = d3.max(root.descendants(), (node) => node.depth) || 1;
-      root.each((node) => {
-        node.y = (node.depth / maxDepth) * radius;
-      });
-
-      const linkGenerator = d3.linkRadial().angle((d) => d.x).radius((d) => d.y);
-      const labelColorMap = buildOrderedLabelColorMap(root);
-      const nodeTransform = (d) => `rotate(${(d.x * 180) / Math.PI - 90}) translate(${d.y},0)`;
-      const nodeTransformFromCenter = (d) => `rotate(${(d.x * 180) / Math.PI - 90}) translate(0,0)`;
-      const textTransform = (d, radialDistance = d.y) =>
-        `rotate(${(d.x * 180) / Math.PI - 90}) translate(${radialDistance},0) rotate(${d.x >= Math.PI ? 180 : 0})`;
-
-      const svg = d3
-        .create('svg')
-        .attr('viewBox', [-width / 2, -width / 2, width, width])
-        .attr('width', '100%')
-        .attr('height', width)
-        .attr('style', 'font: 12px ui-sans-serif, system-ui, sans-serif; background: none;');
-
-      const mainLinks = svg
-        .append('g')
-        .attr('fill', 'none')
-        .attr('stroke-width', 1.35)
-        .selectAll('path')
-        .data(root.links())
-        .join('path')
-        .attr('d', linkGenerator)
-        .attr('stroke', BASE_EDGE_COLOR)
-        .attr('stroke-opacity', 0.72)
-        .attr('opacity', animateIntro ? 0 : 1);
-
-      const nodes = svg
-        .append('g')
-        .selectAll('circle')
-        .data(root.descendants())
-        .join('circle')
-        .attr('transform', animateIntro ? nodeTransformFromCenter : nodeTransform)
-        .attr('r', animateIntro ? 0 : 2.6)
-        .attr('fill', BASE_EDGE_COLOR)
-        .attr('opacity', animateIntro ? 0 : 0.95);
-
-      const labels = svg
-        .append('g')
-        .attr('stroke-linejoin', 'round')
-        .attr('stroke-width', 2.8)
-        .selectAll('text')
-        .data(root.descendants())
-        .join('text')
-        .attr('transform', (d) => textTransform(d, animateIntro ? d.y * 0.82 : d.y))
-        .attr('dy', '0.31em')
-        .attr('x', (d) => (d.x < Math.PI === !d.children ? labelOffset : -labelOffset))
-        .attr('text-anchor', (d) => (d.x < Math.PI === !d.children ? 'start' : 'end'))
-        .attr('paint-order', 'stroke')
-        .attr('stroke', strokeForLabel)
-        .attr('fill', (d) => {
-          if (d.depth === 0) return isDownloading ? '#000000' : '#ffffff';
-          if (!d.children && d.parent?.depth > 0) {
-            return labelColorMap.get(d.parent) || getBranchColor(d.parent, branchColorMap);
-          }
-          return labelColorMap.get(d) || getBranchColor(d, branchColorMap);
-        })
-        .attr('font-size', (d) => {
-          if (d.depth <= 1) return topFontSize;
-          if (d.depth === 2) return midFontSize;
-          return leafFontSize;
-        })
-        .attr('font-weight', (d) => (d.depth <= 2 ? '700' : '500'))
-        .attr('opacity', animateIntro ? 0 : 1)
-        .text((d) => capitalizeFirstLetter(d.data.name));
-
-      if (animateIntro) {
-        animatePathReveal(mainLinks, {
-          duration: 760,
-          delayBase: 40,
-          delayStep: 4,
-          targetOpacity: 1
-        });
-
-        nodes
-          .transition()
-          .delay((d) => 70 + d.depth * 80)
-          .duration(520)
-          .ease(d3.easeCubicOut)
-          .attr('transform', nodeTransform)
-          .attr('r', 2.6)
-          .attr('opacity', 0.95);
-
-        labels
-          .transition()
-          .delay((d, index) => 180 + d.depth * 70 + index * 2)
-          .duration(520)
-          .ease(d3.easeCubicOut)
-          .attr('transform', (d) => textTransform(d))
-          .attr('opacity', 1);
-      }
-
-      container.appendChild(svg.node());
-      setSvgNode(svg.node());
-
-      const nodeByKey = new Map(root.descendants().map((node) => [node.data.key, node]));
-      const coreTaskNodes = CORE_TASK_KEYS.map((key) => nodeByKey.get(key)).filter(Boolean);
-      const ctaNode = nodeByKey.get('coreTasks.cta');
-      const cpaNode = nodeByKey.get('coreTasks.cpa');
-      const ceaNode = nodeByKey.get('coreTasks.cea');
-      const cneaNode = nodeByKey.get('coreTasks.cnea');
-
-      const customLinksGroup = d3
-        .select(svg.node())
-        .append('g')
-        .attr('fill', 'none')
-        .attr('stroke', BASE_EDGE_COLOR)
-        .attr('stroke-width', 1)
-        .attr('stroke-dasharray', '5,4')
-        .attr('stroke-opacity', 0.42);
-
-      const pairList = [
-        ...coreTaskNodes.map((targetNode) => [nodeByKey.get('supportTasks.dataPreparation'), targetNode]),
-        ...coreTaskNodes.map((targetNode) => [nodeByKey.get('supportTasks.columnClassification'), targetNode]),
-        [nodeByKey.get('supportTasks.subjectDetection'), cpaNode],
-        [nodeByKey.get('supportTasks.datatypeAnnotation'), cpaNode],
-        [nodeByKey.get('supportTasks.entityLinking'), ctaNode],
-        [nodeByKey.get('supportTasks.entityLinking'), ceaNode],
-        [nodeByKey.get('supportTasks.typeAnnotation'), ctaNode],
-        [nodeByKey.get('supportTasks.predicateAnnotation'), cpaNode],
-        [nodeByKey.get('supportTasks.nilAnnotation'), cneaNode]
-      ];
-
-      pairList.forEach(([sourceNode, targetNode]) => {
-        drawCurvedConnection(customLinksGroup, sourceNode, targetNode);
-      });
-
-      if (animateIntro) {
-        const customPaths = customLinksGroup.selectAll('path').attr('opacity', 0);
-        animatePathReveal(customPaths, {
-          duration: 680,
-          delayBase: 260,
-          delayStep: 14,
-          targetOpacity: 1
-        });
-      }
-    },
-    [isDownloading]
-  );
-
-  useEffect(() => {
-    if (!data || !chartRef.current) return;
-    chartRef.current.innerHTML = '';
-    const shouldAnimateIntro = !hasAnimatedRef.current && !isDownloading;
-    drawRadialTidyTree(data, chartRef.current, chartSize, labelStroke, colorMap, shouldAnimateIntro);
-    if (shouldAnimateIntro) hasAnimatedRef.current = true;
-  }, [data, chartSize, labelStroke, colorMap, drawRadialTidyTree, isDownloading]);
-
-  const handleDownloadSVG = useCallback(() => {
-    if (!svgNode) return;
-    setIsDownloading(true);
-    setLabelStroke('white');
-  }, [svgNode]);
-
-  useEffect(() => {
-    if (!isDownloading || !svgNode) return undefined;
-
-    const timer = setTimeout(() => {
-      const serializer = new XMLSerializer();
-      const svgElement = chartRef.current?.querySelector('svg');
-      if (!svgElement) return;
-
-      let source = serializer.serializeToString(svgElement);
-      if (!source.match(/^<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/)) {
-        source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
-      }
-      const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'taxonomy.svg';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      setLabelStroke('black');
-      setIsDownloading(false);
-    }, 0);
-
-    return () => clearTimeout(timer);
-  }, [isDownloading, svgNode]);
-
-  if (error) {
-    return (
-      <div className="min-h-screen bg-neutral-900 flex flex-col">
-        <Navigation />
-        <div className="flex-1 flex items-center justify-center">
-          <div className="text-red-400 bg-red-900/20 border border-red-800 p-6 text-lg">
-            Error: {error}
-          </div>
-        </div>
-      </div>
-    );
-  }
+  }, [view]);
 
   return (
     <div className="min-h-screen bg-neutral-900 flex flex-col">
       <Navigation />
-      <div className="flex-1 flex flex-col items-center justify-center py-10 md:py-12 px-1">
-        <div className="w-full max-w-7xl flex flex-col items-center">
-          <div className="w-full pb-4 mb-6 md:mb-8 flex justify-between items-start">
-            <div>
-              <h1 className="text-3xl md:text-4xl text-neutral-100 font-bold tracking-tight mb-2">STI Approaches Taxonomy</h1>
-              <p className="text-neutral-400 text-base">Hierarchical classification of STI approaches and methods</p>
-            </div>
+      <main className="flex-1 flex flex-col items-center justify-center py-10 md:py-12 px-1">
+        <div className="w-full max-w-7xl pb-4 mb-6 md:mb-8 flex justify-between items-start gap-3 px-3 md:px-0">
+          <div>
+            <h1 className="text-3xl md:text-4xl text-neutral-100 font-bold tracking-tight mb-2">STI Approaches Taxonomy</h1>
+            <p id="taxonomy-diagram-guide" className="text-neutral-400">
+              <span className={showOutline ? '' : 'hidden md:inline'}>Hierarchical classification of STI approaches and methods</span>
+              {!showOutline && <span className="md:hidden">Scroll the diagram sideways to see all branches, or read the outline.</span>}
+            </p>
+            <button className="btn btn-sm min-h-10 mt-3 max-md:bg-indigo-400! max-md:text-neutral-950!" type="button" aria-expanded={showOutline} aria-controls="taxonomy-outline taxonomy-diagram" onClick={() => setShowOutline(!showOutline)}>
+              {showOutline ? 'Show diagram' : 'Read the outline'}
+            </button>
+          </div>
+          {!showOutline && (
             <button
-              onClick={handleDownloadSVG}
-              className="flex items-center justify-center w-10 h-10 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 hover:text-indigo-100 border border-indigo-500/30 hover:border-indigo-500/50 transition-all duration-200 shadow-lg"
-              disabled={!svgNode}
+              className="shrink-0 flex items-center justify-center w-11 h-11 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 hover:text-indigo-100 border border-indigo-500/30"
+              type="button"
+              aria-label="Download taxonomy SVG"
               title="Download SVG"
+              onClick={() => downloadSvg(chartRef.current?.querySelector('svg'), 'taxonomy.svg', (svg) => {
+                svg.querySelectorAll('text').forEach((label) => label.setAttribute('stroke', 'white'));
+                svg.querySelector('text')?.setAttribute('fill', '#171717');
+              })}
             >
               <Icon name="download" className="text-lg" />
             </button>
-          </div>
+          )}
         </div>
-        <div className="w-full overflow-x-auto">
-          <div ref={chartContainerRef} className="w-full min-w-[760px] flex justify-center items-center">
-            <div ref={chartRef} className="w-full flex justify-center items-center" />
+        <section id="taxonomy-outline" hidden={!showOutline} aria-label="Taxonomy outline" className="w-full max-w-7xl divide-y divide-base-300 border-y border-base-300">
+          {treeData.children.map((branch) => (
+            <details className="collapse collapse-arrow" key={branch.key}>
+              <summary className="collapse-title cursor-pointer text-lg font-semibold">{branch.name}</summary>
+              <div className="collapse-content">
+                <ul className="border-l border-base-300 pl-4">
+                  {branch.children?.map((node) => <TaxonomyBranch node={node} key={node.key} />)}
+                </ul>
+              </div>
+            </details>
+          ))}
+        </section>
+        <section id="taxonomy-diagram" hidden={showOutline} aria-label="Taxonomy diagram" className="w-full">
+          <ul className="mb-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-base-content/80 mx-auto max-w-7xl px-3 md:px-0" aria-label="Diagram legend">
+            <li className="flex items-center gap-2"><span aria-hidden="true" className="w-7 border-t border-base-content/60" /> Solid lines show categories and subcategories.</li>
+            <li className="flex items-center gap-2"><span aria-hidden="true" className="w-7 border-t border-dashed border-base-content/60" /> Dashed lines connect supporting steps to core tasks.</li>
+          </ul>
+          <div className="overflow-x-auto border border-base-300" role="region" aria-label="Scrollable radial taxonomy" aria-describedby="taxonomy-diagram-guide" tabIndex={0}>
+            <div ref={chartRef} className="min-w-[760px]" />
           </div>
-        </div>
-      </div>
+        </section>
+      </main>
     </div>
   );
 }
-
-export default Taxonomy;

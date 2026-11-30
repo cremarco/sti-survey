@@ -54,6 +54,37 @@ For scholarly use, please cite the accompanying survey manuscript and the versio
 
 For reproducibility, cite a specific commit using `https://github.com/cremarco/sti-survey/tree/<commit-sha>`, rather than relying only on the changing default branch. No DOI or archival identifier is assigned by this repository update.
 
-## Annual distributions
+## Citation data export
 
-The first chart on the Charts page shows annual percentages for supervision, domain and automation. Select the chart side of the card and choose a criterion. To reproduce the three manuscript panels from the catalogue, run `npm run export:system-level -- /path/to/output`.
+The Survey table lists all bibliographic references and the subset linking to
+records in the catalogue. The Citation Map and the public citation export use the
+same unique links between record IDs.
+
+After editing `public/data/sti-survey.json`, regenerate the export and check that
+it matches the website graph:
+
+```sh
+npm run export:citations
+npm test
+```
+
+`public/data/data@3.json` retains the author and date fields and includes a
+`source_id` and `target_id` for each edge.
+
+## Paper figures: SYSTEM-LEVEL
+
+The temporal chart supports SUPERVISION, DOMAIN, and AUTOMATION through the criterion
+selector on the chart side of the first analytics card. It shows annual percentages
+and publication totals, including empty years. The SVG download button exports the
+selected criterion.
+
+The same renderer (`src/components/charts/systemLevelSvg.js`) also generates the
+three paper panels at a fixed size with dark text for a white page:
+
+```sh
+npm run export:system-level -- /absolute/path/to/La-Survey-Final/img
+```
+
+This writes `main-method-chart.svg`, `domain-chart.svg`, and `automation-chart.svg`
+from `public/data/sti-survey.json`. There is no separate plotting implementation in
+the manuscript project.

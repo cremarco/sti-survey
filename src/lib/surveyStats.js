@@ -1,12 +1,12 @@
 import { REQUIRED_FIELD_PATHS, isRequiredFieldMissing } from './surveyValidation';
-import { getTechniqueTags } from './surveyDataAccess';
+import { getEntityLinkingDescription, getTechniqueTags } from './surveyDataAccess';
 
 const SELECTED_TECHNIQUE_TAGS = ['ontology-driven', 'rule-based', 'embeddings', 'transformer', 'CRF'];
 
 const EMPTY_STEPS_COVERAGE = {
   'data-preparation': 0,
   'subject-detection': 0,
-  'column-analysis': 0,
+  'column-classification': 0,
   'type-annotation': 0,
   'predicate-annotation': 0,
   'datatype-annotation': 0,
@@ -103,11 +103,11 @@ export const buildBaseSurveyStats = (data) => {
 
     if (row.supportTasks?.dataPreparation?.description) stats.stepsCoverage['data-preparation'] += 1;
     if (row.supportTasks?.subjectDetection) stats.stepsCoverage['subject-detection'] += 1;
-    if (row.supportTasks?.columnClassification) stats.stepsCoverage['column-analysis'] += 1;
+    if (row.supportTasks?.columnClassification) stats.stepsCoverage['column-classification'] += 1;
     if (row.supportTasks?.typeAnnotation) stats.stepsCoverage['type-annotation'] += 1;
     if (row.supportTasks?.predicateAnnotation) stats.stepsCoverage['predicate-annotation'] += 1;
     if (row.supportTasks?.datatypeAnnotation) stats.stepsCoverage['datatype-annotation'] += 1;
-    if (row.supportTasks?.entityLinking?.description) stats.stepsCoverage['entity-linking'] += 1;
+    if (getEntityLinkingDescription(row)) stats.stepsCoverage['entity-linking'] += 1;
     if (row.supportTasks?.nilAnnotation) stats.stepsCoverage['nil-annotation'] += 1;
 
     const venue = row.venue?.acronym || 'N/A';

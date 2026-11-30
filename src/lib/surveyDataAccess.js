@@ -47,3 +47,8 @@ export const getApplicationPurposeText = (row) => {
 
   return isNonEmptyString(value.category) ? value.category.trim() : '';
 };
+
+export const getEntityLinkingDescription = (row) => {
+  const description = row.supportTasks?.entityLinking?.description;
+  return isNonEmptyString(description) ? description.trim() : '';
+};

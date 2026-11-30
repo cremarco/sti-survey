@@ -34,48 +34,21 @@ import SurveyTable from "./SurveyTable";
 import Icon from "./Icon";
 import useSurveyData from "./hooks/useSurveyData";
 import { buildBaseSurveyStats, toHomeStats } from "./lib/surveyStats";
-
-/**
- * Custom hook for animated counting
- */
-const useCountUp = (end, start = 0, duration = 1000) => {
-  const [count, setCount] = useState(start);
-  
-  useEffect(() => {
-    // Handle invalid values
-    if (typeof end !== 'number' || isNaN(end)) {
-      setCount(0);
-      return;
-    }
-    
-    // Ensure duration is positive
-    const safeDuration = Math.max(duration, 1);
-    
-    let startTime = null;
-    const animate = (currentTime) => {
-      if (!startTime) startTime = currentTime;
-      const progress = Math.min((currentTime - startTime) / safeDuration, 1);
-      const currentCount = Math.floor(start + (end - start) * progress);
-      setCount(currentCount);
-      
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      }
-    };
-    
-    requestAnimationFrame(animate);
-  }, [end, start, duration]);
-  
-  return count;
-};
+import { CORE_TASKS } from "./lib/surveyTerms";
 
 /**
  * Main App component with routing
  */
 function App() {
-  const { data, loading, error } = useSurveyData();
+  const { data, loading, error, retry } = useSurveyData();
   const [animationStarted, setAnimationStarted] = useState(false);
   const location = useLocation();
+  useEffect(() => {
+    const names = { '/survey': 'Survey', '/citation-map': 'Citation Map', '/taxonomy': 'Taxonomy', '/charts': 'Charts' };
+    const page = names[location.pathname];
+    document.title = page ? `${page} | STI Survey Companion` : 'STI Survey Companion';
+  }, [location.pathname]);
+
   
   // Refs for charts
   const chartRefs = useRef({
@@ -221,17 +194,11 @@ function App() {
   }, [data]);
 
   // Animated counters
-  const animatedTotalEntries = useCountUp(summaryStats.totalEntries || 0, 0, animationStarted ? 1500 : 1);
-  const animatedCta = useCountUp(summaryStats.taskCounts?.cta || 0, 0, animationStarted ? 1500 : 1);
-  const animatedCpa = useCountUp(summaryStats.taskCounts?.cpa || 0, 0, animationStarted ? 1500 : 1);
-  const animatedCea = useCountUp(summaryStats.taskCounts?.cea || 0, 0, animationStarted ? 1500 : 1);
-  const animatedCnea = useCountUp(summaryStats.taskCounts?.cnea || 0, 0, animationStarted ? 1500 : 1);
-
   // Loading state
   if (loading) {
     return (
       <div className="min-h-screen bg-neutral-900 flex items-center justify-center">
-        <div className="text-neutral-300 text-lg">Loading data...</div>
+        <div className="text-neutral-300 text-lg" role="status">Loading survey data…</div>
       </div>
     );
   }
@@ -241,7 +208,8 @@ function App() {
     return (
       <div className="min-h-screen bg-neutral-900 flex items-center justify-center">
         <div className="text-red-400 bg-red-900/20 border border-red-800 p-6 text-lg">
-          Error: {error}
+          <div role="alert">Could not load survey data. Check your connection and try again.</div>
+          <button type="button" className="btn btn-sm mt-3" onClick={retry}>Try again</button>
         </div>
       </div>
     );
@@ -252,7 +220,7 @@ function App() {
       <Route path="/" element={
         <div className="min-h-screen bg-neutral-900 flex flex-col">
           <Navigation />
-          <div className="flex-1 flex flex-col items-center justify-center py-12 px-4">
+          <main id="home-main" className="flex-1 flex flex-col items-center justify-center py-12 px-4">
             <div className="w-full max-w-7xl flex flex-col items-center">
               {/* Main Title */}
               <div className="w-full pb-4 mb-8">
@@ -263,6 +231,11 @@ function App() {
                   Interactive resources for the <span className="italic">Survey on Semantic Interpretation of Tabular Data: Challenges and Directions</span>
                 </p>
                 
+                <div className="mb-4 flex flex-wrap items-center gap-4">
+                  <Link to="/survey" className="btn btn-sm bg-indigo-400! text-neutral-950!">Explore the survey</Link>
+                  <a className="text-sm text-indigo-200 underline underline-offset-4" href="https://github.com/cremarco/sti-survey#citation">How to cite</a>
+                  <a className="text-sm text-indigo-200 underline underline-offset-4" href="#survey-resources">More resources</a>
+                </div>
                 {/* Authors */}
                 <div className="text-neutral-300 text-sm mb-2">
                   <p>Marco Cremaschi¹, Blerina Spahiu¹, Ernesto Jiménez-Ruiz², Matteo Palmonari¹</p>
@@ -281,15 +254,15 @@ function App() {
                 <div className="bg-neutral-800 shadow-lg overflow-hidden">
                   <div className="p-6 pb-0">
                     <div className="flex items-center justify-between mb-6">
-                      <h3 className="text-xl font-bold text-neutral-100 flex items-center">
+                      <h2 className="text-xl font-bold text-neutral-100 flex items-center">
                         <Icon name="analytics" className="mr-2 text-blue-400" />
                         Data Overview
-                      </h3>
+                      </h2>
                     </div>
                     
                     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-6">
                       <div className="bg-slate-500/10 p-4 relative min-h-[80px]">
-                        <div className="text-2xl font-bold text-slate-100">{animatedTotalEntries}</div>
+                        <div className="text-2xl font-bold text-slate-100">{summaryStats.totalEntries}</div>
                         <div className="text-xs text-slate-300">Total Approaches</div>
                         <svg
                           ref={el => chartRefs.current.total = el}
@@ -307,8 +280,8 @@ function App() {
                         />
                       </div>
                       <div className="bg-rose-500/10 p-4 relative min-h-[80px]">
-                        <div className="text-2xl font-bold text-rose-100">{animatedCta}</div>
-                        <div className="text-xs text-rose-300">CTA</div>
+                        <div className="text-2xl font-bold text-rose-100">{summaryStats.taskCounts.cta}</div>
+                        <div className="text-xs text-rose-300">CTA<span className="block text-neutral-300">{CORE_TASKS.cta}</span></div>
                         <svg
                           ref={el => chartRefs.current.cta = el}
                           className="absolute bottom-0 right-0 opacity-70"
@@ -316,8 +289,8 @@ function App() {
                         />
                       </div>
                       <div className="bg-orange-500/10 p-4 relative min-h-[80px]">
-                        <div className="text-2xl font-bold text-orange-100">{animatedCpa}</div>
-                        <div className="text-xs text-orange-300">CPA</div>
+                        <div className="text-2xl font-bold text-orange-100">{summaryStats.taskCounts.cpa}</div>
+                        <div className="text-xs text-orange-300">CPA<span className="block text-neutral-300">{CORE_TASKS.cpa}</span></div>
                         <svg
                           ref={el => chartRefs.current.cpa = el}
                           className="absolute bottom-0 right-0 opacity-70"
@@ -325,8 +298,8 @@ function App() {
                         />
                       </div>
                       <div className="bg-amber-500/10 p-4 relative min-h-[80px]">
-                        <div className="text-2xl font-bold text-amber-100">{animatedCea}</div>
-                        <div className="text-xs text-amber-300">CEA</div>
+                        <div className="text-2xl font-bold text-amber-100">{summaryStats.taskCounts.cea}</div>
+                        <div className="text-xs text-amber-300">CEA<span className="block text-neutral-300">{CORE_TASKS.cea}</span></div>
                         <svg
                           ref={el => chartRefs.current.cea = el}
                           className="absolute bottom-0 right-0 opacity-70"
@@ -334,8 +307,8 @@ function App() {
                         />
                       </div>
                       <div className="bg-yellow-500/10 p-4 relative min-h-[80px]">
-                        <div className="text-2xl font-bold text-yellow-100">{animatedCnea}</div>
-                        <div className="text-xs text-yellow-300">CNEA</div>
+                        <div className="text-2xl font-bold text-yellow-100">{summaryStats.taskCounts.cnea}</div>
+                        <div className="text-xs text-yellow-300">CNEA<span className="block text-neutral-300">{CORE_TASKS.cnea}</span></div>
                         <svg
                           ref={el => chartRefs.current.cnea = el}
                           className="absolute bottom-0 right-0 opacity-70"
@@ -348,7 +321,7 @@ function App() {
               </div>
               
               {/* Navigation Boxes */}
-              <div className="w-full">
+              <div id="survey-resources" tabIndex={-1} className="w-full scroll-mt-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                   <Link to="/survey" className="bg-neutral-800 shadow-lg overflow-hidden hover:bg-neutral-700 transition-all duration-300 group">
                     <div className="p-6">
@@ -356,7 +329,7 @@ function App() {
                         <div className="w-12 h-12 bg-blue-500/20 flex items-center justify-center mr-4">
                           <Icon name="table_chart" className="text-blue-400 text-xl" />
                         </div>
-                        <h3 className="text-lg font-bold text-neutral-100">Survey Data</h3>
+                        <h3 className="text-lg font-bold text-neutral-100">Survey</h3>
                       </div>
                       <p className="text-neutral-400 text-sm">
                         Explore the complete dataset with interactive filtering, sorting, and detailed information about each approach.
@@ -398,7 +371,7 @@ function App() {
                         <div className="w-12 h-12 bg-orange-500/20 flex items-center justify-center mr-4">
                           <Icon name="bar_chart" className="text-orange-400 text-xl" />
                         </div>
-                        <h3 className="text-lg font-bold text-neutral-100">Analytics</h3>
+                        <h3 className="text-lg font-bold text-neutral-100">Charts</h3>
                       </div>
                       <p className="text-neutral-400 text-sm">
                         View comprehensive charts and analytics showing trends, distributions, and insights from the survey data.
@@ -415,13 +388,14 @@ function App() {
                 </div>
               </footer>
             </div>
-          </div>
+          </main>
         </div>
       } />
       <Route path="/survey" element={<SurveyTable data={data} />} />
-      <Route path="/citation-map" element={<CitationMap />} />
+      <Route path="/citation-map" element={<CitationMap data={data} />} />
       <Route path="/taxonomy" element={<Taxonomy />} />
       <Route path="/charts" element={<Charts data={data} />} />
+      <Route path="*" element={<><Navigation /><main className="mx-auto max-w-7xl px-4 py-12"><h1 className="text-3xl font-bold">Page not found</h1><Link className="btn mt-4" to="/">Back to home</Link></main></>} />
     </Routes>
   );
 }

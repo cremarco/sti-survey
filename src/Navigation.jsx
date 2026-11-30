@@ -2,9 +2,16 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Icon from './Icon';
 
-function Navigation({ defaultOpen = false }) {
+function Navigation({ mobileOpen, onClose }) {
   const location = useLocation();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(defaultOpen);
+  const [localOpen, setLocalOpen] = useState(false);
+  const controlled = mobileOpen !== undefined;
+  const isMobileMenuOpen = mobileOpen ?? localOpen;
+
+  function closeMenu() {
+    if (controlled) onClose?.();
+    else setLocalOpen(false);
+  }
 
   /**
    * Checks if a navigation item is currently active
@@ -23,7 +30,7 @@ function Navigation({ defaultOpen = false }) {
     const subject = 'Info about STI survey';
     const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
     window.open(mailtoLink, '_blank');
-    setIsMobileMenuOpen(false);
+    closeMenu();
   };
 
   const navLinks = [
@@ -36,26 +43,32 @@ function Navigation({ defaultOpen = false }) {
 
   return (
     <div className="px-4 md:px-8 py-4 relative z-50">
-      <nav className="bg-neutral-900 px-4 md:px-6 py-2 shadow-lg max-w-4xl mx-auto relative">
+      <nav aria-label="Site navigation" onKeyDown={(event) => {
+        if (event.key === 'Escape' && isMobileMenuOpen) closeMenu();
+      }} className="bg-neutral-900 px-4 md:px-6 py-2 shadow-lg max-w-4xl mx-auto relative">
         <div className="flex items-center justify-between">
           
           {/* Mobile Menu Button - Left aligned on mobile */}
-          <div className="md:hidden flex items-center">
+          {!controlled && <div className="md:hidden flex items-center">
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-neutral-300 hover:text-white p-2 focus:outline-none"
-              aria-label="Toggle menu"
+              onClick={() => setLocalOpen(!localOpen)}
+              className="text-neutral-300 hover:text-white p-2 focus-visible:outline-2 focus-visible:outline-indigo-300"
+              aria-label={isMobileMenuOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               <Icon name={isMobileMenuOpen ? 'close' : 'menu'} className="text-xl" />
             </button>
-          </div>
+          </div>}
 
           {/* Desktop Navigation Links */}
           <div className="hidden md:flex items-center space-x-1 lg:space-x-6 overflow-x-auto no-scrollbar">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
-                to={link.path}
+                to={isActive(link.path) ? `${link.path}${location.search}` : link.path}
+                aria-current={isActive(link.path) ? "page" : undefined}
+                onClick={controlled ? closeMenu : undefined}
                 className={`px-3 py-2 transition-all duration-200 text-sm font-medium whitespace-nowrap ${
                   isActive(link.path) 
                     ? 'text-indigo-100 bg-indigo-600/20 shadow-lg' 
@@ -79,12 +92,13 @@ function Navigation({ defaultOpen = false }) {
 
         {/* Mobile Menu Dropdown */}
         {isMobileMenuOpen && (
-          <div className="absolute top-full left-0 right-0 mt-2 p-2 bg-neutral-900 shadow-xl border border-neutral-800 md:hidden flex flex-col space-y-1 animation-fade-in-down">
+          <div id="mobile-navigation" className="absolute top-full left-0 right-0 mt-2 p-2 bg-neutral-900 shadow-xl border border-neutral-800 md:hidden flex flex-col space-y-1 animation-fade-in-down">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
-                to={link.path}
-                onClick={() => setIsMobileMenuOpen(false)}
+                to={isActive(link.path) ? `${link.path}${location.search}` : link.path}
+                aria-current={isActive(link.path) ? "page" : undefined}
+                onClick={closeMenu}
                 className={`px-4 py-3 transition-all duration-200 text-sm font-medium ${
                   isActive(link.path) 
                     ? 'text-indigo-100 bg-indigo-600/20' 
@@ -102,7 +116,7 @@ function Navigation({ defaultOpen = false }) {
       {isMobileMenuOpen && (
         <div 
           className="fixed inset-0 bg-black/20 z-[-1] md:hidden"
-          onClick={() => setIsMobileMenuOpen(false)}
+          onClick={closeMenu}
           aria-hidden="true"
         />
       )}
@@ -110,4 +124,4 @@ function Navigation({ defaultOpen = false }) {
   );
 }
 
-export default Navigation; 
+export default Navigation;

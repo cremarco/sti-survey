@@ -16,22 +16,24 @@
  */
 
 // Grouped imports
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useLayoutEffect, useRef } from "react";
 import {
   createColumnHelper,
   flexRender,
   getCoreRowModel,
   getSortedRowModel,
-  getFacetedRowModel,
-  getFacetedUniqueValues,
-  getFilteredRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import Navigation from "./Navigation";
+import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router-dom';
+import ViewSwitch from './components/ViewSwitch';
+import Navigation from './Navigation';
+import { CORE_TASKS, matchesPaper } from './lib/surveyTerms';
+import { readSurveyUrl, SURVEY_SORT_COLUMNS, updateSurveyUrl } from './lib/surveyUrlState';
+import { buildCitationGraph, getBibliographicReferences } from './lib/citationGraph';
 import Icon from "./Icon";
 import schema from '../public/data/sti-survey.schema.json';
 import { REQUIRED_FIELD_PATHS, isRequiredFieldMissing } from "./lib/surveyValidation";
-import { getApplicationPurposeText, getMainMethodTechniqueText, getTechniqueTags } from "./lib/surveyDataAccess";
+import { getApplicationPurposeText, getEntityLinkingDescription, getMainMethodTechniqueText, getTechniqueTags } from "./lib/surveyDataAccess";
 
 // Column helper for type-safe column definitions
 const columnHelper = createColumnHelper();
@@ -257,7 +259,7 @@ const UnifiedDateCell = ({ value, isMissing, align = 'center' }) => {
             {formattedDate}
           </span>
           {value !== formattedDate && (
-            <span className="text-[10px]" style={{ color: UNIFIED_COLORS.accentText }} title={`Original: ${value}`}>
+            <span className="text-[10px]" style={{ color: UNIFIED_COLORS.secondaryText }} title={`Original: ${value}`}>
               {value}
             </span>
           )}
@@ -427,6 +429,7 @@ const TaskCell = ({ value, isMissing, align = 'left' }) => {
   return (
     <div className={alignClass}>
       <Icon name={value ? 'done' : 'clear'} className={iconClass} />
+      <span className="sr-only">{value ? 'Yes' : 'No'}</span>
     </div>
   );
 };
@@ -440,6 +443,7 @@ const StepCell = ({ value, clusters, align = 'left', clusterColor = getAttribute
     <div className={alignClass}>
       <div className="flex flex-col items-center gap-1">
         <Icon name={hasContent ? 'done' : 'clear'} className={iconClass} />
+        <span className="sr-only">{hasContent ? 'Yes' : 'No'}</span>
         {clusterValues.length > 0 && (
           <div className="flex flex-wrap justify-center gap-1 max-w-[180px]">
             {clusterValues.map((cluster, index) => (
@@ -571,12 +575,23 @@ const RowNumberCell = ({ index }) => {
 // Collapsible navigation component
 const CollapsibleNavigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const menuButton = useRef(null);
+  const close = () => {
+    setIsOpen(false);
+    menuButton.current?.focus();
+  };
+
   return (
     <>
       <div className="fixed top-6 left-0 z-30">
         <button
-          onClick={() => setIsOpen(!isOpen)}
+          type="button"
+          ref={menuButton}
+          onClick={() => setIsOpen((current) => !current)}
+          onKeyDown={(event) => { if (event.key === 'Escape' && isOpen) close(); }}
           className="relative bg-neutral-900 hover:bg-neutral-800 text-neutral-300 px-4 py-3 shadow-xl transition-all duration-300 hover:shadow-2xl hover:scale-105 group flex items-center justify-center"
+          aria-expanded={isOpen}
+          aria-controls="survey-navigation"
           title={isOpen ? "Hide navigation" : "Show navigation"}
         >
           {isOpen ? (
@@ -588,8 +603,8 @@ const CollapsibleNavigation = () => {
         </button>
       </div>
       {isOpen && (
-        <div className="fixed top-0 left-0 right-0 z-20">
-          <Navigation defaultOpen={true} />
+        <div id="survey-navigation" className="fixed top-0 left-0 right-0 z-20 pl-12">
+          <Navigation mobileOpen={isOpen} onClose={close} />
         </div>
       )}
     </>
@@ -604,9 +619,95 @@ const getLicenseBadgeColor = (license) => {
   return getUnifiedBadgeColor(baseColor, isNone);
 };
 
+const collapsedOnPhone = new Set(['rowNumber', 'id', 'added', 'year', 'firstAuthor', 'authors']);
+const surveyReturnStates = new Map();
+const MAX_SAVED_SURVEY_ENTRIES = 16;
+
+
+function getMissingFields(paper) {
+  return REQUIRED_FIELD_PATHS.filter((field) => isRequiredFieldMissing(paper, field));
+}
+
+function PaperStatus({ paper }) {
+  const missing = getMissingFields(paper).length;
+  return missing > 0 && <span className="block text-xs text-warning">{missing} required {missing === 1 ? 'field' : 'fields'} missing</span>;
+}
+
 function SurveyTable({ data = [] }) {
-  const [columnFilters, setColumnFilters] = useState([]);
-  const [sorting, setSorting] = useState([]);
+  const [params, setParams] = useSearchParams();
+  const { key: historyKey } = useLocation();
+  const navigationType = useNavigationType();
+  const searchRef = useRef(null);
+  const surveyRef = useRef(null);
+  const matrixRef = useRef(null);
+  const [returnState] = useState(() => navigationType === 'POP' ? surveyReturnStates.get(historyKey) : undefined);
+  const [limit, setLimit] = useState(returnState?.limit ?? 12);
+  const { outgoing } = useMemo(() => buildCitationGraph(data), [data]);
+  const years = useMemo(() => [...new Set(data.map((paper) => paper.year).filter(Number.isInteger))].sort((a, b) => b - a), [data]);
+  const { paperId, query, year, task, view, sort } = readSurveyUrl(params, years, CORE_TASKS);
+  const sorting = useMemo(() => {
+    if (!sort) return [];
+    const [id, order] = sort.split(':');
+    return [{ id, desc: order === 'desc' }];
+  }, [sort]);
+
+  const filteredData = useMemo(() => data.filter((paper) =>
+    (!paperId || paper.id === paperId)
+    && (!year || String(paper.year) === year)
+    && (!task || paper.coreTasks?.[task] === true)
+    && matchesPaper(paper, query)
+  ), [data, paperId, query, task, year]);
+
+  const rememberCitationReturn = useCallback((event, id) => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const openPapers = Array.from(surveyRef.current?.querySelectorAll('details[data-survey-paper][open]') ?? [],
+      (item) => item.dataset.surveyPaper);
+    surveyReturnStates.delete(historyKey);
+    surveyReturnStates.set(historyKey, {
+      id,
+      limit,
+      openPapers,
+      top: window.scrollY,
+      matrixLeft: matrixRef.current?.scrollLeft ?? 0,
+      matrixTop: matrixRef.current?.scrollTop ?? 0,
+    });
+    if (surveyReturnStates.size > MAX_SAVED_SURVEY_ENTRIES) {
+      surveyReturnStates.delete(surveyReturnStates.keys().next().value);
+    }
+  }, [historyKey, limit]);
+
+  useLayoutEffect(() => {
+    if (!returnState) return;
+    const origin = Array.from(surveyRef.current?.querySelectorAll('[data-survey-citation-link]') ?? [])
+      .find((link) => link.dataset.surveyCitationLink === returnState.id);
+    if (matrixRef.current) {
+      matrixRef.current.scrollLeft = returnState.matrixLeft;
+      matrixRef.current.scrollTop = returnState.matrixTop;
+    }
+    window.scrollTo({ top: returnState.top, behavior: 'instant' });
+    origin?.focus({ preventScroll: true });
+  }, [returnState]);
+
+  function writeViewState(values) {
+    setParams((current) => updateSurveyUrl(current, values), { replace: true, preventScrollReset: true });
+  }
+
+  function changeFilter(key, value) {
+    setLimit(12);
+    writeViewState({ [key]: value });
+  }
+
+  function clearFilters() {
+    searchRef.current?.focus();
+    setLimit(12);
+    writeViewState({ q: null, year: null, task: null, paper: null });
+  }
+
+  function changeSorting(update) {
+    const next = typeof update === 'function' ? update(sorting) : update;
+    const first = next[0];
+    changeFilter('sort', first ? `${first.id}:${first.desc ? 'desc' : 'asc'}` : '');
+  }
 
   // Extract color mapping and taxonomy from schema _uiMeta
   const headerColors = useMemo(() => {
@@ -726,7 +827,18 @@ function SurveyTable({ data = [] }) {
         const isMissing = isRequiredFieldMissing(info.row.original, 'title');
         return (
           <div className="flex items-center gap-2">
-            <MissingFieldCell value={titleText} isMissing={isMissing} />
+            <div className="space-y-1">
+              <MissingFieldCell value={titleText} isMissing={isMissing} />
+              <PaperStatus paper={info.row.original} />
+              <Link
+                className="link text-xs"
+                data-survey-citation-link={info.row.original.id}
+                to={`/citation-map?paper=${encodeURIComponent(info.row.original.id)}`}
+                onClick={(event) => rememberCitationReturn(event, info.row.original.id)}
+              >
+                Citations
+              </Link>
+            </div>
           </div>
         );
       },
@@ -736,14 +848,7 @@ function SurveyTable({ data = [] }) {
       id: "venue",
       header: () => <span>{getSchemaLabel('venue', 'Conference/Journal')}</span>,
       cell: (info) => <UnifiedVenueCell venue={info.getValue()} isMissing={isRequiredFieldMissing(info.row.original, 'venue.acronym')} align="center" />,
-      enableColumnFilter: true,
-      enableFacetedUniqueValues: true,
       enableSorting: false,
-      filterFn: (row, columnId, filterValue) => {
-        if (!Array.isArray(filterValue) || filterValue.length === 0) return true;
-        const venue = row.getValue(columnId);
-        return filterValue.includes(venue?.acronym);
-      },
       meta: { align: 'center' }
     }),
     columnHelper.accessor("nameOfApproach", {
@@ -793,7 +898,7 @@ function SurveyTable({ data = [] }) {
         columnHelper.accessor(row => row.coreTasks?.cta, {
           id: "cta",
           header: () => {
-            const count = data.length > 0 ? countSupportTaskApproaches(data, 'coreTasks.cta') : 0;
+            const count = countSupportTaskApproaches(filteredData, 'coreTasks.cta');
             return (
               <div className="flex items-center gap-2">
                 <span style={{ color: getSectionHeaderColor('coreTasks') }}>
@@ -812,7 +917,7 @@ function SurveyTable({ data = [] }) {
         columnHelper.accessor(row => row.coreTasks?.cpa, {
           id: "cpa",
           header: () => {
-            const count = data.length > 0 ? countSupportTaskApproaches(data, 'coreTasks.cpa') : 0;
+            const count = countSupportTaskApproaches(filteredData, 'coreTasks.cpa');
             return (
               <div className="flex items-center gap-2">
                 <span style={{ color: getSectionHeaderColor('coreTasks') }}>
@@ -831,7 +936,7 @@ function SurveyTable({ data = [] }) {
         columnHelper.accessor(row => row.coreTasks?.cea, {
           id: "cea",
           header: () => {
-            const count = data.length > 0 ? countSupportTaskApproaches(data, 'coreTasks.cea') : 0;
+            const count = countSupportTaskApproaches(filteredData, 'coreTasks.cea');
             return (
               <div className="flex items-center gap-2">
                 <span style={{ color: getSectionHeaderColor('coreTasks') }}>
@@ -850,7 +955,7 @@ function SurveyTable({ data = [] }) {
         columnHelper.accessor(row => row.coreTasks?.cnea, {
           id: "cnea",
           header: () => {
-            const count = data.length > 0 ? countSupportTaskApproaches(data, 'coreTasks.cnea') : 0;
+            const count = countSupportTaskApproaches(filteredData, 'coreTasks.cnea');
             return (
               <div className="flex items-center gap-2">
                 <span style={{ color: getSectionHeaderColor('coreTasks') }}>
@@ -880,7 +985,7 @@ function SurveyTable({ data = [] }) {
         columnHelper.accessor(row => row.supportTasks?.dataPreparation?.description || "", {
           id: "dataPreparation",
           header: () => {
-            const dataPrepCount = data.length > 0 ? countDataPreparationApproaches(data) : 0;
+            const dataPrepCount = countDataPreparationApproaches(filteredData);
             return (
               <div className="flex items-center gap-2">
                 <span style={{ color: getSectionHeaderColor('supportTasks') }}>
@@ -906,7 +1011,7 @@ function SurveyTable({ data = [] }) {
         columnHelper.accessor(row => row.supportTasks?.columnClassification || "", {
           id: "columnClassification",
           header: () => {
-            const count = data.length > 0 ? countSupportTaskApproaches(data, 'columnClassification') : 0;
+            const count = countSupportTaskApproaches(filteredData, 'columnClassification');
             return (
               <div className="flex items-center gap-2">
                 <span style={{ color: getSectionHeaderColor('supportTasks') }}>
@@ -932,7 +1037,7 @@ function SurveyTable({ data = [] }) {
         columnHelper.accessor(row => row.supportTasks?.subjectDetection || "", {
           id: "subjectDetection",
           header: () => {
-            const count = data.length > 0 ? countSupportTaskApproaches(data, 'subjectDetection') : 0;
+            const count = countSupportTaskApproaches(filteredData, 'subjectDetection');
             return (
               <div className="flex items-center gap-2">
                 <span style={{ color: getSectionHeaderColor('supportTasks') }}>
@@ -958,7 +1063,7 @@ function SurveyTable({ data = [] }) {
         columnHelper.accessor(row => row.supportTasks?.datatypeAnnotation || "", {
           id: "datatypeAnnotation",
           header: () => {
-            const count = data.length > 0 ? countSupportTaskApproaches(data, 'datatypeAnnotation') : 0;
+            const count = countSupportTaskApproaches(filteredData, 'datatypeAnnotation');
             return (
               <div className="flex items-center gap-2">
                 <span style={{ color: getSectionHeaderColor('supportTasks') }}>
@@ -981,10 +1086,10 @@ function SurveyTable({ data = [] }) {
           enableSorting: false,
           meta: { align: 'center' }
         }),
-        columnHelper.accessor(row => row.supportTasks?.entityLinking?.description || "", {
+        columnHelper.accessor(getEntityLinkingDescription, {
           id: "entityLinking",
           header: () => {
-            const count = data.length > 0 ? countSupportTaskApproaches(data, 'supportTasks.entityLinking.description') : 0;
+            const count = filteredData.filter(getEntityLinkingDescription).length;
             return (
               <div className="flex items-center gap-2">
                 <span style={{ color: getSectionHeaderColor('supportTasks') }}>
@@ -1010,7 +1115,7 @@ function SurveyTable({ data = [] }) {
         columnHelper.accessor(row => row.supportTasks?.typeAnnotation || "", {
           id: "typeAnnotation",
           header: () => {
-            const count = data.length > 0 ? countSupportTaskApproaches(data, 'typeAnnotation') : 0;
+            const count = countSupportTaskApproaches(filteredData, 'typeAnnotation');
             return (
               <div className="flex items-center gap-2">
                 <span style={{ color: getSectionHeaderColor('supportTasks') }}>
@@ -1036,7 +1141,7 @@ function SurveyTable({ data = [] }) {
         columnHelper.accessor(row => row.supportTasks?.predicateAnnotation || "", {
           id: "predicateAnnotation",
           header: () => {
-            const count = data.length > 0 ? countSupportTaskApproaches(data, 'predicateAnnotation') : 0;
+            const count = countSupportTaskApproaches(filteredData, 'predicateAnnotation');
             return (
               <div className="flex items-center gap-2">
                 <span style={{ color: getSectionHeaderColor('supportTasks') }}>
@@ -1062,7 +1167,7 @@ function SurveyTable({ data = [] }) {
         columnHelper.accessor(row => row.supportTasks?.nilAnnotation || "", {
           id: "nilAnnotation",
           header: () => {
-            const count = data.length > 0 ? countSupportTaskApproaches(data, 'nilAnnotation') : 0;
+            const count = countSupportTaskApproaches(filteredData, 'nilAnnotation');
             return (
               <div className="flex items-center gap-2">
                 <span style={{ color: getSectionHeaderColor('supportTasks') }}>
@@ -1441,108 +1546,201 @@ function SurveyTable({ data = [] }) {
       },
       enableSorting: false,
     }),
-    // Citations column
-    columnHelper.accessor(row => (Array.isArray(row.citations) ? row.citations : row.citations?.references)?.length ?? 0, {
+    // Sort by bibliography size, and show the subset represented in Citation Map.
+    columnHelper.accessor(row => getBibliographicReferences(row).length, {
       id: "referencesCount",
       header: () => <span>Bibliographic references</span>,
-      cell: (info) => {
-        const referencesCount = info.getValue();
-        const alignClass = info.column.columnDef.meta?.align === 'center' ? 'flex justify-center' : '';
-
-        return (
-          <div className={alignClass}>
-            <span className="text-[10px] text-neutral-400">
-              {referencesCount}
-            </span>
-          </div>
-        );
-      },
+      cell: (info) => (
+        <div className="text-center text-[10px] text-neutral-400 tabular-nums">
+          <div>{info.getValue()} total</div>
+          <div>{outgoing.get(info.row.original.id)?.length ?? 0} in catalogue</div>
+        </div>
+      ),
       enableSorting: true,
       meta: { align: 'center' }
     }),
-  ], [data, getCountBadgeStyle, getGroupHeaderColor, getRootHeaderText, getSectionHeaderColor, getTaxonomyHeaderText]);
+  ], [filteredData, getCountBadgeStyle, getGroupHeaderColor, getRootHeaderText, getSectionHeaderColor, getTaxonomyHeaderText, outgoing, rememberCitationReturn]);
 
-  // React Table instance
   const table = useReactTable({
-    data,
+    data: filteredData,
     columns,
+    getRowId: (row) => row.id,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
-    getFacetedRowModel: getFacetedRowModel(),
-    getFacetedUniqueValues: getFacetedUniqueValues(),
-    getFilteredRowModel: getFilteredRowModel(),
-    state: { columnFilters, sorting },
-    onColumnFiltersChange: setColumnFilters,
-    onSortingChange: setSorting,
+    state: { sorting },
+    onSortingChange: changeSorting,
+    enableMultiSort: false,
   });
+  const rows = table.getRowModel().rows;
+  const activeFilters = Boolean(query || year || task || paperId);
 
   return (
-    <div className="bg-neutral-900 h-screen overflow-auto relative">
+    <main id="main-content" ref={surveyRef} className="relative w-full min-w-0 overflow-x-clip bg-neutral-900">
       <CollapsibleNavigation />
-      <table className="w-full table-auto text-xs">
-        <thead className="bg-neutral-800 sticky top-0 z-10">
-          {(() => {
-            const headerGroups = table.getHeaderGroups();
-            const maxHeaderDepth = headerGroups.length;
-
-            return headerGroups.map((headerGroup) => (
-              <tr key={headerGroup.id}>
-                {headerGroup.headers.map((header) => {
-                  const isLeafHeader = header.subHeaders.length === 0;
-                  const computedRowSpan = header.isPlaceholder
-                    ? 1
-                    : isLeafHeader
-                      ? Math.max(1, maxHeaderDepth - header.depth)
-                      : 1;
-
-                  return (
-                    <th
-                      key={header.id}
-                      colSpan={header.colSpan}
-                      rowSpan={computedRowSpan}
-                      className={`px-4 py-1 text-center text-xs font-semibold leading-tight text-neutral-300 ${
-                        isLeafHeader && computedRowSpan > 1 ? 'align-top' : ''
-                      }`}
-                      onClick={header.column.getCanSort() ? header.column.getToggleSortingHandler() : undefined}
-                      style={{ cursor: header.column.getCanSort() ? 'pointer' : 'default' }}
-                    >
-                      {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
-                      {header.column.getCanSort() && (
-                        <span className="ml-2">
-                          {header.column.getIsSorted() === 'asc' ? '▲' : header.column.getIsSorted() === 'desc' ? '▼' : ''}
-                        </span>
-                      )}
-                    </th>
-                  );
-                })}
-              </tr>
-            ));
-          })()}
-        </thead>
-        <tbody className="bg-neutral-900">
-          {table.getRowModel().rows.map((row, index) => {
-            const missingFields = REQUIRED_FIELD_PATHS.filter(field => isRequiredFieldMissing(row.original, field));
-            const hasMissingFields = missingFields.length > 0;
-            return (
-              <tr
-                key={row.id}
-                className={`hover:bg-neutral-700 transition-colors duration-150 ${index % 2 === 0 ? 'bg-neutral-900' : 'bg-neutral-800'} ${hasMissingFields ? 'border-l-4 border-l-red-500' : ''} relative group`}
-                title={`Approach ID: ${row.original.id}`}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
-                    className={`px-4 py-2 text-xs text-neutral-300 ${cell.column.columnDef.meta?.align === 'center' ? 'text-center' : 'text-left'}`}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
+      <div className="px-4 pb-2 pt-6 md:px-6">
+        <div className="pl-12">
+          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Survey</h1>
+          <p className="mt-2 text-base-content/75">Find a paper or compare approaches across the survey taxonomy.</p>
+        </div>
+        <div className="mt-6 grid grid-cols-2 gap-3 border-b border-base-300 pb-4 lg:grid-cols-[2fr_1fr_1.5fr] lg:items-end" role="search" aria-label="Survey catalogue">
+          <label className="col-span-2 grid min-w-0 gap-1 text-sm font-medium lg:col-span-1">
+            Search papers
+            <input ref={searchRef} className="input w-full" type="search" placeholder="Title, author, or approach" value={query} onChange={(event) => changeFilter('q', event.target.value)} />
+          </label>
+          <label className="grid min-w-0 gap-1 text-sm font-medium">
+            Year
+            <select className="select w-full" aria-label="Publication year" value={year} onChange={(event) => changeFilter('year', event.target.value)}>
+              <option value="">All years</option>
+              {years.map((value) => <option key={value}>{value}</option>)}
+            </select>
+          </label>
+          <label className="grid min-w-0 gap-1 text-sm font-medium">
+            Core task
+            <select className="select w-full" aria-label="Core task" value={task} onChange={(event) => changeFilter('task', event.target.value)}>
+              <option value="">All tasks</option>
+              {Object.entries(CORE_TASKS).map(([key, label]) => <option key={key} value={key}>{key.toUpperCase()} · {label}</option>)}
+            </select>
+          </label>
+        </div>
+        <div className="my-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <p role="status" className="text-sm tabular-nums text-base-content/80">
+              {rows.length} of {data.length} approaches{paperId ? ' · linked paper' : ''}
+            </p>
+            {activeFilters && <button type="button" className="btn btn-ghost btn-sm min-h-10" onClick={clearFilters}>Clear filters</button>}
+          </div>
+          <ViewSwitch label="Survey view" value={view} onChange={(next) => writeViewState({ view: next })} mobileProminence="list" options={[[ 'list', 'Paper list' ], [ 'matrix', 'Comparison table' ]]} />
+        </div>
+      </div>
+      {rows.length === 0 ? (
+        <div className="mx-4 border border-base-300 p-5">
+          <h2 className="font-semibold">No matching papers</h2>
+          <p className="mt-1 text-sm text-base-content/75">Try a different search or clear a filter.</p>
+        </div>
+      ) : view === 'list' ? (
+        <section className="px-4 pb-6 md:px-6" aria-label="Paper list">
+          <label className="mb-4 flex flex-wrap items-center gap-2 text-sm">
+            Sort papers
+            <select
+              className="select select-sm w-auto"
+              aria-label="Sort papers"
+              value={sort}
+              onChange={(event) => changeFilter('sort', event.target.value)}
+            >
+              <option value="">Catalogue order</option>
+              {Object.entries(SURVEY_SORT_COLUMNS).flatMap(([key, label]) => [
+                <option key={`${key}:desc`} value={`${key}:desc`}>{label} · descending</option>,
+                <option key={`${key}:asc`} value={`${key}:asc`}>{label} · ascending</option>,
+              ])}
+            </select>
+          </label>
+          <ul className="divide-y divide-base-300 border-y border-base-300">
+            {rows.slice(0, limit).map((row) => {
+              const paper = row.original;
+              const cells = row.getVisibleCells().filter((cell) => !['title', 'rowNumber'].includes(cell.column.id));
+              return (
+                <li key={row.id}>
+                  <details className="group" data-survey-paper={paper.id} open={paperId === paper.id || returnState?.openPapers.includes(paper.id) || undefined}>
+                    <summary className="cursor-pointer py-4 pl-2 pr-2 leading-snug text-base-content">
+                      <span className="font-semibold">{paper.title}</span>
+                      <span className="mt-1 block pl-4 text-sm text-base-content/75">{paper.firstAuthor} · {paper.year}</span>
+                      <span className="mt-1 block pl-4 text-xs text-base-content/75">
+                        {Object.keys(CORE_TASKS).filter((key) => paper.coreTasks?.[key]).map((key) => key.toUpperCase()).join(' · ') || 'No core tasks listed'}
+                      </span>
+                      <span className="block pl-4"><PaperStatus paper={paper} /></span>
+                    </summary>
+                    <div className="pb-5 pl-6">
+                      <Link
+                        className="btn btn-sm"
+                        data-survey-citation-link={paper.id}
+                        to={`/citation-map?paper=${encodeURIComponent(paper.id)}`}
+                        onClick={(event) => rememberCitationReturn(event, paper.id)}
+                      >
+                        View citation relationships
+                      </Link>
+                      <dl className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {cells.map((cell) => {
+                          const header = cell.column.columnDef.header;
+                          return (
+                            <div className="min-w-0 border-t border-base-300 pt-2" key={cell.id}>
+                              <dt className="text-sm font-medium">{typeof header === 'function' ? header({ column: cell.column, table }) : header}</dt>
+                              <dd className="mt-1 text-sm text-base-content/75 [overflow-wrap:anywhere]">
+                                {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                              </dd>
+                            </div>
+                          );
+                        })}
+                      </dl>
+                    </div>
+                  </details>
+                </li>
+              );
+            })}
+          </ul>
+          {rows.length > limit && <button type="button" className="btn mt-4" onClick={() => setLimit(limit + 12)}>Show more papers</button>}
+        </section>
+      ) : (
+        <>
+          <p id="matrix-help" className="mb-2 px-4 text-sm text-base-content/75">Counts reflect these results. Scroll to compare or open Paper list.</p>
+          <div ref={matrixRef} className="relative max-h-[70vh] overflow-auto border-y border-base-300 focus-visible:outline-offset-0" role="region" aria-label="Scrollable comparison table" tabIndex={0} aria-describedby="matrix-help">
+            <table className="w-full table-auto border-separate border-spacing-0 text-xs">
+              <caption className="sr-only">Survey approaches and their coded attributes</caption>
+              <thead className="sticky top-0 z-20 bg-base-200">
+                {table.getHeaderGroups().map((group) => (
+                  <tr key={group.id}>
+                    {group.headers.map((header) => {
+                      const responsive = collapsedOnPhone.has(header.column.id) ? 'hidden md:table-cell' : '';
+                      if (header.isPlaceholder) return <th aria-hidden="true" className={responsive} key={header.id} colSpan={header.colSpan} />;
+                      const isLeaf = header.subHeaders.length === 0;
+                      const isTitle = isLeaf && header.column.id === 'title';
+                      const sortable = isLeaf && header.column.getCanSort();
+                      const sort = header.column.getIsSorted();
+                      return (
+                        <th
+                          key={header.id}
+                          colSpan={header.colSpan}
+                          scope={isLeaf ? 'col' : 'colgroup'}
+                          aria-sort={sortable ? (sort === 'asc' ? 'ascending' : sort === 'desc' ? 'descending' : 'none') : undefined}
+                          className={`border-b border-base-300 px-3 py-2 text-center ${responsive} ${isTitle ? 'bg-base-200 sticky left-0 z-10' : ''}`}
+                        >
+                          {sortable ? (
+                            <button type="button" className="btn btn-ghost btn-xs min-h-8" onClick={header.column.getToggleSortingHandler()}>
+                              {flexRender(header.column.columnDef.header, header.getContext())}
+                              <span aria-hidden="true">{sort === 'asc' ? '↑' : sort === 'desc' ? '↓' : '↕'}</span>
+                            </button>
+                          ) : flexRender(header.column.columnDef.header, header.getContext())}
+                        </th>
+                      );
+                    })}
+                  </tr>
                 ))}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+              </thead>
+              <tbody className="divide-y divide-base-300">
+                {rows.map((row, index) => (
+                  <tr key={row.id} className={`relative group ${index % 2 ? 'bg-base-200' : 'bg-base-100'}`}>
+                    {row.getVisibleCells().map((cell) => {
+                      const content = flexRender(cell.column.columnDef.cell, cell.getContext());
+                      if (cell.column.id === 'title') {
+                        return (
+                          <th scope="row" key={cell.id} className={`w-56 min-w-44 max-w-56 border-r border-b border-base-300/50 px-3 py-3 text-left font-normal sticky left-0 z-10 ${index % 2 ? 'bg-base-200' : 'bg-base-100'}`}>
+                            {content}
+                          </th>
+                        );
+                      }
+                      return (
+                        <td key={cell.id} className={`border-b border-base-300/35 px-4 py-2 ${collapsedOnPhone.has(cell.column.id) ? 'hidden md:table-cell' : ''} ${cell.column.columnDef.meta?.align === 'center' ? 'text-center' : 'text-left'}`}>
+                          {content}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </main>
   );
 }
 

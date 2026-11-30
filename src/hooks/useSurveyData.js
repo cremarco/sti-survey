@@ -1,43 +1,30 @@
 import { useEffect, useState } from 'react';
 
-const useSurveyData = () => {
-  const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+export default function useSurveyData() {
+  const [result, setResult] = useState({ data: [], loading: true, error: false });
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    let isMounted = true;
+    const controller = new AbortController();
+    fetch(`${import.meta.env.BASE_URL}data/sti-survey.json`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error('Survey request failed');
+        return response.json();
+      })
+      .then((data) => {
+        if (!Array.isArray(data)) throw new Error('Invalid survey data');
+        if (!controller.signal.aborted) setResult({ data, loading: false, error: false });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setResult({ data: [], loading: false, error: true });
+      });
+    return () => controller.abort();
+  }, [attempt]);
 
-    const loadData = async () => {
-      try {
-        const response = await fetch(`${import.meta.env.BASE_URL}data/sti-survey.json`);
-        if (!response.ok) {
-          throw new Error('Failed to load data');
-        }
+  function retry() {
+    setResult({ data: [], loading: true, error: false });
+    setAttempt((current) => current + 1);
+  }
 
-        const jsonData = await response.json();
-        if (isMounted) {
-          setData(jsonData);
-        }
-      } catch (err) {
-        if (isMounted) {
-          setError(err.message);
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
-      }
-    };
-
-    loadData();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  return { data, loading, error };
-};
-
-export default useSurveyData;
+  return { ...result, retry };
+}
