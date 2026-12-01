@@ -26,6 +26,17 @@ test('different papers by the same author in the same year remain separate', () 
   assert.equal(graph.links, 2);
 });
 
+test('same-record references stay in the bibliography and do not form citation edges', () => {
+  const alternateReport = { ref: 'paper-a', title: 'Another report of paper A' };
+  const paper = { id: 'paper-a', year: 2020, citations: { references: [alternateReport] } };
+  const graph = buildCitationGraph([paper]);
+
+  assert.deepEqual(getBibliographicReferences(paper), [alternateReport]);
+  assert.deepEqual(graph.outgoing.get(paper.id), []);
+  assert.equal(graph.incoming.has(paper.id), false);
+  assert.equal(graph.links, 0);
+});
+
 test('the shipped citation export matches all unique links in the website graph', () => {
   const graph = buildCitationGraph(readData('sti-survey.json'));
   const edges = readData('data@3.json');

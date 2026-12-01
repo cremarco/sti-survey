@@ -72,8 +72,15 @@
       "not-specified"
     ],
     "inputs": [
-      "table",
-      "kg"
+      "Tables",
+      "Prior annotations",
+      "Contextual features",
+      "Knowledge graphs"
+    ],
+    "applicationPurpose": [
+      "Data enrichment",
+      "KG construction",
+      "KG extension"
     ],
     "userInterfaceTool": [
       "yes",
@@ -239,7 +246,7 @@
     },
     "mainMethod": {
       "type": "object",
-      "label": "Methodological",
+      "label": "Supervision",
       "properties": {
         "type": {
           "type": "string",

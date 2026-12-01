@@ -24010,6 +24010,204 @@
     "publicationUrl": "https://www.vldb.org/2025/Workshops/VLDB-Workshops-2025/TaDA/TaDA25_2.pdf"
   },
   {
+    "id": "2025_bar_llm-driven",
+    "added": "2026-02-24",
+    "year": 2025,
+    "firstAuthor": "Bar",
+    "authors": [
+      "Koby Bar",
+      "Tomer Sagi"
+    ],
+    "title": "LLM-Driven Retrieval, Debate, and Verification for Robust Table-to-Knowledge-Graph Matching",
+    "venue": {
+      "type": "challenge",
+      "acronym": "SemTab"
+    },
+    "nameOfApproach": "RAGDify",
+    "coreTasks": {
+      "cta": false,
+      "cpa": false,
+      "cea": true,
+      "cnea": false
+    },
+    "supportTasks": {
+      "dataPreparation": {
+        "description": "Uses an LLM to correct typographical and formatting errors, unify case, and remove stray punctuation or other noise while preserving the rows and columns.",
+        "spellChecker": "",
+        "unitsOfMeasurements": "",
+        "cluster": "text_cleaning"
+      },
+      "columnClassification": "",
+      "subjectDetection": "",
+      "datatypeAnnotation": "",
+      "typeAnnotation": "",
+      "predicateAnnotation": "",
+      "nilAnnotation": "Uses an explicit NIL option in the final LLM-based validation step when no retrieved candidate fits the cell, column, and table context.",
+      "nilAnnotationCluster": "separate_post_ranking_models",
+      "entityLinking": {
+        "description": "RAG-style CEA pipeline for Wikidata combining retrieval, debate-style ranking, and a final verification step that can also output NIL.",
+        "candidateGeneration": "Retrieves candidates from an Elasticsearch index over Wikidata labels/descriptions using direct lookup, an LLM-rewritten contextual query (column/table metadata), and a fuzzy search fallback (≥75% similarity).",
+        "entityDisambiguation": "LLM selects top candidates with a debate prompt (three supporting arguments) and then re-checks the decision with a chain-of-verification-style prompt across cell/column/table consistency, revising or choosing NIL if needed."
+      },
+      "entityLinkingClusters": [
+        "other_hybrid_neural_or_underspecified_linking_variants"
+      ]
+    },
+    "mainMethod": {
+      "type": "Unsupervised",
+      "technique": [
+        "transformer",
+        "heuristic"
+      ],
+      "supervision": {
+        "type": "Unsupervised",
+        "description": "Uses GPT-4.1 nano without CEA training or labelled CEA demonstrations. The few-shot examples illustrate how to write retrieval queries (§3, Figure 4)."
+      }
+    },
+    "revision": {
+      "type": "Fully automated",
+      "description": "End-to-end automatic annotation; no human-in-the-loop editing is described."
+    },
+    "domain": {
+      "domain": "Independent",
+      "type": "generic"
+    },
+    "validation": {
+      "goldStandard": "Held-out SemTab 2025 MammoTab CEA ground truth for 870 Wikipedia tables (Wikidata 2024-07-20). The organizers’ results (Table 1) report precision, recall, and F1 of 0.603.",
+      "metrics": [
+        "Precision",
+        "Recall",
+        "F1"
+      ]
+    },
+    "codeAvailability": "",
+    "license": "Ns",
+    "inputs": {
+      "typeOfTable": "CSV",
+      "tableSources": [
+        "wiki"
+      ]
+    },
+    "kg": {
+      "tripleStore": "Wikidata",
+      "index": "Elasticsearch full-text index over Wikidata labels and descriptions"
+    },
+    "output": "cell-to-entity annotations",
+    "applicationPurpose": {
+      "category": "DATA ENRICHMENT",
+      "objective": "Improve robust cell-entity annotation for SemTab 2025 through retrieval, debate, and verification.",
+      "legacy": "Robust cell entity annotation (CEA) for table-to-KG matching in SemTab’25, reducing ambiguity and hallucination via retrieval and verification."
+    },
+    "userInterfaceTool": "",
+    "usesLLM": {
+      "modelName": "GPT-4.1 nano"
+    },
+    "checkedByAuthor": false,
+    "checkedByAi": true,
+    "doi": "",
+    "citations": {
+      "references": [
+        {
+          "ref": "2020_benjelloun_google",
+          "title": "Google dataset search by the numbers"
+        },
+        {
+          "ref": "2024_cremaschi_survey",
+          "title": "Survey on semantic interpretation of tabular data: Challenges and directions"
+        },
+        {
+          "ref": "2023_liu_from",
+          "title": "From tabular data to knowledge graphs: A survey of semantic table interpretation tasks and methods"
+        },
+        {
+          "ref": "2024_hassanzadeh_results",
+          "title": "Results of SemTab 2024"
+        },
+        {
+          "ref": "2020_brown_language",
+          "title": "Language models are few-shot learners"
+        },
+        {
+          "ref": "2019_radford_language",
+          "title": "Language models are unsupervised multitask learners"
+        },
+        {
+          "ref": "2023_ji_survey",
+          "title": "Survey of hallucination in natural language generation"
+        },
+        {
+          "ref": "2020_lewis_retrieval-augmented",
+          "title": "Retrieval-augmented generation for knowledge-intensive NLP tasks"
+        },
+        {
+          "ref": "2023_du_improving",
+          "title": "Improving factuality and reasoning in language models through multiagent debate"
+        },
+        {
+          "ref": "2022_wei_chain-of-thought",
+          "title": "Chain-of-thought prompting elicits reasoning in large language models"
+        },
+        {
+          "ref": "2023_wang_self-consistency",
+          "title": "Self-consistency improves chain of thought reasoning in language models"
+        },
+        {
+          "ref": "2024_dhuliawala_chain-of-verification",
+          "title": "Chain-of-verification reduces hallucination in large language models"
+        },
+        {
+          "ref": "2022_marzocchi_mammotab",
+          "title": "MammoTab: a giant and comprehensive dataset for semantic table interpretation"
+        },
+        {
+          "ref": "2025_semtab_leaderboard",
+          "title": "SemTab 2025 leaderboard"
+        },
+        {
+          "ref": "2022_deng_turl",
+          "title": "TURL: Table Understanding through Representation Learning"
+        },
+        {
+          "ref": "2024_zhang_tablellama",
+          "title": "TableLlama: Towards Open Large Generalist Models for Tables"
+        },
+        {
+          "ref": "2020_herzig_tapas",
+          "title": "TAPAS: Weakly supervised table parsing via pre-training"
+        },
+        {
+          "ref": "2024_bikim_leveraging",
+          "title": "Leveraging GPT models for semantic table annotation"
+        },
+        {
+          "ref": "2024_baazouzi_kepler-asi",
+          "title": "Kepler-aSI: Semantic annotation for tabular data"
+        },
+        {
+          "ref": "2024_li-tin-yue_citysti",
+          "title": "CitySTI 2024 system: Tabular data to KG matching using LLMs"
+        },
+        {
+          "ref": "2024_vandemoortele_scalable",
+          "title": "Scalable table-to-knowledge graph matching from metadata using LLMs"
+        }
+      ],
+      "count": 21,
+      "note": null
+    },
+    "uncertainFields": [
+      {
+        "field": "doi",
+        "reason": "The CEUR Workshop Proceedings publication lists no DOI."
+      },
+      {
+        "field": "codeAvailability",
+        "reason": "A public release of the evaluated RAGDify implementation was not identified."
+      }
+    ],
+    "publicationUrl": "https://ceur-ws.org/Vol-4144/om2025-SemTab-paper1.pdf"
+  },
+  {
     "id": "2025_ding_retrieve-and-verify",
     "added": "2026-11-30",
     "year": 2025,
@@ -24840,6 +25038,172 @@
     ]
   },
   {
+    "id": "2025_tachioka_cell",
+    "added": "2026-02-24",
+    "year": 2025,
+    "firstAuthor": "Tachioka",
+    "authors": [
+      "Yuuki Tachioka",
+      "Yasunori Terao"
+    ],
+    "title": "Cell Entity Annotation for SemTab 2025 MammoTab via Iterative Refinement with Transposed Contexts and Unsupervised Scoring",
+    "venue": {
+      "type": "challenge",
+      "acronym": "SemTab"
+    },
+    "nameOfApproach": "ditlab",
+    "coreTasks": {
+      "cta": false,
+      "cpa": false,
+      "cea": true,
+      "cnea": false
+    },
+    "supportTasks": {
+      "dataPreparation": {
+        "description": "Serialises tables in both original and transposed orientations to place related cells closer in the row-major model input, and uses Markdown tables in prompts for pseudo column names.",
+        "spellChecker": "",
+        "unitsOfMeasurements": "",
+        "cluster": "structure_context_packaging"
+      },
+      "columnClassification": "",
+      "subjectDetection": "",
+      "datatypeAnnotation": "",
+      "typeAnnotation": "Estimates column context by majority voting over Wikidata instanceOf labels of QID candidates, or by generating pseudo column names with GPT-4.1. Re-estimates column semantics from revised CEA predictions during iteration.",
+      "typeAnnotationCluster": "majority_voting",
+      "predicateAnnotation": "",
+      "nilAnnotation": "",
+      "entityLinking": {
+        "description": "Performs CEA with TableLlama in an iterative loop alternating CTA and CEA; uses original and transposed table orientations and unsupervised scores (consistency and entropy) for selection without gold labels.",
+        "candidateGeneration": "Generates candidates from a Wikidata dump through year and sequential-ID detection, exact label matching, token-set matching, description removal, and two directions of partial token-set matching.",
+        "entityDisambiguation": "Uses TableLlama for CEA with iteratively refined column context, then selects predictions from the original and transposed orientations by unsupervised consistency and type-entropy scores."
+      },
+      "entityLinkingClusters": [
+        "other_hybrid_neural_or_underspecified_linking_variants"
+      ]
+    },
+    "mainMethod": {
+      "type": "Hybrid",
+      "technique": [
+        "transformer",
+        "heuristic"
+      ],
+      "supervision": {
+        "type": "Hybrid",
+        "description": "Uses the CEA instruction-tuned TableLlama model with heuristic candidate retrieval, an iterative CTA–CEA loop, and label-free scoring on MammoTab (§§3.2–3.6 and 4.2)."
+      }
+    },
+    "revision": {
+      "type": "Fully automated",
+      "description": "No manual post-editing; iteration control and selection are automated via unsupervised scores."
+    },
+    "domain": {
+      "domain": "Independent",
+      "type": "generic"
+    },
+    "validation": {
+      "goldStandard": "Held-out SemTab 2025 MammoTab CEA ground truth for 870 Wikipedia tables (Wikidata 2024-07-20). The organizers’ results for ditlab (Table 1) report precision, recall, and F1 of 0.549. Consistency and entropy are internal scores computed without access to the gold annotations.",
+      "metrics": [
+        "Precision",
+        "Recall",
+        "F1"
+      ]
+    },
+    "codeAvailability": "",
+    "license": "Ns",
+    "inputs": {
+      "typeOfTable": "CSV",
+      "tableSources": [
+        "wiki"
+      ]
+    },
+    "kg": {
+      "tripleStore": "Wikidata",
+      "index": ""
+    },
+    "output": "cell-to-entity annotations",
+    "applicationPurpose": {
+      "category": "DATA ENRICHMENT",
+      "objective": "Perform label-free cell-entity annotation for MammoTab with iterative refinement and unsupervised scoring.",
+      "legacy": "Label-free CEA (with supporting CTA) for SemTab’25 MammoTab using iterative refinement, transposed contexts, and unsupervised performance estimation."
+    },
+    "userInterfaceTool": "",
+    "usesLLM": {
+      "modelName": "TableLlama and GPT-4.1"
+    },
+    "checkedByAuthor": false,
+    "checkedByAi": true,
+    "doi": "",
+    "citations": {
+      "references": [
+        {
+          "ref": "2024_sui_table",
+          "title": "Table meets LLM: Can large language models understand structured table data? A benchmark and empirical study"
+        },
+        {
+          "ref": "2024_fang_large",
+          "title": "Large language models (LLMs) on tabular data: Prediction, generation, and understanding - a survey"
+        },
+        {
+          "ref": "2025_wu_tabular",
+          "title": "Tabular data understanding with LLMs: A survey of recent advances and challenges"
+        },
+        {
+          "ref": "2020_jimenez-ruiz_semtab",
+          "title": "SemTab 2019: Resources to benchmark tabular data to knowledge graph matching systems"
+        },
+        {
+          "ref": "2022_marzocchi_mammotab",
+          "title": "MammoTab: A giant and comprehensive dataset for semantic table interpretation"
+        },
+        {
+          "ref": "2015_bhagavatula_tabel",
+          "title": "TabEL: Entity Linking in Web Tables"
+        },
+        {
+          "ref": "2024_nguyen_mtab4d",
+          "title": "MTab4D: Semantic Annotation of Tabular Data with DBpedia"
+        },
+        {
+          "ref": "2022_ruas_nilinker",
+          "title": "NILINKER: Attention-based approach to NIL entity linking"
+        },
+        {
+          "ref": "2019_hulsebos_sherlock",
+          "title": "Sherlock: A Deep Learning Approach to Semantic Data Type Detection"
+        },
+        {
+          "ref": "2024_bikim_leveraging",
+          "title": "Leveraging GPT models for semantic table annotation"
+        },
+        {
+          "ref": "2004_grandvalet_semi-supervised",
+          "title": "Semi-supervised learning by entropy minimization"
+        },
+        {
+          "ref": "2024_zhang_tablellama",
+          "title": "TableLlama: Towards Open Large Generalist Models for Tables"
+        }
+      ],
+      "count": 12,
+      "note": null
+    },
+    "uncertainFields": [
+      {
+        "field": "doi",
+        "reason": "The CEUR Workshop Proceedings publication lists no DOI."
+      },
+      {
+        "field": "kg.index",
+        "reason": "Section 3.2 reports string and token-set matching over a Wikidata dump but does not specify an index."
+      },
+      {
+        "field": "codeAvailability",
+        "reason": "A public release of the evaluated ditlab implementation was not identified."
+      }
+    ],
+    "publicationUrl": "https://ceur-ws.org/Vol-4144/om2025-SemTab-paper2.pdf"
+  },
+  {
     "id": "2025_tobola_colem",
     "added": "2026-01-19",
     "year": 2025,
@@ -25232,6 +25596,155 @@
         "reason": "A user-facing annotation tool for this evaluated approach was not established."
       }
     ]
+  },
+  {
+    "id": "2025_walter_knowledge",
+    "added": "2026-02-24",
+    "year": 2025,
+    "firstAuthor": "Walter",
+    "authors": [
+      "Sebastian Walter",
+      "Hannah Bast"
+    ],
+    "title": "Knowledge Graph Entity Linking via Interactive Reasoning and Exploration with GRASP",
+    "venue": {
+      "type": "challenge",
+      "acronym": "SemTab"
+    },
+    "nameOfApproach": "GRASP",
+    "coreTasks": {
+      "cta": false,
+      "cpa": false,
+      "cea": true,
+      "cnea": false
+    },
+    "supportTasks": {
+      "dataPreparation": {
+        "description": "Packages the target row with up to ten preceding and ten following rows as evidence for the GRASP agent.",
+        "spellChecker": "",
+        "unitsOfMeasurements": "",
+        "cluster": "structure_context_packaging"
+      },
+      "columnClassification": "",
+      "subjectDetection": "",
+      "datatypeAnnotation": "",
+      "typeAnnotation": "",
+      "predicateAnnotation": "",
+      "nilAnnotation": "The grounding agent can abstain after interactively searching Wikidata and inspecting triples; it can remove a tentative annotation before returning the final set.",
+      "nilAnnotationCluster": "score_thresholding_or_abstention",
+      "entityLinking": {
+        "description": "Zero-shot, agentic CEA in which an LLM explores Wikidata via search and SPARQL-style functions to retrieve candidates, inspect triples, and ground annotations (or NIL).",
+        "candidateGeneration": "Uses search functions and multilingual indices of Wikidata labels and aliases to retrieve candidate entities and properties.",
+        "entityDisambiguation": "Filters candidates by inspecting Wikidata triples and running constrained searches or SPARQL queries. The know-before-use rule limits annotations to entities encountered during the interaction."
+      },
+      "entityLinkingClusters": [
+        "other_hybrid_neural_or_underspecified_linking_variants"
+      ]
+    },
+    "mainMethod": {
+      "type": "Unsupervised",
+      "technique": [
+        "transformer"
+      ],
+      "supervision": {
+        "type": "Unsupervised",
+        "description": "Uses a zero-shot agent that queries the knowledge graph with no labelled CEA examples or task-specific training (§§1–3)."
+      }
+    },
+    "revision": {
+      "type": "Fully automated",
+      "description": "End-to-end automatic annotation via an LLM-driven tool-using agent; no user corrections are described."
+    },
+    "domain": {
+      "domain": "Independent",
+      "type": "generic"
+    },
+    "validation": {
+      "goldStandard": "Held-out SemTab 2025 MammoTab CEA ground truth for 870 Wikipedia tables (Wikidata 2024-07-20). The organizers’ results for ADFr (GRASP) (Table 1) report precision, recall, and F1 of 0.758.",
+      "metrics": [
+        "Precision",
+        "Recall",
+        "F1"
+      ]
+    },
+    "codeAvailability": "https://github.com/ad-freiburg/grasp/tree/semtab-2025",
+    "license": "Apache-2.0",
+    "inputs": {
+      "typeOfTable": "CSV",
+      "tableSources": [
+        "wiki"
+      ]
+    },
+    "kg": {
+      "tripleStore": "Wikidata",
+      "index": "Multilingual entity/property indices (labels and aliases) plus SPARQL querying"
+    },
+    "output": "cell-to-entity annotations",
+    "applicationPurpose": {
+      "category": "DATA ENRICHMENT",
+      "objective": "Provide interactive KG-guided entity linking for MammoTab cell annotation.",
+      "legacy": "Interactive knowledge-graph entity linking for CEA in SemTab’25 MammoTab, grounding LLM decisions via KG exploration."
+    },
+    "userInterfaceTool": "",
+    "usesLLM": {
+      "modelName": "Qwen3 30B A3B Thinking and Qwen3 Next 80B A3B"
+    },
+    "checkedByAuthor": false,
+    "checkedByAi": true,
+    "doi": "",
+    "citations": {
+      "references": [
+        {
+          "ref": "2018_balog_entity-oriented",
+          "title": "Entity-Oriented Search"
+        },
+        {
+          "ref": "2022_sevgili_neural",
+          "title": "Neural entity linking: A survey of models based on deep learning"
+        },
+        {
+          "ref": "2023_bast_a",
+          "title": "A Fair and In-Depth Evaluation of Existing End-to-End Entity Linking Systems"
+        },
+        {
+          "ref": "2025_walter_grasp",
+          "title": "GRASP: Generic Reasoning And SPARQL Generation across Knowledge Graphs"
+        },
+        {
+          "ref": "2025_semtab_website",
+          "title": "SemTab 2025 - Semantic Web Challenge on Tabular Data to Knowledge Graph Matching - LLMs & Tabular Data Matching"
+        },
+        {
+          "ref": "2025_walter_grasp-demo",
+          "title": "GRASP: Generic Reasoning And SPARQL Generation across Knowledge Graphs - Demo System"
+        },
+        {
+          "ref": "2022_marzocchi_mammotab",
+          "title": "MammoTab: A giant and comprehensive dataset for semantic table interpretation"
+        },
+        {
+          "ref": "2014_vrandecic_wikidata",
+          "title": "Wikidata: A free collaborative knowledgebase"
+        },
+        {
+          "ref": "2025_qwen_qwen3",
+          "title": "Qwen3 Technical Report"
+        },
+        {
+          "ref": "2023_kwon_efficient",
+          "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+        }
+      ],
+      "count": 10,
+      "note": null
+    },
+    "uncertainFields": [
+      {
+        "field": "doi",
+        "reason": "The CEUR Workshop Proceedings publication lists no DOI."
+      }
+    ],
+    "publicationUrl": "https://ceur-ws.org/Vol-4144/om2025-SemTab-paper3.pdf"
   },
   {
     "id": "2025_xiao_cents",

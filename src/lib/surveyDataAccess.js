@@ -49,6 +49,8 @@ export const getApplicationPurposeText = (row) => {
 };
 
 export const getEntityLinkingDescription = (row) => {
-  const description = row.supportTasks?.entityLinking?.description;
-  return isNonEmptyString(description) ? description.trim() : '';
+  const { description, candidateGeneration, entityDisambiguation } = row.supportTasks?.entityLinking ?? {};
+  if (isNonEmptyString(description)) return description.trim();
+
+  return normalizeStringArray([candidateGeneration, entityDisambiguation]).join(' ');
 };

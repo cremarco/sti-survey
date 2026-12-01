@@ -17,7 +17,9 @@ export function buildCitationGraph(data) {
     if (!groups.has(label)) groups.set(label, []);
     groups.get(label).push(paper.id);
 
-    const targets = new Set(getBibliographicReferences(paper).map((ref) => ref?.ref).filter((id) => byId.has(id)));
+    const targets = new Set(getBibliographicReferences(paper)
+      .map((ref) => ref?.ref)
+      .filter((id) => id !== paper.id && byId.has(id)));
     outgoing.set(paper.id, [...targets]);
     for (const target of targets) {
       if (!incoming.has(target)) incoming.set(target, []);
