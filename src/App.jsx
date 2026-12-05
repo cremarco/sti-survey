@@ -263,7 +263,7 @@ function App() {
                     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-6">
                       <div className="bg-slate-500/10 p-4 relative min-h-[80px]">
                         <div className="text-2xl font-bold text-slate-100">{summaryStats.totalEntries}</div>
-                        <div className="text-xs text-slate-300">Total Approaches</div>
+                        <div className="text-xs text-slate-300">Reviewed publications</div>
                         <svg
                           ref={el => chartRefs.current.total = el}
                           className="absolute bottom-0 right-0 opacity-70"

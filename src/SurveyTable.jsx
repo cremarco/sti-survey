@@ -689,7 +689,9 @@ function SurveyTable({ data = [] }) {
   }, [returnState]);
 
   function writeViewState(values) {
-    setParams((current) => updateSurveyUrl(current, values), { replace: true, preventScrollReset: true });
+    // The address bar already reflects updates that React has yet to render.
+    const current = new URLSearchParams(window.location.search);
+    setParams(updateSurveyUrl(current, values), { replace: true, preventScrollReset: true });
   }
 
   function changeFilter(key, value) {
@@ -1605,7 +1607,7 @@ function SurveyTable({ data = [] }) {
         <div className="my-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <p role="status" className="text-sm tabular-nums text-base-content/80">
-              {rows.length} of {data.length} approaches{paperId ? ' · linked paper' : ''}
+              {rows.length} of {data.length} {data.length === 1 ? 'publication' : 'publications'}{paperId ? ' · linked paper' : ''}
             </p>
             {activeFilters && <button type="button" className="btn btn-ghost btn-sm min-h-10" onClick={clearFilters}>Clear filters</button>}
           </div>
@@ -1684,7 +1686,7 @@ function SurveyTable({ data = [] }) {
           <p id="matrix-help" className="mb-2 px-4 text-sm text-base-content/75">Counts reflect these results. Scroll to compare or open Paper list.</p>
           <div ref={matrixRef} className="relative max-h-[70vh] overflow-auto border-y border-base-300 focus-visible:outline-offset-0" role="region" aria-label="Scrollable comparison table" tabIndex={0} aria-describedby="matrix-help">
             <table className="w-full table-auto border-separate border-spacing-0 text-xs">
-              <caption className="sr-only">Survey approaches and their coded attributes</caption>
+              <caption className="sr-only">Survey publications and their coded attributes</caption>
               <thead className="sticky top-0 z-20 bg-base-200">
                 {table.getHeaderGroups().map((group) => (
                   <tr key={group.id}>
